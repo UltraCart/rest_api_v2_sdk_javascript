@@ -17,7 +17,7 @@ import SfvbCommsSegment from './SfvbCommsSegment';
 /**
  * The SfvbCommsSegmentsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsSegmentsResponse
- * @version 4.1.261
+ * @version 4.1.262
  */
 class SfvbCommsSegmentsResponse {
     /**

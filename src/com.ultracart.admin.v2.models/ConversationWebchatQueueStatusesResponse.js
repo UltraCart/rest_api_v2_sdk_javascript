@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The ConversationWebchatQueueStatusesResponse model module.
  * @module com.ultracart.admin.v2.models/ConversationWebchatQueueStatusesResponse
- * @version 4.1.261
+ * @version 4.1.262
  */
 class ConversationWebchatQueueStatusesResponse {
     /**

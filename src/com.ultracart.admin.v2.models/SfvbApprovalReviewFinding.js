@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbApprovalReviewFinding model module.
  * @module com.ultracart.admin.v2.models/SfvbApprovalReviewFinding
- * @version 4.1.261
+ * @version 4.1.262
  */
 class SfvbApprovalReviewFinding {
     /**

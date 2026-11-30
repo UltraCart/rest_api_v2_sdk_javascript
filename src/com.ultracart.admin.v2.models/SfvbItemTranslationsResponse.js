@@ -17,7 +17,7 @@ import SfvbItemTranslationField from './SfvbItemTranslationField';
 /**
  * The SfvbItemTranslationsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbItemTranslationsResponse
- * @version 4.1.261
+ * @version 4.1.262
  */
 class SfvbItemTranslationsResponse {
     /**
@@ -77,7 +77,7 @@ class SfvbItemTranslationsResponse {
 SfvbItemTranslationsResponse.prototype['fields'] = undefined;
 
 /**
- * Over the English and every reported language of both fields.  Send it as If-Match to change a translation.
+ * Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation.
  * @member {String} hash_sha256
  */
 SfvbItemTranslationsResponse.prototype['hash_sha256'] = undefined;

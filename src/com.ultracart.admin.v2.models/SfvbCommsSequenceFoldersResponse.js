@@ -17,7 +17,7 @@ import SfvbCommsSequenceFolder from './SfvbCommsSequenceFolder';
 /**
  * The SfvbCommsSequenceFoldersResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsSequenceFoldersResponse
- * @version 4.1.261
+ * @version 4.1.262
  */
 class SfvbCommsSequenceFoldersResponse {
     /**

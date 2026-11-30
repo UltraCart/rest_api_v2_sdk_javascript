@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbPostcardAddress model module.
  * @module com.ultracart.admin.v2.models/SfvbPostcardAddress
- * @version 4.1.261
+ * @version 4.1.262
  */
 class SfvbPostcardAddress {
     /**

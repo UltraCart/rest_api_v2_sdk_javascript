@@ -33,7 +33,7 @@ import OrderAutoOrderUpdateBillingUrlResponse from '../com.ultracart.admin.v2.mo
 /**
 * AutoOrder service.
 * @module com.ultracart.admin.v2/AutoOrderApi
-* @version 4.1.261
+* @version 4.1.262
 */
 export default class AutoOrderApi {
 

@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The ItemGatedCodesResponse model module.
  * @module com.ultracart.admin.v2.models/ItemGatedCodesResponse
- * @version 4.1.261
+ * @version 4.1.262
  */
 class ItemGatedCodesResponse {
     /**

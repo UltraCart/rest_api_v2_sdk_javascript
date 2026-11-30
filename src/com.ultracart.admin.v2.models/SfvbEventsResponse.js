@@ -17,7 +17,7 @@ import SfvbEvent from './SfvbEvent';
 /**
  * The SfvbEventsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbEventsResponse
- * @version 4.1.261
+ * @version 4.1.262
  */
 class SfvbEventsResponse {
     /**

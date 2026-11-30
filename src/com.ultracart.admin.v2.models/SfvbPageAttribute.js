@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbPageAttribute model module.
  * @module com.ultracart.admin.v2.models/SfvbPageAttribute
- * @version 4.1.261
+ * @version 4.1.262
  */
 class SfvbPageAttribute {
     /**
