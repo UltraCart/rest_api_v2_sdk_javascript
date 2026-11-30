@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbI18nLanguageEnableRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbI18nLanguageEnableRequest
- * @version 4.1.260
+ * @version 4.1.261
  */
 class SfvbI18nLanguageEnableRequest {
     /**

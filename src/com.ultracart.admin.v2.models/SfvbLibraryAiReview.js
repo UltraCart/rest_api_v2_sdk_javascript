@@ -17,7 +17,7 @@ import SfvbLibraryManifestFinding from './SfvbLibraryManifestFinding';
 /**
  * The SfvbLibraryAiReview model module.
  * @module com.ultracart.admin.v2.models/SfvbLibraryAiReview
- * @version 4.1.260
+ * @version 4.1.261
  */
 class SfvbLibraryAiReview {
     /**

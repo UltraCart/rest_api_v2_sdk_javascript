@@ -22,7 +22,7 @@ import CartPaymentPurchaseOrder from './CartPaymentPurchaseOrder';
 /**
  * The CartPayment model module.
  * @module com.ultracart.admin.v2.models/CartPayment
- * @version 4.1.260
+ * @version 4.1.261
  */
 class CartPayment {
     /**

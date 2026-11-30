@@ -1176,6 +1176,14 @@ import SfvbItemResponse from './com.ultracart.admin.v2.models/SfvbItemResponse';
 import SfvbItemSeo from './com.ultracart.admin.v2.models/SfvbItemSeo';
 import SfvbItemSeoRequest from './com.ultracart.admin.v2.models/SfvbItemSeoRequest';
 import SfvbItemTags from './com.ultracart.admin.v2.models/SfvbItemTags';
+import SfvbItemTranslation from './com.ultracart.admin.v2.models/SfvbItemTranslation';
+import SfvbItemTranslationBatchRequest from './com.ultracart.admin.v2.models/SfvbItemTranslationBatchRequest';
+import SfvbItemTranslationBatchResponse from './com.ultracart.admin.v2.models/SfvbItemTranslationBatchResponse';
+import SfvbItemTranslationBatchRow from './com.ultracart.admin.v2.models/SfvbItemTranslationBatchRow';
+import SfvbItemTranslationBatchRowResult from './com.ultracart.admin.v2.models/SfvbItemTranslationBatchRowResult';
+import SfvbItemTranslationField from './com.ultracart.admin.v2.models/SfvbItemTranslationField';
+import SfvbItemTranslationWriteRequest from './com.ultracart.admin.v2.models/SfvbItemTranslationWriteRequest';
+import SfvbItemTranslationsResponse from './com.ultracart.admin.v2.models/SfvbItemTranslationsResponse';
 import SfvbItemVariationAxis from './com.ultracart.admin.v2.models/SfvbItemVariationAxis';
 import SfvbItemVariationChange from './com.ultracart.admin.v2.models/SfvbItemVariationChange';
 import SfvbItemVariationChangeResult from './com.ultracart.admin.v2.models/SfvbItemVariationChangeResult';
@@ -1553,7 +1561,7 @@ import WorkflowApi from './com.ultracart.admin.v2/WorkflowApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.1.260
+* @version 4.1.261
 */
 export {
     /**
@@ -8539,6 +8547,54 @@ export {
      * @property {module:com.ultracart.admin.v2.models/SfvbItemTags}
      */
     SfvbItemTags,
+
+    /**
+     * The SfvbItemTranslation model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbItemTranslation}
+     */
+    SfvbItemTranslation,
+
+    /**
+     * The SfvbItemTranslationBatchRequest model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbItemTranslationBatchRequest}
+     */
+    SfvbItemTranslationBatchRequest,
+
+    /**
+     * The SfvbItemTranslationBatchResponse model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbItemTranslationBatchResponse}
+     */
+    SfvbItemTranslationBatchResponse,
+
+    /**
+     * The SfvbItemTranslationBatchRow model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbItemTranslationBatchRow}
+     */
+    SfvbItemTranslationBatchRow,
+
+    /**
+     * The SfvbItemTranslationBatchRowResult model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbItemTranslationBatchRowResult}
+     */
+    SfvbItemTranslationBatchRowResult,
+
+    /**
+     * The SfvbItemTranslationField model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbItemTranslationField}
+     */
+    SfvbItemTranslationField,
+
+    /**
+     * The SfvbItemTranslationWriteRequest model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbItemTranslationWriteRequest}
+     */
+    SfvbItemTranslationWriteRequest,
+
+    /**
+     * The SfvbItemTranslationsResponse model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbItemTranslationsResponse}
+     */
+    SfvbItemTranslationsResponse,
 
     /**
      * The SfvbItemVariationAxis model constructor.

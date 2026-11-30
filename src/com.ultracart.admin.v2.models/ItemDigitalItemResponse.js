@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The ItemDigitalItemResponse model module.
  * @module com.ultracart.admin.v2.models/ItemDigitalItemResponse
- * @version 4.1.260
+ * @version 4.1.261
  */
 class ItemDigitalItemResponse {
     /**

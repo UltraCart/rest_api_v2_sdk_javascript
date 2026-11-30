@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **item_preorder** | [**SfvbItemPreorderRequest**](SfvbItemPreorderRequest.md) |  | [optional] 
 **item_preorder_children** | [**SfvbItemPreorderChildrenRequest**](SfvbItemPreorderChildrenRequest.md) |  | [optional] 
 **item_pricing** | [**SfvbItemPricingRequest**](SfvbItemPricingRequest.md) |  | [optional] 
+**item_translation_rows** | [**[SfvbItemTranslationBatchRow]**](SfvbItemTranslationBatchRow.md) | For item.translation_batch, exactly the rows the batch will send - the dry run&#39;s change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash. | [optional] 
 **item_variations** | [**SfvbItemVariationsRequest**](SfvbItemVariationsRequest.md) |  | [optional] 
 **params** | [**SfvbApprovalParams**](SfvbApprovalParams.md) |  | [optional] 
 **postcard_test_mail** | [**SfvbCommsTestPostcardRequest**](SfvbCommsTestPostcardRequest.md) |  | [optional] 
@@ -58,6 +59,8 @@ Name | Type | Description | Notes
 * `item.variations` (value: `"item.variations"`)
 
 * `item.default_page` (value: `"item.default_page"`)
+
+* `item.translation_batch` (value: `"item.translation_batch"`)
 
 * `twilio_account.delete` (value: `"twilio_account.delete"`)
 

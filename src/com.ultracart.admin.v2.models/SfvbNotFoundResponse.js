@@ -17,7 +17,7 @@ import SfvbNotFoundEntry from './SfvbNotFoundEntry';
 /**
  * The SfvbNotFoundResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbNotFoundResponse
- * @version 4.1.260
+ * @version 4.1.261
  */
 class SfvbNotFoundResponse {
     /**

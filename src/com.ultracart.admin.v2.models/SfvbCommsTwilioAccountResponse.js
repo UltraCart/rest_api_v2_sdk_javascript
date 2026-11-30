@@ -18,7 +18,7 @@ import SfvbErrorDetail from './SfvbErrorDetail';
 /**
  * The SfvbCommsTwilioAccountResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsTwilioAccountResponse
- * @version 4.1.260
+ * @version 4.1.261
  */
 class SfvbCommsTwilioAccountResponse {
     /**

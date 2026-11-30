@@ -20,7 +20,7 @@ import WorkflowGroup from './WorkflowGroup';
 /**
  * The WorkflowGroupsResponse model module.
  * @module com.ultracart.admin.v2.models/WorkflowGroupsResponse
- * @version 4.1.260
+ * @version 4.1.261
  */
 class WorkflowGroupsResponse {
     /**

@@ -25,6 +25,7 @@ import SfvbItemDefaultPageRow from './SfvbItemDefaultPageRow';
 import SfvbItemPreorderChildrenRequest from './SfvbItemPreorderChildrenRequest';
 import SfvbItemPreorderRequest from './SfvbItemPreorderRequest';
 import SfvbItemPricingRequest from './SfvbItemPricingRequest';
+import SfvbItemTranslationBatchRow from './SfvbItemTranslationBatchRow';
 import SfvbItemVariationsRequest from './SfvbItemVariationsRequest';
 import SfvbRedirectDeleteRow from './SfvbRedirectDeleteRow';
 import SfvbSiteSeoRequest from './SfvbSiteSeoRequest';
@@ -35,7 +36,7 @@ import SfvbTransactionalEmailUpdateRequest from './SfvbTransactionalEmailUpdateR
 /**
  * The SfvbApprovalCreateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbApprovalCreateRequest
- * @version 4.1.260
+ * @version 4.1.261
  */
 class SfvbApprovalCreateRequest {
     /**
@@ -104,6 +105,9 @@ class SfvbApprovalCreateRequest {
             }
             if (data.hasOwnProperty('item_pricing')) {
                 obj['item_pricing'] = SfvbItemPricingRequest.constructFromObject(data['item_pricing']);
+            }
+            if (data.hasOwnProperty('item_translation_rows')) {
+                obj['item_translation_rows'] = ApiClient.convertToType(data['item_translation_rows'], [SfvbItemTranslationBatchRow]);
             }
             if (data.hasOwnProperty('item_variations')) {
                 obj['item_variations'] = SfvbItemVariationsRequest.constructFromObject(data['item_variations']);
@@ -211,6 +215,12 @@ SfvbApprovalCreateRequest.prototype['item_preorder_children'] = undefined;
  * @member {module:com.ultracart.admin.v2.models/SfvbItemPricingRequest} item_pricing
  */
 SfvbApprovalCreateRequest.prototype['item_pricing'] = undefined;
+
+/**
+ * For item.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash.
+ * @member {Array.<module:com.ultracart.admin.v2.models/SfvbItemTranslationBatchRow>} item_translation_rows
+ */
+SfvbApprovalCreateRequest.prototype['item_translation_rows'] = undefined;
 
 /**
  * @member {module:com.ultracart.admin.v2.models/SfvbItemVariationsRequest} item_variations
@@ -352,6 +362,12 @@ SfvbApprovalCreateRequest['ActionEnum'] = {
      * @const
      */
     "item.default_page": "item.default_page",
+
+    /**
+     * value: "item.translation_batch"
+     * @const
+     */
+    "item.translation_batch": "item.translation_batch",
 
     /**
      * value: "twilio_account.delete"

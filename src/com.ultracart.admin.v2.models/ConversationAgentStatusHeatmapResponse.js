@@ -19,7 +19,7 @@ import Warning from './Warning';
 /**
  * The ConversationAgentStatusHeatmapResponse model module.
  * @module com.ultracart.admin.v2.models/ConversationAgentStatusHeatmapResponse
- * @version 4.1.260
+ * @version 4.1.261
  */
 class ConversationAgentStatusHeatmapResponse {
     /**
