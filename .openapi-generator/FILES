@@ -48,6 +48,7 @@ docs/AutoOrderEmail.md
 docs/AutoOrderEmailsResponse.md
 docs/AutoOrderItem.md
 docs/AutoOrderItemCancelRequest.md
+docs/AutoOrderItemFrequencyUpdateRequest.md
 docs/AutoOrderItemFutureSchedule.md
 docs/AutoOrderItemOption.md
 docs/AutoOrderItemSimpleSchedule.md
@@ -890,6 +891,7 @@ docs/OrderUpsellCartRequest.md
 docs/OrderUtm.md
 docs/OrderValidationRequest.md
 docs/OrderValidationResponse.md
+docs/OrderWorkflowTags.md
 docs/OrdersResponse.md
 docs/Permission.md
 docs/PointOfSaleLocation.md
@@ -1567,6 +1569,7 @@ src/com.ultracart.admin.v2.models/AutoOrderEmail.js
 src/com.ultracart.admin.v2.models/AutoOrderEmailsResponse.js
 src/com.ultracart.admin.v2.models/AutoOrderItem.js
 src/com.ultracart.admin.v2.models/AutoOrderItemCancelRequest.js
+src/com.ultracart.admin.v2.models/AutoOrderItemFrequencyUpdateRequest.js
 src/com.ultracart.admin.v2.models/AutoOrderItemFutureSchedule.js
 src/com.ultracart.admin.v2.models/AutoOrderItemOption.js
 src/com.ultracart.admin.v2.models/AutoOrderItemSimpleSchedule.js
@@ -2394,6 +2397,7 @@ src/com.ultracart.admin.v2.models/OrderUpsellCartRequest.js
 src/com.ultracart.admin.v2.models/OrderUtm.js
 src/com.ultracart.admin.v2.models/OrderValidationRequest.js
 src/com.ultracart.admin.v2.models/OrderValidationResponse.js
+src/com.ultracart.admin.v2.models/OrderWorkflowTags.js
 src/com.ultracart.admin.v2.models/OrdersResponse.js
 src/com.ultracart.admin.v2.models/Permission.js
 src/com.ultracart.admin.v2.models/PointOfSaleLocation.js

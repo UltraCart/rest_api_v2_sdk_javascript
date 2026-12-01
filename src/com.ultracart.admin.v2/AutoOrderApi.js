@@ -19,6 +19,7 @@ import AutoOrderCancelReasonsResponse from '../com.ultracart.admin.v2.models/Aut
 import AutoOrderConsolidate from '../com.ultracart.admin.v2.models/AutoOrderConsolidate';
 import AutoOrderEmailsResponse from '../com.ultracart.admin.v2.models/AutoOrderEmailsResponse';
 import AutoOrderItemCancelRequest from '../com.ultracart.admin.v2.models/AutoOrderItemCancelRequest';
+import AutoOrderItemFrequencyUpdateRequest from '../com.ultracart.admin.v2.models/AutoOrderItemFrequencyUpdateRequest';
 import AutoOrderPaymentUpdateRequest from '../com.ultracart.admin.v2.models/AutoOrderPaymentUpdateRequest';
 import AutoOrderPropertiesUpdateRequest from '../com.ultracart.admin.v2.models/AutoOrderPropertiesUpdateRequest';
 import AutoOrderQuery from '../com.ultracart.admin.v2.models/AutoOrderQuery';
@@ -33,7 +34,7 @@ import OrderAutoOrderUpdateBillingUrlResponse from '../com.ultracart.admin.v2.mo
 /**
 * AutoOrder service.
 * @module com.ultracart.admin.v2/AutoOrderApi
-* @version 4.1.262
+* @version 4.1.263
 */
 export default class AutoOrderApi {
 
@@ -855,6 +856,64 @@ export default class AutoOrderApi {
       let returnType = AutoOrderResponse;
       return this.apiClient.callApi(
         '/auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/add_ons', 'PUT',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the updateAutoOrderItemFrequency operation.
+     * @callback module:com.ultracart.admin.v2/AutoOrderApi~updateAutoOrderItemFrequencyCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/AutoOrderResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Update an auto order item frequency
+     * Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+     * @param {Number} auto_order_oid The auto order oid to update.
+     * @param {Number} auto_order_item_oid The auto order item oid to update.
+     * @param {module:com.ultracart.admin.v2.models/AutoOrderItemFrequencyUpdateRequest} auto_order_item_frequency_update_request Auto order item frequency update request
+     * @param {Object} opts Optional parameters
+     * @param {String} opts._expand The object expansion to perform on the result.  See documentation for examples
+     * @param {module:com.ultracart.admin.v2/AutoOrderApi~updateAutoOrderItemFrequencyCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/AutoOrderResponse}
+     */
+    updateAutoOrderItemFrequency(auto_order_oid, auto_order_item_oid, auto_order_item_frequency_update_request, opts, callback) {
+      opts = opts || {};
+      let postBody = auto_order_item_frequency_update_request;
+      // verify the required parameter 'auto_order_oid' is set
+      if (auto_order_oid === undefined || auto_order_oid === null) {
+        throw new Error("Missing the required parameter 'auto_order_oid' when calling updateAutoOrderItemFrequency");
+      }
+      // verify the required parameter 'auto_order_item_oid' is set
+      if (auto_order_item_oid === undefined || auto_order_item_oid === null) {
+        throw new Error("Missing the required parameter 'auto_order_item_oid' when calling updateAutoOrderItemFrequency");
+      }
+      // verify the required parameter 'auto_order_item_frequency_update_request' is set
+      if (auto_order_item_frequency_update_request === undefined || auto_order_item_frequency_update_request === null) {
+        throw new Error("Missing the required parameter 'auto_order_item_frequency_update_request' when calling updateAutoOrderItemFrequency");
+      }
+
+      let pathParams = {
+        'auto_order_oid': auto_order_oid,
+        'auto_order_item_oid': auto_order_item_oid
+      };
+      let queryParams = {
+        '_expand': opts['_expand']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = AutoOrderResponse;
+      return this.apiClient.callApi(
+        '/auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency', 'PUT',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );

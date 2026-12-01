@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbUpsellPathMoveRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbUpsellPathMoveRequest
- * @version 4.1.262
+ * @version 4.1.263
  */
 class SfvbUpsellPathMoveRequest {
     /**

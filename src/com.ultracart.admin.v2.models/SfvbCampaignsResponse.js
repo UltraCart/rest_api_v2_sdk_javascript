@@ -17,7 +17,7 @@ import SfvbCampaign from './SfvbCampaign';
 /**
  * The SfvbCampaignsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCampaignsResponse
- * @version 4.1.262
+ * @version 4.1.263
  */
 class SfvbCampaignsResponse {
     /**

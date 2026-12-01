@@ -57,6 +57,7 @@ import AutoOrderEmail from './com.ultracart.admin.v2.models/AutoOrderEmail';
 import AutoOrderEmailsResponse from './com.ultracart.admin.v2.models/AutoOrderEmailsResponse';
 import AutoOrderItem from './com.ultracart.admin.v2.models/AutoOrderItem';
 import AutoOrderItemCancelRequest from './com.ultracart.admin.v2.models/AutoOrderItemCancelRequest';
+import AutoOrderItemFrequencyUpdateRequest from './com.ultracart.admin.v2.models/AutoOrderItemFrequencyUpdateRequest';
 import AutoOrderItemFutureSchedule from './com.ultracart.admin.v2.models/AutoOrderItemFutureSchedule';
 import AutoOrderItemOption from './com.ultracart.admin.v2.models/AutoOrderItemOption';
 import AutoOrderItemSimpleSchedule from './com.ultracart.admin.v2.models/AutoOrderItemSimpleSchedule';
@@ -884,6 +885,7 @@ import OrderUpsellCartRequest from './com.ultracart.admin.v2.models/OrderUpsellC
 import OrderUtm from './com.ultracart.admin.v2.models/OrderUtm';
 import OrderValidationRequest from './com.ultracart.admin.v2.models/OrderValidationRequest';
 import OrderValidationResponse from './com.ultracart.admin.v2.models/OrderValidationResponse';
+import OrderWorkflowTags from './com.ultracart.admin.v2.models/OrderWorkflowTags';
 import OrdersResponse from './com.ultracart.admin.v2.models/OrdersResponse';
 import Permission from './com.ultracart.admin.v2.models/Permission';
 import PointOfSaleLocation from './com.ultracart.admin.v2.models/PointOfSaleLocation';
@@ -1561,7 +1563,7 @@ import WorkflowApi from './com.ultracart.admin.v2/WorkflowApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.1.262
+* @version 4.1.263
 */
 export {
     /**
@@ -1833,6 +1835,12 @@ export {
      * @property {module:com.ultracart.admin.v2.models/AutoOrderItemCancelRequest}
      */
     AutoOrderItemCancelRequest,
+
+    /**
+     * The AutoOrderItemFrequencyUpdateRequest model constructor.
+     * @property {module:com.ultracart.admin.v2.models/AutoOrderItemFrequencyUpdateRequest}
+     */
+    AutoOrderItemFrequencyUpdateRequest,
 
     /**
      * The AutoOrderItemFutureSchedule model constructor.
@@ -6795,6 +6803,12 @@ export {
      * @property {module:com.ultracart.admin.v2.models/OrderValidationResponse}
      */
     OrderValidationResponse,
+
+    /**
+     * The OrderWorkflowTags model constructor.
+     * @property {module:com.ultracart.admin.v2.models/OrderWorkflowTags}
+     */
+    OrderWorkflowTags,
 
     /**
      * The OrdersResponse model constructor.

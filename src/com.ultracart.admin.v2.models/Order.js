@@ -41,11 +41,12 @@ import OrderSummary from './OrderSummary';
 import OrderTag from './OrderTag';
 import OrderTaxes from './OrderTaxes';
 import OrderUtm from './OrderUtm';
+import OrderWorkflowTags from './OrderWorkflowTags';
 
 /**
  * The Order model module.
  * @module com.ultracart.admin.v2.models/Order
- * @version 4.1.262
+ * @version 4.1.263
  */
 class Order {
     /**
@@ -195,6 +196,9 @@ class Order {
             }
             if (data.hasOwnProperty('utms')) {
                 obj['utms'] = ApiClient.convertToType(data['utms'], [OrderUtm]);
+            }
+            if (data.hasOwnProperty('workflow_tags')) {
+                obj['workflow_tags'] = OrderWorkflowTags.constructFromObject(data['workflow_tags']);
             }
         }
         return obj;
@@ -421,6 +425,11 @@ Order.prototype['taxes'] = undefined;
  * @member {Array.<module:com.ultracart.admin.v2.models/OrderUtm>} utms
  */
 Order.prototype['utms'] = undefined;
+
+/**
+ * @member {module:com.ultracart.admin.v2.models/OrderWorkflowTags} workflow_tags
+ */
+Order.prototype['workflow_tags'] = undefined;
 
 
 

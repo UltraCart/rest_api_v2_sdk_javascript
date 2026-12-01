@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The OrderEmailsResponse model module.
  * @module com.ultracart.admin.v2.models/OrderEmailsResponse
- * @version 4.1.262
+ * @version 4.1.263
  */
 class OrderEmailsResponse {
     /**

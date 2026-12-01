@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The UserLoginsResponse model module.
  * @module com.ultracart.admin.v2.models/UserLoginsResponse
- * @version 4.1.262
+ * @version 4.1.263
  */
 class UserLoginsResponse {
     /**
