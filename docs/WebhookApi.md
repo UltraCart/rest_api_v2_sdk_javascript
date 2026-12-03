@@ -175,8 +175,48 @@ Retrieves the available webhook event categories and events with backend-owned m
 
 ### Example
 
+```javascript
+import { webhookApi } from '../api.js';
 
-(No example for this operation).
+/*
+ * getWebhookEventCategories returns the catalog of webhook event categories and the events in each
+ * category, with their OIDs, names, descriptions, available expansions and flags.  The catalog is
+ * returned even if the merchant has no webhooks saved, so it is useful for building a "new webhook"
+ * screen or for finding the event names to use with insertWebhook.
+ *
+ * This call takes no parameters and is read-only.
+ */
+export class GetWebhookEventCategories {
+    static async execute() {
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                webhookApi.getWebhookEventCategories(function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            // apiResponse is a WebhookEventCategoriesResponse object.
+            for (const eventCategory of apiResponse.event_categories || []) {
+                console.log(`Category: ${eventCategory.event_category}`);
+                console.log(`  available expansions: ${(eventCategory.available_expansions || []).join(', ')}`);
+                for (const event of eventCategory.events || []) {
+                    console.log(`  ${event.event_name}: ${event.event_description}`);
+                }
+            }
+        } catch (ex) {
+            console.log(`Error: ${ex.message}`);
+            console.log(ex.stack);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// GetWebhookEventCategories.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -487,9 +527,9 @@ export class GetWebhooks {
 }
 
 // Optional: If you want to run this directly
-if (require.main === module) {
-    GetWebhooks.execute().catch(console.error);
-}
+// if (require.main === module) {
+//     GetWebhooks.execute().catch(console.error);
+// }
 ```
 
 
@@ -715,9 +755,9 @@ export class InsertWebhook {
 }
 
 // Optional: If you want to run this directly
-if (require.main === module) {
-    InsertWebhook.execute().catch(console.error);
-}
+// if (require.main === module) {
+//     InsertWebhook.execute().catch(console.error);
+// }
 ```
 
 
@@ -802,9 +842,9 @@ export class ResendEvent {
 }
 
 // Optional: If you want to run this directly
-if (require.main === module) {
-    ResendEvent.execute().catch(console.error);
-}
+// if (require.main === module) {
+//     ResendEvent.execute().catch(console.error);
+// }
 ```
 
 
@@ -917,9 +957,9 @@ export class UpdateWebhook {
 }
 
 // Optional: If you want to run this directly
-if (require.main === module) {
-    UpdateWebhook.execute().catch(console.error);
-}
+// if (require.main === module) {
+//     UpdateWebhook.execute().catch(console.error);
+// }
 ```
 
 

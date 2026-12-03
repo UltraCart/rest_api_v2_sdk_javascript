@@ -251,8 +251,109 @@ Adjusts the loyalty points for a customer by adding a record to the loyalty ledg
 
 ### Example
 
+```javascript
+import { customerApi } from '../api.js';
+import { CustomerFunctions } from './customerFunctions.js';
 
-(No example for this operation).
+/*
+    adjustLoyaltyPoints adds a record to a customer's loyalty points ledger.
+
+    Loyalty points are not a field you can edit on the customer object.  They are the running sum of a
+    ledger, so the loyalty properties on Customer are read only.  This method is how you change them.
+
+    The ledger is append only.  Records are never updated or deleted.  To correct a mistake, post a
+    second adjustment with the opposite sign.  Both entries remain in the ledger as an audit trail.
+
+    This method is for merchants running a POINTS loyalty program.  If you run a CASHBACK program,
+    call adjustInternalCertificate() instead.  Calling this method on a cashback account returns an error.
+
+    This call changes data.  This sample creates a temporary customer, adjusts their points, then deletes them.
+
+    Possible Errors:
+    Merchant has no loyalty program -> "This merchant is not setup for Loyalty so no adjustments can be made..."
+    Merchant runs cashback, not points -> "This merchant is running a cashback loyalty program, not a points program..."
+    Missing points -> "adjust_loyalty_points_request.loyalty_points is required and was missing"
+    Zero points -> "adjust_loyalty_points_request.loyalty_points may not be zero"
+ */
+
+function adjustPoints(customerOid, adjustRequest) {
+    return new Promise((resolve, reject) => {
+        customerApi.adjustLoyaltyPoints(customerOid, adjustRequest, function (error, data, response) {
+            if (error) {
+                reject(error);
+            } else {
+                resolve(data, response);
+            }
+        });
+    });
+}
+
+export class AdjustLoyaltyPoints {
+    static async execute() {
+        try {
+            // create a customer
+            const customerOid = await CustomerFunctions.insertSampleCustomer();
+
+            // Credit points that are usable right away.
+            const creditRequest = {
+                loyalty_points: 500,
+                description: "Customer called to complain about a late shipment.",
+                vesting_days: 0, // 0 means immediately available.  null means use the merchant default.
+                order_id: null   // or supply an order id to tie the adjustment to a particular order.
+            };
+
+            let apiResponse = await adjustPoints(customerOid, creditRequest);
+
+            console.log("Adjustment: " + apiResponse.loyalty_points);
+            console.log("Current Points: " + apiResponse.current_points);
+            console.log("Pending Points: " + apiResponse.pending_points);
+
+
+            // Credit points that have to vest before the customer can spend them.  Points carrying a vesting
+            // date count toward pending_points, not current_points, until that date passes.
+            const vestingRequest = {
+                loyalty_points: 250,
+                description: "Promotional bonus, vests in 30 days.",
+                vesting_days: 30
+            };
+
+            apiResponse = await adjustPoints(customerOid, vestingRequest);
+
+            console.log("Adjustment: " + apiResponse.loyalty_points);
+            console.log("Current Points: " + apiResponse.current_points);
+            console.log("Pending Points: " + apiResponse.pending_points); // <-- the 250 lands here, not in current
+
+
+            // Debit points by sending a negative number.  This does not delete the credits above.  It writes a
+            // third ledger record for -100.  Note the balance is allowed to go negative if you debit more than
+            // the customer has, so validate the amount yourself if that matters to you.
+            const debitRequest = {
+                loyalty_points: -100,
+                description: "Correcting a duplicate credit issued earlier.",
+                vesting_days: 0
+            };
+
+            apiResponse = await adjustPoints(customerOid, debitRequest);
+
+            console.log("Adjustment: " + apiResponse.loyalty_points);
+            console.log("Current Points: " + apiResponse.current_points);
+            console.log("Pending Points: " + apiResponse.pending_points);
+
+            console.log(apiResponse);
+
+            // clean up this sample.
+            await CustomerFunctions.deleteSampleCustomer(customerOid);
+        } catch (e) {
+            console.log("An Exception occurred. Please review the following error:");
+            console.log(e); // <-- change_me: handle gracefully
+            process.exit(1);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// AdjustLoyaltyPoints.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -726,8 +827,83 @@ Retrieve the loyalty points, ledger and redemptions for a customer.  This is a c
 
 ### Example
 
+```javascript
+import { customerApi } from '../api.js';
+import { CustomerFunctions } from './customerFunctions.js';
 
-(No example for this operation).
+/*
+    getCustomerLoyalty returns the loyalty information for a single customer, which includes:
+    current_points - vested points the customer can spend right now
+    pending_points - points that carry a vesting date still in the future
+    ledger_entries - the full points ledger, the append only history behind those two numbers
+    redemptions - rewards the customer has already redeemed
+    loyalty_tier_oid / loyalty_tier_name / loyalty_tier_expiration_dts - the customer's tier, if any
+    internal_gift_certificate - cashback balance, for merchants running a cashback program
+
+    This is a convenience method.  It returns the same object you get by expanding 'loyalty' on the
+    customer, but without retrieving the entire customer record.  Use it to refresh loyalty numbers
+    after calling adjustLoyaltyPoints().
+
+    getCustomerLoyalty itself is read only, but to stay self-contained this sample creates a temporary
+    customer, gives them points, reads the loyalty record, then deletes the customer.
+ */
+export class GetCustomerLoyalty {
+    static async execute() {
+        try {
+            // create a customer
+            const customerOid = await CustomerFunctions.insertSampleCustomer();
+
+            // give them some points so the ledger below is not empty.
+            const adjustRequest = {
+                loyalty_points: 750,
+                description: "Welcome bonus",
+                vesting_days: 0
+            };
+            await new Promise((resolve, reject) => {
+                customerApi.adjustLoyaltyPoints(customerOid, adjustRequest, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data, response);
+                    }
+                });
+            });
+
+
+            const apiResponse = await new Promise((resolve, reject) => {
+                customerApi.getCustomerLoyalty(customerOid, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data, response);
+                    }
+                });
+            });
+            const loyalty = apiResponse.customer_loyalty;
+
+            console.log("Current Points: " + loyalty.current_points);
+            console.log("Pending Points: " + loyalty.pending_points);
+
+            // The ledger is the source of truth.  current_points and pending_points are just sums of it.
+            (loyalty.ledger_entries || []).forEach((entry) => {
+                console.log(`${entry.ledger_dts} | ${entry.loyalty_points} points | ${entry.created_by} | ${entry.description}`);
+            });
+
+            console.log(loyalty); // <-- There's a lot of information inside this object.
+
+            // clean up this sample.
+            await CustomerFunctions.deleteSampleCustomer(customerOid);
+        } catch (e) {
+            console.log("An Exception occurred. Please review the following error:");
+            console.log(e); // <-- change_me: handle gracefully
+            process.exit(1);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// GetCustomerLoyalty.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -1724,8 +1900,50 @@ Typeahead search of the merchant&#39;s QuickBooks Online customers by display na
 
 ### Example
 
+```javascript
+import {customerApi} from '../api.js';
 
-(No example for this operation).
+/*
+    getQuickBooksOnlineCustomers is a typeahead search of your QuickBooks Online customers by display name.
+    UltraCart uses it in the customer profile editor to link a customer profile 1:1 with a QuickBooks Online customer.
+
+    q - text matched against the QuickBooks Online customer display name.  Optional.
+
+    Returns up to 100 matches.  Each match has customer_id (the QuickBooks Online internal id), display_name and email.
+    If your account is not connected to QuickBooks Online, the list is empty.  That is a successful response, not an error.
+    This method is read only.
+ */
+export class GetQuickBooksOnlineCustomers {
+    static async execute() {
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                customerApi.getQuickBooksOnlineCustomers({q: 'smith'}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            const qboCustomers = apiResponse.quickbooks_online_customers || [];
+
+            if (qboCustomers.length === 0) {
+                console.log('No QuickBooks Online customers matched.  Is QuickBooks Online connected to this account?');
+            }
+
+            for (const qboCustomer of qboCustomers) {
+                console.log(`${qboCustomer.customer_id}  ${qboCustomer.display_name}  ${qboCustomer.email || ''}`);
+            }
+        } catch (error) {
+            console.error('Error searching QuickBooks Online customers:', error);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// GetQuickBooksOnlineCustomers.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -2098,8 +2316,68 @@ Retrieves customers from the account by matching the search value against most c
 
 ### Example
 
+```javascript
+import {customerApi} from '../api.js';
 
-(No example for this operation).
+/*
+    searchCustomers matches a single search value against most customer fields (email, name, company, phone, etc.).
+
+    search_string     - the value to search for.  The server rejects the call with "search_string is required" if omitted.
+    signup_dts_start  - optional, only return customers that signed up on or after this date
+    signup_dts_end    - optional, only return customers that signed up on or before this date
+    _limit / _offset  - pagination.  _limit defaults to 100 and may not exceed 200.  _offset is zero based.
+    _since, _sort     - optional, see the UltraCart REST API documentation
+    _expand           - optional, object expansion such as "billing,shipping"
+
+    Results come from a cache, so do not update a customer using these objects.  Re-query the customer with
+    getCustomer or getCustomerByEmail before making changes.
+
+    For complex queries on specific fields, use getCustomersByQuery instead.
+    This method is read only.
+ */
+export class SearchCustomers {
+    static async execute() {
+        const searchString = 'smith';
+        const limit = 50;
+        let offset = 0;
+        let more = true;
+
+        try {
+            while (more) {
+                const opts = {
+                    search_string: searchString,
+                    _limit: limit,
+                    _offset: offset,
+                    _expand: 'billing'
+                };
+
+                const apiResponse = await new Promise((resolve, reject) => {
+                    customerApi.searchCustomers(opts, function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+                });
+
+                for (const customer of apiResponse.customers || []) {
+                    console.log(`${customer.customer_profile_oid}  ${customer.email}`);
+                }
+
+                const resultSet = apiResponse.metadata.result_set;
+                more = resultSet.more === true;
+                offset = resultSet.next_offset;
+            }
+        } catch (error) {
+            console.error('Error searching customers:', error);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// SearchCustomers.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -2151,7 +2429,7 @@ export class UpdateCustomer {
      * Inserts a sample customer, updates their billing address,
      * and then deletes the sample customer
      */
-    static async Execute() {
+    static async execute() {
         try {
             // Insert a sample customer and get their OID
             const customerOid = await CustomerFunctions.insertSampleCustomer();
@@ -2204,6 +2482,9 @@ export class UpdateCustomer {
         }
     }
 }
+
+// Optional: If you want to call the method
+// UpdateCustomer.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -2281,8 +2562,69 @@ Clears global unsubscribe, spam complaint and/or bounce suppression for a custom
 
 ### Example
 
+```javascript
+import {customerApi} from '../api.js';
 
-(No example for this operation).
+/*
+    updateCustomerEmailSuppression clears email suppression for a customer so they can receive email again.
+    It is clear only.  It cannot set a suppression flag.
+
+    customer_profile_oid - the customer to change.  Look it up with getCustomerByEmail or getCustomersByQuery.
+    suppression_changes  - a CustomerEmailSuppressionRequest:
+        clear_global_unsubscribe - clear the global unsubscribe flag (no-op if already clear)
+        clear_spam_complaint     - clear the spam complaint flag (no-op if already clear).  Requires a reason.
+        clear_bounce             - clear bounce suppression for the address
+        consent_source           - how the customer gave consent: phone, email, chat, in_person, written, other
+        reason                   - justification, kept on the audit record.  Required when clearing a spam complaint.
+
+    Caveats:
+      This CHANGES DATA on the customer profile.  Only clear a suppression when the customer has asked you to.
+      Clearing does not subscribe the customer to any list.  Their existing list memberships become deliverable again.
+      If the flags were cleared but removing the suppression at the email service provider failed, the call still
+      succeeds and returns a warning.  Check esp_suppression_removed and esp_warning.
+ */
+export class UpdateCustomerEmailSuppression {
+    static async execute() {
+        // Replace with a real customer_profile_oid.  Find one with getCustomerByEmail.
+        const customerProfileOid = 123456789;
+
+        const suppressionChanges = {
+            clear_global_unsubscribe: true,
+            clear_spam_complaint: true,
+            clear_bounce: false,
+            consent_source: 'email',
+            reason: 'Customer emailed support and asked to receive our emails again.'
+        };
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                customerApi.updateCustomerEmailSuppression(customerProfileOid, suppressionChanges, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            const result = apiResponse.email_suppression;
+            console.log(`Email: ${result.email}`);
+            console.log(`Global unsubscribe cleared: ${result.global_unsubscribe_cleared}`);
+            console.log(`Spam complaint cleared: ${result.spam_complaint_cleared}`);
+            console.log(`Bounce cleared: ${result.bounce_cleared}`);
+            console.log(`ESP suppression removed: ${result.esp_suppression_removed}`);
+            if (result.esp_warning) {
+                console.log(`ESP warning: ${result.esp_warning}`);
+            }
+        } catch (error) {
+            console.error('Error clearing customer email suppression:', error);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// UpdateCustomerEmailSuppression.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -2499,7 +2841,7 @@ export class ValidateEmailVerificationToken {
      *
      * Notice that GetEmailVerificationToken requires both the email and password.
      */
-    static async Execute() {
+    static async execute() {
         const email = "test@ultracart.com";
         const password = "squirrel";
 
@@ -2552,6 +2894,9 @@ export class ValidateEmailVerificationToken {
         }
     }
 }
+
+// Optional: If you want to call the method
+// ValidateEmailVerificationToken.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 

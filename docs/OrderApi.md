@@ -72,38 +72,43 @@ import { orderApi } from '../api.js';
  * order total to match the approved amount.  This is a convenience method to adjust individual items and their
  * taxes to match the desired total.
  */
-export async function execute() {
-    const orderId = "DEMO-0009104390";
-    const desiredTotal = "21.99";
+export class AdjustOrderTotal {
+    static async execute() {
+        const orderId = "DEMO-0009104390";
+        const desiredTotal = "21.99";
 
-    try {
-        const apiResponse = await new Promise((resolve, reject) => {
-            orderApi.adjustOrderTotal(
-                orderId,
-                desiredTotal
-            , function(error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data);
-                }
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.adjustOrderTotal(
+                    orderId,
+                    desiredTotal
+                , function(error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
 
-        if (apiResponse.error) {
-            console.error(apiResponse.error.developer_message);
-            console.error(apiResponse.error.user_message);
-            console.log("Order could not be adjusted. See error log.");
-            return;
-        }
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                console.log("Order could not be adjusted. See error log.");
+                return;
+            }
 
-        if (apiResponse.success) {
-            console.log("Order was adjusted successfully. Use GetOrder() to retrieve the order if needed.");
+            if (apiResponse.success) {
+                console.log("Order was adjusted successfully. Use GetOrder() to retrieve the order if needed.");
+            }
+        } catch (error) {
+            console.error("An error occurred while adjusting the order:", error);
         }
-    } catch (error) {
-        console.error("An error occurred while adjusting the order:", error);
     }
 }
+
+// Optional: If you want to call the method
+// AdjustOrderTotal.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -235,8 +240,65 @@ Assigns an order to an affiliate.
 
 ### Example
 
+```javascript
+import { orderApi } from '../api.js';
 
-(No example for this operation).
+/**
+ * OrderApi.assignToAffiliate() will assign an affiliate and (optionally) affiliate sub_id to an order.
+ * You may do this manually in the backend here:
+ * At https://secure.ultracart.com/merchant/orderprocessing/util/reviewOrdersLoad.do
+ * click on a single order, then from the left menu, choose Tools -> Assign to Affiliate
+ *
+ * This will only work if you have affiliates turned on for your merchant account.  Affiliates are not
+ * active by default because they require setup and configuration.
+ *
+ * This call changes the order.  The affiliate may be identified by affiliate_id (the affiliate oid)
+ * or by affiliate_email.
+ */
+export class AssignToAffiliate {
+    static async execute() {
+        const orderId = "DEMO-0009105981";
+        const opts = { _expand: "affiliate" };
+
+        const req = {
+            affiliate_id: 94822,
+            affiliate_sub_id: "bobby"
+        };
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.assignToAffiliate(orderId, req, opts, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data, response);
+                    }
+                });
+            });
+            console.log(apiResponse);
+
+            // Check for errors
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                console.log("Assignment could not be made. See error log.");
+                return;
+            }
+
+            // Check success
+            if (apiResponse.success) {
+                console.log("Order was assigned successfully.");
+            }
+        } catch (error) {
+            console.error("API Exception:", error);
+            console.log("Order could not be assigned due to an API error.");
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// AssignToAffiliate.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -360,10 +422,9 @@ import { orderApi } from '../api.js';
 export class CancelOrder {
     /**
      * Attempts to cancel a specific order
-     * @param apiKey The API key for authentication
      * @returns Promise resolving to whether the order was successfully canceled
      */
-    static async execute(apiKey) {
+    static async execute() {
         const orderId = "DEMO-0009104390";
 
         try {
@@ -397,12 +458,7 @@ export class CancelOrder {
     }
 }
 
-// Example usage
-async function cancelOrderExample() {
-    const apiKey = "your-api-key-here"; // Replace with actual API key
-    const result = await CancelOrder.execute(apiKey);
-    console.log(result ? "Order cancellation successful" : "Order cancellation failed");
-}
+// CancelOrder.execute().then(result => console.log(result ? "Order cancellation successful" : "Order cancellation failed"));
 ```
 
 
@@ -549,24 +605,29 @@ import { orderApi } from '../api.js';
  * However, deleting test orders will be useful to keep your order history tidy.  Still, any order
  * may be deleted.
  */
-export async function execute() {
-    const orderId = "DEMO-0008104390";
+export class DeleteOrder {
+    static async execute() {
+        const orderId = "DEMO-0008104390";
 
-    try {
-        await new Promise((resolve, reject) => {
-            orderApi.deleteOrder(orderId, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
+        try {
+            await new Promise((resolve, reject) => {
+                orderApi.deleteOrder(orderId, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data, response);
+                    }
+                });
             });
-        });
-        console.log("Order was deleted successfully.");
-    } catch (error) {
-        console.error("An error occurred while deleting the order:", error);
+            console.log("Order was deleted successfully.");
+        } catch (error) {
+            console.error("An error occurred while deleting the order:", error);
+        }
     }
 }
+
+// Optional: If you want to call the method
+// DeleteOrder.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -617,96 +678,101 @@ import {orderApi} from '../api.js';
  * As a reminder, if you wish to create a new order from scratch, use the CheckoutApi or ChannelPartnerApi.
  * The OrderApi is for managing existing orders.
  */
-export async function execute() {
-    try {
-        // For this example, we're going to change the items after we duplicate the order, so
-        // the only expansion properties we need are the items.
-        // See: https://www.ultracart.com/api/ for a list of all expansions.
-        const expansion = "items";
+export class DuplicateOrder {
+    static async execute() {
+        try {
+            // For this example, we're going to change the items after we duplicate the order, so
+            // the only expansion properties we need are the items.
+            // See: https://www.ultracart.com/api/ for a list of all expansions.
+            const expansion = "items";
 
-        // Step 1. Duplicate the order
-        const orderIdToDuplicate = "DEMO-0009104436";
-        const apiResponse = await new Promise((resolve, reject) => {
-            orderApi.duplicateOrder(orderIdToDuplicate, {_expand: expansion}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data);
-                }
+            // Step 1. Duplicate the order
+            const orderIdToDuplicate = "DEMO-0009104436";
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.duplicateOrder(orderIdToDuplicate, {_expand: expansion}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
-        const newOrder = apiResponse.order;
+            const newOrder = apiResponse.order;
 
-        // Step 2. Update the items. Create a new items array and assign it to the order to remove the old ones completely.
-        const item = {
-            merchant_item_id: "simple_teapot",
-            quantity: 1,
-            description: "A lovely teapot",
-            distribution_center_code: "DFLT", // where is this item shipping out of?
-            cost: {
-                currency_code: "USD",
-                value: 9.99
-            },
-            weight: {
-                uom: "OZ",
-                value: 6
-            }
-        };
+            // Step 2. Update the items. Create a new items array and assign it to the order to remove the old ones completely.
+            const item = {
+                merchant_item_id: "simple_teapot",
+                quantity: 1,
+                description: "A lovely teapot",
+                distribution_center_code: "DFLT", // where is this item shipping out of?
+                cost: {
+                    currency_code: "USD",
+                    value: 9.99
+                },
+                weight: {
+                    uom: "OZ",
+                    value: 6
+                }
+            };
 
-        newOrder.items = [item];
-        const updateResponse = await new Promise((resolve, reject) => {
-            orderApi.updateOrder(
-                newOrder.order_id,
-                newOrder,
-                {_expand: expansion}
-                , function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+            newOrder.items = [item];
+            const updateResponse = await new Promise((resolve, reject) => {
+                orderApi.updateOrder(
+                    newOrder.order_id,
+                    newOrder,
+                    {_expand: expansion}
+                    , function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        const updatedOrder = updateResponse.order;
+            const updatedOrder = updateResponse.order;
 
-        // Step 3. process the payment.
-        // the request object below takes two optional arguments.
-        // The first is an amount if you wish to bill for an amount different from the order.
-        // We do not bill differently in this example.
-        // The second is card_verification_number_token, which is a token you can create by using our hosted fields to
-        // upload a CVV value. This will create a token you may use here. However, most merchants using the duplicate
-        // order method will be setting up an auto order for a customer. Those will not make use of the CVV, so we're
-        // not including it here. That is why the request object below is does not have any values set.
-        // For more info on hosted fields:
-        // See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377775/UltraCart+Hosted+Credit+Card+Fields
-        // See: https://github.com/UltraCart/sdk_samples/blob/master/hosted_fields/hosted_fields.html
+            // Step 3. process the payment.
+            // the request object below takes two optional arguments.
+            // The first is an amount if you wish to bill for an amount different from the order.
+            // We do not bill differently in this example.
+            // The second is card_verification_number_token, which is a token you can create by using our hosted fields to
+            // upload a CVV value. This will create a token you may use here. However, most merchants using the duplicate
+            // order method will be setting up an auto order for a customer. Those will not make use of the CVV, so we're
+            // not including it here. That is why the request object below is does not have any values set.
+            // For more info on hosted fields:
+            // See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377775/UltraCart+Hosted+Credit+Card+Fields
+            // See: https://github.com/UltraCart/sdk_samples/blob/master/hosted_fields/hosted_fields.html
 
-        const processPaymentRequest = {};
-        const paymentResponse = await new Promise((resolve, reject) => {
-            orderApi.processPayment(
-                newOrder.order_id,
-                processPaymentRequest
-                , function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+            const processPaymentRequest = {};
+            const paymentResponse = await new Promise((resolve, reject) => {
+                orderApi.processPayment(
+                    newOrder.order_id,
+                    processPaymentRequest
+                    , function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        // do whatever you wish with this
-        const transactionDetails = paymentResponse.payment_transaction;
+            // do whatever you wish with this
+            const transactionDetails = paymentResponse.payment_transaction;
 
-        console.log("New Order (after updated items):");
-        console.log(JSON.stringify(updatedOrder, null, 2));
-        console.log("Payment Response:");
-        console.log(JSON.stringify(paymentResponse, null, 2));
-    } catch (error) {
-        console.error("An error occurred while duplicating and processing the order:", error);
+            console.log("New Order (after updated items):");
+            console.log(JSON.stringify(updatedOrder, null, 2));
+            console.log("Payment Response:");
+            console.log(JSON.stringify(paymentResponse, null, 2));
+        } catch (error) {
+            console.error("An error occurred while duplicating and processing the order:", error);
+        }
     }
 }
+
+// Optional: If you want to call the method
+// DuplicateOrder.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1228,8 +1294,55 @@ For the calling merchant&#39;s Accounts Receivable orders, returns a value -&gt;
 
 ### Example
 
+```javascript
+import { orderApi } from '../api.js';
 
-(No example for this operation).
+/**
+ * OrderApi.getAccountsReceivableDetailValueHistogram() looks at the merchant's orders in the Accounts Receivable
+ * stage and counts how many times each value of one payment transaction detail appears.  For example, the detail
+ * "ucTransactionType" might produce {"Sale": 12, "Auth": 3}.
+ *
+ * This is primarily an internal API call.  It drives the autocomplete on the detail value input of the
+ * Accounts Receivable filter screen.  It is doubtful you would ever need to use it.
+ *
+ * Parameters:
+ *   detail   (required) the name of a payment transaction detail, as found in order.payment.transactions[].details[].name
+ *   gateway  (optional, in opts) limit the histogram to transactions on this gateway.  Valid gateway and detail
+ *            names are returned by getAccountsReceivableGatewayDetailNames().
+ *
+ * Caveats:
+ *   - Read only.  Requires the order_read scope.
+ *   - The SDK does not define a response model for this call, so data is always null.  A successful call
+ *     (no error) is all the SDK reports back.
+ */
+export class GetAccountsReceivableDetailValueHistogram {
+    static async execute() {
+        const detail = 'ucTransactionType';
+
+        // To limit the histogram to one gateway, add gateway: '<gateway name>'
+        const opts = {};
+
+        try {
+            await new Promise((resolve, reject) => {
+                orderApi.getAccountsReceivableDetailValueHistogram(detail, opts, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            console.log(`Histogram for transaction detail '${detail}' retrieved successfully.`);
+        } catch (error) {
+            console.error('Error retrieving the detail value histogram:', error);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// GetAccountsReceivableDetailValueHistogram.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -1265,8 +1378,46 @@ For the calling merchant&#39;s Accounts Receivable orders, returns the distinct 
 
 ### Example
 
+```javascript
+import { orderApi } from '../api.js';
 
-(No example for this operation).
+/**
+ * OrderApi.getAccountsReceivableGatewayDetailNames() looks at the merchant's orders in the Accounts Receivable
+ * stage and returns each payment gateway name found on their transactions, paired with the transaction detail
+ * names seen on that gateway.
+ *
+ * This is primarily an internal API call.  It drives the cascading gateway / detail name pickers on the
+ * Accounts Receivable filter screen.  The names it returns are the valid inputs for
+ * getAccountsReceivableDetailValueHistogram().  It is doubtful you would ever need to use it.
+ *
+ * Caveats:
+ *   - Read only.  No parameters.  Requires the order_read scope.
+ *   - The SDK does not define a response model for this call, so data is always null.  A successful call
+ *     (no error) is all the SDK reports back.
+ */
+export class GetAccountsReceivableGatewayDetailNames {
+    static async execute() {
+        try {
+            await new Promise((resolve, reject) => {
+                orderApi.getAccountsReceivableGatewayDetailNames(function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            console.log('Accounts receivable gateway / detail names retrieved successfully.');
+        } catch (error) {
+            console.error('Error retrieving the gateway / detail names:', error);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// GetAccountsReceivableGatewayDetailNames.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -1506,63 +1657,68 @@ import {orderApi} from '../api.js';
  * this order token.  You many extract that from the Request.QueryString object, then turn around and call getOrderByToken
  * to get the order object.
  */
-export async function execute() {
-    // The expansion variable instructs UltraCart how much information to return.  The order object is large and
-    // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
-    // payload size.
-    // see www.ultracart.com/api/ for all the expansion fields available (this list below may become stale)
-    /*
-    Possible Order Expansions:
-    affiliate           affiliate.ledger                    auto_order
-    billing             channel_partner                     checkout
-    coupon              customer_profile                    digital_order
-    edi                 fraud_score                         gift
-    gift_certificate    internal                            item
-    linked_shipment     marketing                           payment
-    payment.transaction quote                               salesforce
-    shipping            shipping.tracking_number_details    summary
-    taxes
-    */
-    const expansion = "billing,checkout,coupon,customer_profile,item,payment,shipping,summary,taxes";
+export class GetOrderByToken {
+    static async execute() {
+        // The expansion variable instructs UltraCart how much information to return.  The order object is large and
+        // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
+        // payload size.
+        // see www.ultracart.com/api/ for all the expansion fields available (this list below may become stale)
+        /*
+        Possible Order Expansions:
+        affiliate           affiliate.ledger                    auto_order
+        billing             channel_partner                     checkout
+        coupon              customer_profile                    digital_order
+        edi                 fraud_score                         gift
+        gift_certificate    internal                            item
+        linked_shipment     marketing                           payment
+        payment.transaction quote                               salesforce
+        shipping            shipping.tracking_number_details    summary
+        taxes
+        */
+        const expansion = "billing,checkout,coupon,customer_profile,item,payment,shipping,summary,taxes";
 
-    // the token will be in a Request.QueryString parameter defined by you within your storefront.
-    // StoreFront -> Privacy and Tracking -> Advanced -> CustomThankYouUrl
-    // Example would be: www.mysite.com/receipt.aspx?OrderToken=[OrderToken]
+        // the token will be in a Request.QueryString parameter defined by you within your storefront.
+        // StoreFront -> Privacy and Tracking -> Advanced -> CustomThankYouUrl
+        // Example would be: www.mysite.com/receipt.aspx?OrderToken=[OrderToken]
 
-    // Assuming this is collected from query parameters
-    // TODO: Replace with actual method of obtaining order token
-    const orderToken = "DEMO:UZBOGywSKKwD2a5wx5JwmkwyIPNsGrDHNPiHfxsi0iAEcxgo9H74J/l6SR3X8g=="; // this won't work for you...
-    // to generate an order token manually for testing, set generateOrderToken.ts
-    // TODO (for you, the merchant): handle missing order token (perhaps this page somehow called by a search engine, etc).
+        // Assuming this is collected from query parameters
+        // TODO: Replace with actual method of obtaining order token
+        const orderToken = "DEMO:UZBOGywSKKwD2a5wx5JwmkwyIPNsGrDHNPiHfxsi0iAEcxgo9H74J/l6SR3X8g=="; // this won't work for you...
+        // to generate an order token manually for testing, set generateOrderToken.ts
+        // TODO (for you, the merchant): handle missing order token (perhaps this page somehow called by a search engine, etc).
 
-    const orderTokenQuery = {
-        order_token: orderToken
-    };
+        const orderTokenQuery = {
+            order_token: orderToken
+        };
 
-    try {
-        const apiResponse = await new Promise((resolve, reject) => {
-            orderApi.getOrderByToken(
-                orderTokenQuery,
-                {_expand: expansion}, function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.getOrderByToken(
+                    orderTokenQuery,
+                    {_expand: expansion}, function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        const order = apiResponse.order;
+            const order = apiResponse.order;
 
-        if (order) {
-            console.log(JSON.stringify(order, null, 2));
-        } else {
-            console.log('No order found');
+            if (order) {
+                console.log(JSON.stringify(order, null, 2));
+            } else {
+                console.log('No order found');
+            }
+        } catch (error) {
+            console.error('Error fetching order:', error);
         }
-    } catch (error) {
-        console.error('Error fetching order:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetOrderByToken.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1619,46 +1775,51 @@ import {orderApi} from '../api.js';
  * Possible Errors:
  * order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
  */
-export async function execute() {
-    const orderId = "DEMO-0009104976";
+export class GetOrderCustomerActivity {
+    static async execute() {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response = await new Promise((resolve, reject) => {
-            orderApi.getOrderCustomerActivity(
-                orderId
-                , function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+        try {
+            const response = await new Promise((resolve, reject) => {
+                orderApi.getOrderCustomerActivity(
+                    orderId
+                    , function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        console.log('Customer activity for: ' + response.email);
+            console.log('Customer activity for: ' + response.email);
 
-        const customerActivity = response.customer_activity;
+            const customerActivity = response.customer_activity;
 
-        if (!customerActivity) {
-            console.log('No customer activity found for this order.');
-            return;
+            if (!customerActivity) {
+                console.log('No customer activity found for this order.');
+                return;
+            }
+
+            console.log('Globally unsubscribed: ' + customerActivity.global_unsubscribed);
+            console.log('Spam complaint: ' + customerActivity.spam_complaint);
+
+            const activities = customerActivity.activities || [];
+
+            for (const activity of activities) {
+                console.log(new Date(activity.ts).toISOString()
+                    + ' - ' + activity.type
+                    + ' - ' + activity.action
+                    + (activity.subject ? ' - ' + activity.subject : ''));
+            }
+        } catch (error) {
+            console.error('Error fetching customer activity:', error);
         }
-
-        console.log('Globally unsubscribed: ' + customerActivity.global_unsubscribed);
-        console.log('Spam complaint: ' + customerActivity.spam_complaint);
-
-        const activities = customerActivity.activities || [];
-
-        for (const activity of activities) {
-            console.log(new Date(activity.ts).toISOString()
-                + ' - ' + activity.type
-                + ' - ' + activity.action
-                + (activity.subject ? ' - ' + activity.subject : ''));
-        }
-    } catch (error) {
-        console.error('Error fetching customer activity:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetOrderCustomerActivity.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1703,31 +1864,36 @@ import {orderApi} from '../api.js';
  * Possible Errors:
  * Order.channelPartnerOid is null -> "Order is not associated with an EDI channel partner."
  */
-export async function execute() {
-    const orderId = "DEMO-0009104976";
+export class GetOrderEdiDocuments {
+    static async execute() {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response = await new Promise((resolve, reject) => {
-            orderApi.getOrderEdiDocuments(
-                orderId
-                , function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+        try {
+            const response = await new Promise((resolve, reject) => {
+                orderApi.getOrderEdiDocuments(
+                    orderId
+                    , function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        const documents = response.ediDocuments || [];
+            const documents = response.ediDocuments || [];
 
-        for (const doc of documents) {
-            console.log(JSON.stringify(doc, null, 2));
+            for (const doc of documents) {
+                console.log(JSON.stringify(doc, null, 2));
+            }
+        } catch (error) {
+            console.error('Error fetching EDI documents:', error);
         }
-    } catch (error) {
-        console.error('Error fetching EDI documents:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetOrderEdiDocuments.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1782,45 +1948,50 @@ import {orderApi} from '../api.js';
  * Possible Errors:
  * order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
  */
-export async function execute() {
-    const orderId = "DEMO-0009104976";
+export class GetOrderEmails {
+    static async execute() {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response = await new Promise((resolve, reject) => {
-            orderApi.getOrderEmails(
-                orderId
-                , function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+        try {
+            const response = await new Promise((resolve, reject) => {
+                orderApi.getOrderEmails(
+                    orderId
+                    , function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        const emails = response.emails || [];
+            const emails = response.emails || [];
 
-        if (emails.length === 0) {
-            console.log('No emails were sent for this order.');
-            return;
+            if (emails.length === 0) {
+                console.log('No emails were sent for this order.');
+                return;
+            }
+
+            for (const email of emails) {
+                console.log(email.send_dts + ' - ' + email.email + ' - ' + email.subject);
+
+                const status = [];
+                if (email.delivered) status.push('delivered ' + email.delivery_dts);
+                if (email.opened) status.push('opened ' + email.opened_dts);
+                if (email.clicked) status.push('clicked ' + email.clicked_dts);
+                if (email.skipped) status.push('skipped: ' + email.skip_reason);
+                if (email.bounce_type) status.push('bounced ' + email.bounce_type + '/' + email.bounce_sub_type);
+
+                console.log('    ' + (status.length ? status.join(', ') : 'no delivery events recorded'));
+            }
+        } catch (error) {
+            console.error('Error fetching order emails:', error);
         }
-
-        for (const email of emails) {
-            console.log(email.send_dts + ' - ' + email.email + ' - ' + email.subject);
-
-            const status = [];
-            if (email.delivered) status.push('delivered ' + email.delivery_dts);
-            if (email.opened) status.push('opened ' + email.opened_dts);
-            if (email.clicked) status.push('clicked ' + email.clicked_dts);
-            if (email.skipped) status.push('skipped: ' + email.skip_reason);
-            if (email.bounce_type) status.push('bounced ' + email.bounce_type + '/' + email.bounce_sub_type);
-
-            console.log('    ' + (status.length ? status.join(', ') : 'no delivery events recorded'));
-        }
-    } catch (error) {
-        console.error('Error fetching order emails:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetOrderEmails.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1877,47 +2048,52 @@ import {orderApi} from '../api.js';
  * Possible Errors:
  * order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
  */
-export async function execute() {
-    const orderId = "DEMO-0009104976";
+export class GetOrderPageViewHistory {
+    static async execute() {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response = await new Promise((resolve, reject) => {
-            orderApi.getOrderPageViewHistory(
-                orderId
-                , function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+        try {
+            const response = await new Promise((resolve, reject) => {
+                orderApi.getOrderPageViewHistory(
+                    orderId
+                    , function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        console.log('Session referrer: ' + (response.referrer || '(none captured)'));
+            console.log('Session referrer: ' + (response.referrer || '(none captured)'));
 
-        const pageViews = response.page_views || [];
+            const pageViews = response.page_views || [];
 
-        if (pageViews.length === 0) {
-            console.log('No page views were captured for this order.');
-            return;
-        }
-
-        for (const pageView of pageViews) {
-            console.log(pageView.view_dts + ' - ' + pageView.url
-                + (pageView.time_on_page ? ' (' + pageView.time_on_page + 's on page)' : ''));
-
-            for (const param of pageView.params || []) {
-                console.log('    param ' + param.name + ' = ' + param.value);
+            if (pageViews.length === 0) {
+                console.log('No page views were captured for this order.');
+                return;
             }
 
-            for (const meta of pageView.meta_data || []) {
-                console.log('    meta  ' + meta.name + ' = ' + meta.value);
+            for (const pageView of pageViews) {
+                console.log(pageView.view_dts + ' - ' + pageView.url
+                    + (pageView.time_on_page ? ' (' + pageView.time_on_page + 's on page)' : ''));
+
+                for (const param of pageView.params || []) {
+                    console.log('    param ' + param.name + ' = ' + param.value);
+                }
+
+                for (const meta of pageView.meta_data || []) {
+                    console.log('    meta  ' + meta.name + ' = ' + meta.value);
+                }
             }
+        } catch (error) {
+            console.error('Error fetching page view history:', error);
         }
-    } catch (error) {
-        console.error('Error fetching page view history:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetOrderPageViewHistory.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1953,8 +2129,61 @@ Creates a new cart using cloned information from the order, but with a specific 
 
 ### Example
 
+```javascript
+import { orderApi } from '../api.js';
 
-(No example for this operation).
+/**
+ * OrderApi.getOrderUpsellCart() creates a new shopping cart using cloned information from an existing order, but
+ * with the items and coupons you specify.  Use it to build a post-purchase upsell offer for a customer.
+ *
+ * Parameters:
+ *   order_id             (required) the order to clone the cart information from
+ *   upsell_cart_request  (required) the cart contents:
+ *       items          the items (item_id and quantity) to put in the new cart
+ *       coupon_codes   coupons to apply to the new cart
+ *       checkout_url   (optional) a checkout URL to return the customer to
+ *   _expand              (optional, in opts) the expansion to apply to the returned object.  See https://www.ultracart.com/api/
+ *
+ * Caveats:
+ *   - Despite the "get" in the name, this is a PUT that creates a new cart every time it is called.
+ *   - Requires the order_read scope.
+ */
+export class GetOrderUpsellCart {
+    static async execute() {
+        const orderId = 'DEMO-0009106442';
+
+        const upsellCartRequest = {
+            items: [{ item_id: 'SHIRT', quantity: 1 }],
+            coupon_codes: ['10POFF']
+        };
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.getOrderUpsellCart(orderId, upsellCartRequest, {}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                return;
+            }
+
+            console.log(JSON.stringify(apiResponse, null, 2));
+        } catch (error) {
+            console.error('Error creating the upsell cart:', error);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// GetOrderUpsellCart.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -2002,29 +2231,31 @@ import { orderApi } from '../api.js';
  * For this email, we will query all orders for a particular email address. The getOrdersByQuery() example
  * illustrates using a date range to filter and select orders.
  */
-export async function execute() {
-    const orders = [];
+export class GetOrders {
+    static async execute() {
+        const orders = [];
 
-    let iteration = 1;
-    let offset = 0;
-    const limit = 200;
-    let moreRecordsToFetch = true;
+        let iteration = 1;
+        let offset = 0;
+        const limit = 200;
+        let moreRecordsToFetch = true;
 
-    while (moreRecordsToFetch) {
-        console.log(`executing iteration ${iteration}<br>`);
-        const chunkOfOrders = await getOrderChunk(offset, limit);
-        orders.push(...chunkOfOrders);
-        offset = offset + limit;
-        moreRecordsToFetch = chunkOfOrders.length === limit;
-        iteration++;
+        while (moreRecordsToFetch) {
+            console.log(`executing iteration ${iteration}<br>`);
+            const chunkOfOrders = await getOrderChunk(offset, limit);
+            orders.push(...chunkOfOrders);
+            offset = offset + limit;
+            moreRecordsToFetch = chunkOfOrders.length === limit;
+            iteration++;
+        }
+
+        // this could get verbose...
+        for (const order of orders) {
+            console.log(JSON.stringify(order, null, 2));
+        }
+
+        console.log(orders);
     }
-
-    // this could get verbose...
-    for (const order of orders) {
-        console.log(JSON.stringify(order, null, 2));
-    }
-
-    console.log(orders);
 }
 
 /**
@@ -2102,6 +2333,9 @@ async function getOrderChunk(offset, limit) {
         return [];
     }
 }
+
+// Optional: If you want to call the method
+// GetOrders.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -2174,105 +2408,110 @@ import {orderApi} from '../api.js';
  * This method is useful when you need to query a defined set of orders and would like to avoid querying them
  * one at a time.
  */
-export async function execute() {
-    // The expansion variable instructs UltraCart how much information to return.
-    // see www.ultracart.com/api/ for all the expansion fields available (this list below may become stale)
-    /*
-    Possible Order Expansions:
-    affiliate           affiliate.ledger                    auto_order
-    billing             channel_partner                     checkout
-    coupon              customer_profile                    digital_order
-    edi                 fraud_score                         gift
-    gift_certificate    internal                            item
-    linked_shipment     marketing                           payment
-    payment.transaction quote                               salesforce
-    shipping            shipping.tracking_number_details    summary
-    taxes
-    */
-    const expansion = "item,summary,billing,shipping,shipping.tracking_number_details";
+export class GetOrdersBatch {
+    static async execute() {
+        // The expansion variable instructs UltraCart how much information to return.
+        // see www.ultracart.com/api/ for all the expansion fields available (this list below may become stale)
+        /*
+        Possible Order Expansions:
+        affiliate           affiliate.ledger                    auto_order
+        billing             channel_partner                     checkout
+        coupon              customer_profile                    digital_order
+        edi                 fraud_score                         gift
+        gift_certificate    internal                            item
+        linked_shipment     marketing                           payment
+        payment.transaction quote                               salesforce
+        shipping            shipping.tracking_number_details    summary
+        taxes
+        */
+        const expansion = "item,summary,billing,shipping,shipping.tracking_number_details";
 
-    const orderBatch = {
-        order_ids: ["DEMO-0009104390", "DEMO-0009104391", "DEMO-0009104392"]
-    };
+        const orderBatch = {
+            order_ids: ["DEMO-0009104390", "DEMO-0009104391", "DEMO-0009104392"]
+        };
 
-    try {
-        const apiResponse = await new Promise((resolve, reject) => {
-            orderApi.getOrdersBatch(
-                orderBatch,
-                {_expand: expansion}, function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.getOrdersBatch(
+                    orderBatch,
+                    {_expand: expansion}, function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        if (apiResponse.error) {
-            console.error(apiResponse.error.developer_message);
-            console.error(apiResponse.error.user_message);
-            process.exit(1);
-        }
-
-        const orders = apiResponse.orders || [];
-
-        if (orders.length === 0) {
-            console.error("There were no orders returned by this query.");
-        }
-
-        // do something with the orders. for this example, we're just accessing many properties as illustration.
-        for (const order of orders) {
-            const summary = order.summary;
-            const actualShippingCost = summary?.actual_shipping?.localized ?? 0;
-
-            const currentStage = order.current_stage;
-            const sAddr = order.shipping;
-            const trackingNumbers = sAddr?.tracking_numbers || [];
-
-            for (const trackingNumber of trackingNumbers) {
-                // do something with tracking number here.
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                process.exit(1);
             }
 
-            // Here's how to access the shipping information. Do something with the variables.
-            const sfname = order.shipping?.first_name;
-            const slname = order.shipping?.last_name;
-            const saddress1 = order.shipping?.address1;
-            const saddress2 = order.shipping?.address2;
-            const scity = order.shipping?.city;
-            const sregion = order.shipping?.state_region;
-            const sccode = order.shipping?.country_code;
-            const spcode = order.shipping?.postal_code;
-            const sdayphone = order.shipping?.day_phone;
-            const shippingMethod = order.shipping?.shipping_method;
+            const orders = apiResponse.orders || [];
 
-            // Here's how to access the billing information. Do something with the variables.
-            const billingAddress1 = order.billing?.address1;
-            const billingAddress2 = order.billing?.address2;
-            const billingCity = order.billing?.city;
-            const billingStateRegion = order.billing?.state_region;
-            const billingCountryCode = order.billing?.country_code;
-            const billingPostalCode = order.billing?.postal_code;
-            const email = order.billing?.email; // email is located on the billing object.
-
-            // here is how to access the items
-            const items = order.items || [];
-            for (const item of items) {
-                const qty = item.quantity;
-                const itemId = item.merchant_item_id;
-                const description = item.description;
-                const cost = item.cost?.localized;
-                const costFormatted = item.cost?.localized_formatted; // cost with symbols.
+            if (orders.length === 0) {
+                console.error("There were no orders returned by this query.");
             }
-        }
 
-        // this could get verbose depending on the size of your batch ...
-        for (const order of orders) {
-            console.log(JSON.stringify(order, null, 2));
+            // do something with the orders. for this example, we're just accessing many properties as illustration.
+            for (const order of orders) {
+                const summary = order.summary;
+                const actualShippingCost = summary?.actual_shipping?.localized ?? 0;
+
+                const currentStage = order.current_stage;
+                const sAddr = order.shipping;
+                const trackingNumbers = sAddr?.tracking_numbers || [];
+
+                for (const trackingNumber of trackingNumbers) {
+                    // do something with tracking number here.
+                }
+
+                // Here's how to access the shipping information. Do something with the variables.
+                const sfname = order.shipping?.first_name;
+                const slname = order.shipping?.last_name;
+                const saddress1 = order.shipping?.address1;
+                const saddress2 = order.shipping?.address2;
+                const scity = order.shipping?.city;
+                const sregion = order.shipping?.state_region;
+                const sccode = order.shipping?.country_code;
+                const spcode = order.shipping?.postal_code;
+                const sdayphone = order.shipping?.day_phone;
+                const shippingMethod = order.shipping?.shipping_method;
+
+                // Here's how to access the billing information. Do something with the variables.
+                const billingAddress1 = order.billing?.address1;
+                const billingAddress2 = order.billing?.address2;
+                const billingCity = order.billing?.city;
+                const billingStateRegion = order.billing?.state_region;
+                const billingCountryCode = order.billing?.country_code;
+                const billingPostalCode = order.billing?.postal_code;
+                const email = order.billing?.email; // email is located on the billing object.
+
+                // here is how to access the items
+                const items = order.items || [];
+                for (const item of items) {
+                    const qty = item.quantity;
+                    const itemId = item.merchant_item_id;
+                    const description = item.description;
+                    const cost = item.cost?.localized;
+                    const costFormatted = item.cost?.localized_formatted; // cost with symbols.
+                }
+            }
+
+            // this could get verbose depending on the size of your batch ...
+            for (const order of orders) {
+                console.log(JSON.stringify(order, null, 2));
+            }
+        } catch (error) {
+            console.error('Error fetching orders batch:', error);
         }
-    } catch (error) {
-        console.error('Error fetching orders batch:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetOrdersBatch.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -2626,8 +2865,62 @@ This method adds items to an order in the hold stage and releases it
 
 ### Example
 
+```javascript
+import { orderApi } from '../api.js';
 
-(No example for this operation).
+/**
+ * OrderApi.heldOrderAddItemsAndRelease() adds items to an order that is in the Hold stage and then releases the
+ * order from Hold so it continues on (normally to the Shipping Department).
+ *
+ * Parameters:
+ *   order_id                       (required) an order currently in the Hold stage
+ *   add_items_and_release_request  (required) items to add.  Each needs at least merchant_item_id and quantity.
+ *   _expand                        (optional, in opts) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+ *
+ * Caveats:
+ *   - This changes the order.  The added items are FREE items, because payment has already been taken.
+ *   - The order must be in the Hold stage.  Once released it is no longer held, so this only works once per order.
+ *   - Requires the order_write scope.
+ */
+export class HeldOrderAddItemsAndRelease {
+    static async execute() {
+        const orderId = 'DEMO-0009105942'; // an order in the Hold stage
+
+        const addItemsAndReleaseRequest = {
+            items: [{ merchant_item_id: 'PDF', quantity: 1 }]
+        };
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.heldOrderAddItemsAndRelease(orderId, addItemsAndReleaseRequest, { _expand: 'item' }, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                return;
+            }
+
+            const order = apiResponse.order;
+            console.log(`${order.order_id} is now in stage: ${order.current_stage}`);
+            for (const item of order.items) {
+                console.log(`  ${item.item_index}: ${item.merchant_item_id} x ${item.quantity}`);
+            }
+        } catch (error) {
+            console.error('Error adding items and releasing the order:', error);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// HeldOrderAddItemsAndRelease.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -2664,8 +2957,53 @@ This method releases an order from the hold stage
 
 ### Example
 
+```javascript
+import { orderApi } from '../api.js';
 
-(No example for this operation).
+/**
+ * OrderApi.heldOrderRelease() releases an order from the Hold stage so it continues on (normally to the
+ * Shipping Department).  To add free items to the order at the same time, see heldOrderAddItemsAndRelease.js.
+ *
+ * Parameters:
+ *   order_id  (required) an order currently in the Hold stage
+ *   _expand   (optional, in opts) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+ *
+ * Caveats:
+ *   - This changes the order stage.  Once released the order is no longer held, so this only works once per order.
+ *   - Requires the order_write scope.
+ */
+export class HeldOrderRelease {
+    static async execute() {
+        const orderId = 'DEMO-0009105942'; // an order in the Hold stage
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.heldOrderRelease(orderId, { _expand: 'summary' }, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                return;
+            }
+
+            const order = apiResponse.order;
+            console.log(`${order.order_id} is now in stage: ${order.current_stage}`);
+        } catch (error) {
+            console.error('Error releasing the order:', error);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// HeldOrderRelease.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -2834,21 +3172,21 @@ Process payment on order
 ```javascript
 import {orderApi} from '../api.js';
 
-class ProcessPayment {
-    /*
-     * OrderApi.processPayment() was designed to charge a customer for an order. It was created to work in tandem with
-     * duplicateOrder(), which does not accomplish payment on its own. The use-case for this method is to
-     * duplicate a customer's order and then charge them for it. duplicateOrder() does not charge the customer again,
-     * which is why processPayment() exists.
-     *
-     * These are the steps for cloning an existing order and charging the customer for it.
-     * 1. duplicateOrder
-     * 2. updateOrder (if you wish to change any part of it)
-     * 3. processPayment to charge the customer.
-     *
-     * As a reminder, if you wish to create a new order from scratch, use the CheckoutApi or ChannelPartnerApi.
-     * The OrderApi is for managing existing orders.
-     */
+/*
+ * OrderApi.processPayment() was designed to charge a customer for an order. It was created to work in tandem with
+ * duplicateOrder(), which does not accomplish payment on its own. The use-case for this method is to
+ * duplicate a customer's order and then charge them for it. duplicateOrder() does not charge the customer again,
+ * which is why processPayment() exists.
+ *
+ * These are the steps for cloning an existing order and charging the customer for it.
+ * 1. duplicateOrder
+ * 2. updateOrder (if you wish to change any part of it)
+ * 3. processPayment to charge the customer.
+ *
+ * As a reminder, if you wish to create a new order from scratch, use the CheckoutApi or ChannelPartnerApi.
+ * The OrderApi is for managing existing orders.
+ */
+export class ProcessPayment {
     static async execute() {
         const expansion = "items";   // for this example, we're going to change the items after we duplicate the order, so
                                      // the only expansion properties we need are the items.
@@ -2978,7 +3316,8 @@ class ProcessPayment {
     }
 }
 
-export default ProcessPayment;
+// Optional: If you want to call the method
+// ProcessPayment.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -3135,8 +3474,68 @@ Replaces a single order item id with another merchant_item_id, leaving all other
 
 ### Example
 
+```javascript
+import { orderApi } from '../api.js';
 
-(No example for this operation).
+/**
+ * OrderApi.replaceOrderItemMerchantItemId() swaps the item id on one order item for another merchant_item_id,
+ * leaving every other attribute and property of that item unchanged.
+ * It is a custom method created for a merchant who needed to correct item ids after shipping errors.
+ * It is doubtful you will ever need this method.
+ *
+ * Parameters:
+ *   order_id                       (required) the order to change
+ *   replace_order_item_id_request  (required):
+ *       order_id                       the same order id
+ *       item_index                     which order item to change.  Must match order.items[].item_index
+ *       merchant_item_id               the item id currently on that order item
+ *       replacement_merchant_item_id   the item id to put in its place
+ *   _expand                        (optional, in opts) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+ *
+ * Caveats:
+ *   - This changes the order.
+ *   - Requires the order_write scope.
+ */
+export class ReplaceOrderItemMerchantItemId {
+    static async execute() {
+        const orderId = 'DEMO-0009106442';
+
+        const replaceRequest = {
+            order_id: orderId,
+            item_index: 1,
+            merchant_item_id: 'BONE',
+            replacement_merchant_item_id: 'SHIRT'
+        };
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.replaceOrderItemMerchantItemId(orderId, replaceRequest, { _expand: 'item' }, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                return;
+            }
+
+            for (const item of apiResponse.order.items) {
+                console.log(`${item.item_index}: ${item.merchant_item_id}`);
+            }
+        } catch (error) {
+            console.error('Error replacing the order item id:', error);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// ReplaceOrderItemMerchantItemId.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters

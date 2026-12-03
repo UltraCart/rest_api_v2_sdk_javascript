@@ -104,7 +104,7 @@ Retrieves a single group using the specified group id.
 ### Example
 
 ```javascript
-
+// Internal API. No sample provided.
 ```
 
 

@@ -17,7 +17,7 @@ import SfvbPageResponse from './SfvbPageResponse';
 /**
  * The SfvbPageSummary model module.
  * @module com.ultracart.admin.v2.models/SfvbPageSummary
- * @version 4.1.263
+ * @version 4.1.264
  */
 class SfvbPageSummary {
     /**

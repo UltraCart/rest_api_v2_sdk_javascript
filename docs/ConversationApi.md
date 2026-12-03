@@ -273,7 +273,7 @@ Delete a conversation canned message
 ### Example
 
 ```javascript
-
+// Internal API. No sample provided.
 ```
 
 

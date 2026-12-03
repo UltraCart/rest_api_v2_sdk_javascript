@@ -27,29 +27,44 @@ Adds a ledger entry for this gift certificate.
 ### Example
 
 ```javascript
-var ucApi = require('ultra_cart_rest_api_v2');
-const { apiClient } = require('../api.js');
-var luxon = require('luxon');
+import {giftCertificateApi} from '../api.js';
+import {DateTime} from 'luxon';
 
-var giftCertificateApi = new ucApi.GiftCertificateApi(apiClient);
+export class AddGiftCertificateLedgerEntry {
+    static async execute() {
+        const giftCertificateOid = 676813;
 
-let giftCertificateOid = 676813;
-let ledgerEntry = new ucApi.GiftCertificateLedgerEntry();
+        const ledgerEntry = {
+            amount: -65.35,  // this is the change amount in the gift certificate.  this is not a balance.  it will be subtracted from it.
+            description: "Customer bought something over the counter using this gift certificate.",
+            entry_dts: DateTime.now().setZone('America/New_York').toISO(),
+            gift_certificate_ledger_oid: 0,  // the system will assign an oid.  do not assign one here.
+            gift_certificate_oid: giftCertificateOid,  // this is an existing gift certificate oid.  I created it using createGiftCertificate.ts
+            reference_order_id: 'BLAH-12345' // if this ledger entry is related to an order, add it here, else use null.
+        };
 
-ledgerEntry.amount = -65.35;  // this is the change amount in the gift certificate.  this is not a balance.  it will be subtracted from it.
-ledgerEntry.description = "Customer bought something over the counter using this gift certificate.";
-ledgerEntry.entry_dts = luxon.DateTime.now().setZone('America/New_York').toISO();
-ledgerEntry.gift_certificate_ledger_oid = 0;  // the system will assign an oid.  do not assign one here.
-ledgerEntry.gift_certificate_oid = giftCertificateOid  // this is an existing gift certificate oid.  I created it using createGiftCertificate.ts
-ledgerEntry.reference_order_id = 'BLAH-12345'; // if this ledger entry is related to an order, add it here, else use null.
+        try {
+            // add ledger entry does not take an expansion variable.  it will return the entire object by default.
+            const apiResponse = await new Promise((resolve, reject) => {
+                giftCertificateApi.addGiftCertificateLedgerEntry(giftCertificateOid, ledgerEntry, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
 
+            const giftCertificate = apiResponse.gift_certificate;
+            console.log('giftCertificate', giftCertificate);
+        } catch (error) {
+            console.error('Error adding gift certificate ledger entry:', error);
+        }
+    }
+}
 
-// add ledger entry does not take an expansion variable.  it will return the entire object by default.
-giftCertificateApi.addGiftCertificateLedgerEntry(giftCertificateOid, ledgerEntry, 
-    function(error, data, response){
-        let giftCertificate = data.gift_certificate;    
-        console.log('giftCertificate', giftCertificate);
-    });
+// Optional: If you want to call the method
+// AddGiftCertificateLedgerEntry.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -100,7 +115,7 @@ export class CreateGiftCertificate {
 
         const giftCertificateCreateRequest = {
             amount: 200.00,
-            initial_ledger_description: "Created via TypeScript SDK",
+            initial_ledger_description: "Created via JavaScript SDK",
             merchant_note: "Internal comment here",
             email: "support@ultracart.com",
             expiration_dts: DateTime.now()
@@ -109,17 +124,13 @@ export class CreateGiftCertificate {
                 .toISO()
         };
 
-        const request = {
-            giftCertificateCreateRequest: giftCertificateCreateRequest
-        };
-
         // create does not take an expansion variable.  it will return the entire object by default.
         const gcResponse = await new Promise((resolve, reject) => {
-            giftCertificateApi.createGiftCertificate(request, function (error, data, response) {
+            giftCertificateApi.createGiftCertificate(giftCertificateCreateRequest, function (error, data, response) {
                 if (error) {
                     reject(error);
                 } else {
-                    resolve(data, response);
+                    resolve(data);
                 }
             });
         });

@@ -17,7 +17,7 @@ import ConversationPbxQueueMembers from './ConversationPbxQueueMembers';
 /**
  * The ConversationPbxQueue model module.
  * @module com.ultracart.admin.v2.models/ConversationPbxQueue
- * @version 4.1.263
+ * @version 4.1.264
  */
 class ConversationPbxQueue {
     /**
@@ -140,6 +140,9 @@ class ConversationPbxQueue {
             }
             if (data.hasOwnProperty('record_call')) {
                 obj['record_call'] = ApiClient.convertToType(data['record_call'], 'Boolean');
+            }
+            if (data.hasOwnProperty('ring_all_available_agents')) {
+                obj['ring_all_available_agents'] = ApiClient.convertToType(data['ring_all_available_agents'], 'Boolean');
             }
             if (data.hasOwnProperty('say')) {
                 obj['say'] = ApiClient.convertToType(data['say'], 'String');
@@ -362,6 +365,12 @@ ConversationPbxQueue.prototype['play_audio_uuid'] = undefined;
  * @member {Boolean} record_call
  */
 ConversationPbxQueue.prototype['record_call'] = undefined;
+
+/**
+ * If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.
+ * @member {Boolean} ring_all_available_agents
+ */
+ConversationPbxQueue.prototype['ring_all_available_agents'] = undefined;
 
 /**
  * Say text when a customer enters queue

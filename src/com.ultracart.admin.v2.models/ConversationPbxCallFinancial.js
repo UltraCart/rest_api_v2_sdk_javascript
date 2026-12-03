@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ConversationPbxCallFinancial model module.
  * @module com.ultracart.admin.v2.models/ConversationPbxCallFinancial
- * @version 4.1.263
+ * @version 4.1.264
  */
 class ConversationPbxCallFinancial {
     /**

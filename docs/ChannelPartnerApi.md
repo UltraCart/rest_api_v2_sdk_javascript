@@ -268,7 +268,7 @@ import {channelPartnerApi} from '../api.js';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supply a bad preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
  */
 export class DeleteChannelPartnerShipToPreference {
@@ -281,7 +281,7 @@ export class DeleteChannelPartnerShipToPreference {
         try {
             // Channel partner ship to preference OID to delete (usually obtained from getChannelPartnerShipToPreferences())
             const channelPartnerShiptoPreferenceOid = 67890;
-            const channelPartnerOid = 12345;
+            const channelPartnerOid = 18413;
 
             // Delete the channel partner ship to preference using a Promise wrapper
             await new Promise((resolve, reject) => {
@@ -930,56 +930,56 @@ import { channelPartnerApi } from '../api.js';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  * Supplying a bad channel partner shipto preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
  */
-export async function execute() {
-    console.log(`--- ${execute.name} ---`);
+export class GetChannelPartnerShipToPreference {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Channel partner OID and shipto preference OID
-        const channelPartnerOid = 12345;
-        const channelPartnerShiptoPreferenceOid = 67890;
+        try {
+            // Channel partner OID and shipto preference OID
+            const channelPartnerOid = 18413;
+            const channelPartnerShipToPreferenceOid = 67890;
 
-        // Retrieve channel partner shipto preference
-        const apiResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.getChannelPartnerShipToPreference(
-                channelPartnerOid,
-                channelPartnerShipToPreferenceOid
-            , function (error, data) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data);
-                }
+            // Retrieve channel partner shipto preference
+            const apiResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.getChannelPartnerShipToPreference(
+                    channelPartnerOid,
+                    channelPartnerShipToPreferenceOid
+                , function (error, data) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
 
-        // Check for errors in the API response
-        if (apiResponse.error) {
-            const error = apiResponse.error;
-            console.error(error.developer_message);
-            console.error(error.user_message);
-            process.exit(1);
+            // Check for errors in the API response
+            if (apiResponse.error) {
+                const error = apiResponse.error;
+                console.error(error.developer_message);
+                console.error(error.user_message);
+                process.exit(1);
+            }
+
+            // Extract and log the preference
+            const preference = apiResponse.ship_to_preference;
+            console.log(preference);
+
+        } catch (ex) {
+            // Handle any unexpected errors
+            const error = ex instanceof Error ? ex : new Error('Unknown error');
+            console.error(`Error: ${error.message}`);
+            console.error(error.stack);
         }
-
-        // Extract and log the preference
-        const preference = apiResponse.ship_to_preference;
-        console.log(preference);
-
-    } catch (ex) {
-        // Handle any unexpected errors
-        const error = ex instanceof Error ? ex : new Error('Unknown error');
-        console.error(`Error: ${error.message}`);
-        console.error(error.stack);
     }
 }
 
-// Optional: If you want to run this directly
-if (require.main === module) {
-    execute().catch(console.error);
-}
+// Optional: If you want to call the method
+// GetChannelPartnerShipToPreference.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1026,60 +1026,60 @@ import {channelPartnerApi} from '../api.js';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  */
-export async function execute() {
-    console.log(`--- ${execute.name} ---`);
+export class GetChannelPartnerShipToPreferences {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Channel partner OID
-        const channelPartnerOid = 12345;
+        try {
+            // Channel partner OID
+            const channelPartnerOid = 18413;
 
-        // Retrieve channel partner shipto preferences
-        const apiResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.getChannelPartnerShipToPreferences(channelPartnerOid, function (error, data) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data);
-                }
-            });
-        });
-
-        // Check for errors in the API response
-        if (apiResponse.error) {
-            const error = apiResponse.error;
-            console.error(error.developer_message);
-            console.error(error.user_message);
-            process.exit(1);
-        }
-
-        // Extract preferences
-        const preferences = apiResponse.shipToPreferences;
-
-        // Safely iterate and log preferences
-        if (preferences) {
-            preferences.forEach(preference => {
-                console.log(preference);
+            // Retrieve channel partner shipto preferences
+            const apiResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.getChannelPartnerShipToPreferences(channelPartnerOid, function (error, data) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
 
-            console.log(`Retrieved ${preferences.length} ship to preferences`);
-        } else {
-            console.log('No ship to preferences found');
+            // Check for errors in the API response
+            if (apiResponse.error) {
+                const error = apiResponse.error;
+                console.error(error.developer_message);
+                console.error(error.user_message);
+                process.exit(1);
+            }
+
+            // Extract preferences
+            const preferences = apiResponse.shipToPreferences;
+
+            // Safely iterate and log preferences
+            if (preferences) {
+                preferences.forEach(preference => {
+                    console.log(preference);
+                });
+
+                console.log(`Retrieved ${preferences.length} ship to preferences`);
+            } else {
+                console.log('No ship to preferences found');
+            }
+        } catch (ex) {
+            // Handle any unexpected errors
+            const error = ex instanceof Error ? ex : new Error('Unknown error');
+            console.error(`Error: ${error.message}`);
+            console.error(error.stack);
         }
-    } catch (ex) {
-        // Handle any unexpected errors
-        const error = ex instanceof Error ? ex : new Error('Unknown error');
-        console.error(`Error: ${error.message}`);
-        console.error(error.stack);
     }
 }
 
-// Optional: If you want to run this directly
-if (require.main === module) {
-    execute().catch(console.error);
-}
+// Optional: If you want to call the method
+// GetChannelPartnerShipToPreferences.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1217,154 +1217,154 @@ import { channelPartnerApi } from '../api.js';
  * The spreadsheet import docs will serve you well here. They describe many fields
  * https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377246/Channel+Partner+API+-+Spreadsheet+Import
  */
-export async function execute() {
-    console.log(`--- ${execute.name} ---`);
+export class ImportChannelPartnerOrder {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // ---------------------------------------------
-        // Example 1 - Order needs payment processing
-        // ---------------------------------------------
-        const order = {
-            associate_with_customer_profile_if_present: true,
-            auto_approve_purchase_order: true,
-            billto_address1: "11460 Johns Creek Parkway",
-            billto_address2: "Suite 101",
-            billto_city: "Duluth",
-            billto_company: "Widgets Inc",
-            billto_country_code: "US",
-            billto_day_phone: "6784153823",
-            billto_evening_phone: "6784154019",
-            billto_first_name: "John",
-            billto_last_name: "Smith",
-            billto_postal_code: "30097",
-            billto_state_region: "GA",
-            billto_title: "Sir",
-            cc_email: "orders@widgets.com",
-            channel_partner_order_id: "widget-1245-abc",
-            consider_recurring: false,
-            coupons: ["10OFF", "BUY1GET1"],
-            credit_card_expiration_month: 5,
-            credit_card_expiration_year: 2032,
-            credit_card_type: "VISA",
-            custom_field1: "Whatever",
-            custom_field2: "You",
-            custom_field3: "Want",
-            custom_field4: "Can",
-            custom_field5: "Go",
-            custom_field6: "In",
-            custom_field7: "CustomFields",
-            delivery_date: DateTime.now().toISO(),
-            email: "ceo@widgets.com",
-            gift: false,
-            gift_email: "sally@aol.com",
-            gift_message: "Congratulations on your promotion!",
-            hosted_fields_card_token: "7C97B0AAA26AB10180B4B29F00380101",
-            hosted_fields_cvv_token: "C684AB4336787F0180B4B51971380101",
-            ip_address: "34.125.95.217",
-            least_cost_route: true,
-            least_cost_route_shipping_methods: ["FedEx: Ground", "UPS: Ground", "USPS: Priority"],
-            mailing_list_opt_in: true,
-            no_realtime_payment_processing: false,
-            payment_method: "CreditCard",
-            rotating_transaction_gateway_code: "MyStripe",
-            screen_branding_theme_code: "SF1986",
-            ship_on_date: DateTime.now().toISO(),
-            ship_to_residential: true,
-            shipto_address1: "55 Main Street",
-            shipto_address2: "Suite 202",
-            shipto_city: "Duluth",
-            shipto_company: "Widgets Inc",
-            shipto_country_code: "US",
-            shipto_day_phone: "6785552323",
-            shipto_evening_phone: "7703334444",
-            shipto_first_name: "Sally",
-            shipto_last_name: "McGonkyDee",
-            shipto_postal_code: "30097",
-            shipto_state_region: "GA",
-            shipto_title: "Director",
-            skip_payment_processing: false,
-            special_instructions: "Please wrap this in bubble wrap because my FedEx delivery guy is abusive to packages",
-            store_completed: false,
-            storefront_host_name: "store.mysite.com",
-            store_if_payment_declines: false,
-            tax_county: "Gwinnett",
-            tax_exempt: false,
-            treat_warnings_as_errors: true,
+        try {
+            // ---------------------------------------------
+            // Example 1 - Order needs payment processing
+            // ---------------------------------------------
+            const order = {
+                associate_with_customer_profile_if_present: true,
+                auto_approve_purchase_order: true,
+                billto_address1: "11460 Johns Creek Parkway",
+                billto_address2: "Suite 101",
+                billto_city: "Duluth",
+                billto_company: "Widgets Inc",
+                billto_country_code: "US",
+                billto_day_phone: "6784153823",
+                billto_evening_phone: "6784154019",
+                billto_first_name: "John",
+                billto_last_name: "Smith",
+                billto_postal_code: "30097",
+                billto_state_region: "GA",
+                billto_title: "Sir",
+                cc_email: "orders@widgets.com",
+                channel_partner_order_id: "widget-1245-abc",
+                consider_recurring: false,
+                coupons: ["10OFF", "BUY1GET1"],
+                credit_card_expiration_month: 5,
+                credit_card_expiration_year: 2032,
+                credit_card_type: "VISA",
+                custom_field1: "Whatever",
+                custom_field2: "You",
+                custom_field3: "Want",
+                custom_field4: "Can",
+                custom_field5: "Go",
+                custom_field6: "In",
+                custom_field7: "CustomFields",
+                delivery_date: DateTime.now().toISO(),
+                email: "ceo@widgets.com",
+                gift: false,
+                gift_email: "sally@aol.com",
+                gift_message: "Congratulations on your promotion!",
+                hosted_fields_card_token: "7C97B0AAA26AB10180B4B29F00380101",
+                hosted_fields_cvv_token: "C684AB4336787F0180B4B51971380101",
+                ip_address: "34.125.95.217",
+                least_cost_route: true,
+                least_cost_route_shipping_methods: ["FedEx: Ground", "UPS: Ground", "USPS: Priority"],
+                mailing_list_opt_in: true,
+                no_realtime_payment_processing: false,
+                payment_method: "CreditCard",
+                rotating_transaction_gateway_code: "MyStripe",
+                screen_branding_theme_code: "SF1986",
+                ship_on_date: DateTime.now().toISO(),
+                ship_to_residential: true,
+                shipto_address1: "55 Main Street",
+                shipto_address2: "Suite 202",
+                shipto_city: "Duluth",
+                shipto_company: "Widgets Inc",
+                shipto_country_code: "US",
+                shipto_day_phone: "6785552323",
+                shipto_evening_phone: "7703334444",
+                shipto_first_name: "Sally",
+                shipto_last_name: "McGonkyDee",
+                shipto_postal_code: "30097",
+                shipto_state_region: "GA",
+                shipto_title: "Director",
+                skip_payment_processing: false,
+                special_instructions: "Please wrap this in bubble wrap because my FedEx delivery guy is abusive to packages",
+                store_completed: false,
+                storefront_host_name: "store.mysite.com",
+                store_if_payment_declines: false,
+                tax_county: "Gwinnett",
+                tax_exempt: false,
+                treat_warnings_as_errors: true,
 
-            // Items
-            items: [{
-                merchant_item_id: "shirt",
-                quantity: 1,
-                upsell: false,
-                options: [
-                    { name: "Size", value: "Small" },
-                    { name: "Color", value: "Orange" }
-                ]
-            }],
+                // Items
+                items: [{
+                    merchant_item_id: "shirt",
+                    quantity: 1,
+                    upsell: false,
+                    options: [
+                        { name: "Size", value: "Small" },
+                        { name: "Color", value: "Orange" }
+                    ]
+                }],
 
-            // Transaction
-            transaction: {
-                successful: false,
-                details: []
-            }
-        };
-
-        // Import the first order
-        const apiResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.importChannelPartnerOrder(order, (error, data, response) => {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
+                // Transaction
+                transaction: {
+                    successful: false,
+                    details: []
                 }
+            };
+
+            // Import the first order
+            const apiResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.importChannelPartnerOrder(order, (error, data, response) => {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data, response);
+                    }
+                });
             });
-        });
 
-        // ---------------------------------------------
-        // Example 2 - Order already processed
-        // ---------------------------------------------
-        const processedOrder = {
-            ...order,
-            no_realtime_payment_processing: true,
-            skip_payment_processing: true,
-            store_completed: true,
-            shipping_method: "FedEx: Ground",
-            transaction: {
-                successful: true,
-                details: [
-                    { name: "AVS Code", value: "X" },
-                    { name: "Authorization Code", value: "123456" },
-                    { name: "CVV Code", value: "M" },
-                    { name: "Response Code", value: "Authorized" },
-                    { name: "Reason Code", value: "1" },
-                    { name: "Response Subcode", value: "1" },
-                    { name: "Transaction ID", value: "1234567890" }
-                ]
-            }
-        };
-
-        // Import the processed order
-        const processedApiResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.importChannelPartnerOrder(processedOrder, (error, data, response) => {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
+            // ---------------------------------------------
+            // Example 2 - Order already processed
+            // ---------------------------------------------
+            const processedOrder = {
+                ...order,
+                no_realtime_payment_processing: true,
+                skip_payment_processing: true,
+                store_completed: true,
+                shipping_method: "FedEx: Ground",
+                transaction: {
+                    successful: true,
+                    details: [
+                        { name: "AVS Code", value: "X" },
+                        { name: "Authorization Code", value: "123456" },
+                        { name: "CVV Code", value: "M" },
+                        { name: "Response Code", value: "Authorized" },
+                        { name: "Reason Code", value: "1" },
+                        { name: "Response Subcode", value: "1" },
+                        { name: "Transaction ID", value: "1234567890" }
+                    ]
                 }
-            });
-        });
+            };
 
-        console.log("Orders imported successfully");
-    } catch (ex) {
-        console.error(`Error: ${ex instanceof Error ? ex.message : 'Unknown error'}`);
-        console.error(ex instanceof Error ? ex.stack : ex);
+            // Import the processed order
+            const processedApiResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.importChannelPartnerOrder(processedOrder, (error, data, response) => {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data, response);
+                    }
+                });
+            });
+
+            console.log("Orders imported successfully");
+        } catch (ex) {
+            console.error(`Error: ${ex instanceof Error ? ex.message : 'Unknown error'}`);
+            console.error(ex instanceof Error ? ex.stack : ex);
+        }
     }
 }
 
-// Optional: If you want to run this directly
-if (require.main === module) {
-    execute().catch(console.error);
-}
+// Optional: If you want to call the method
+// ImportChannelPartnerOrder.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1410,65 +1410,65 @@ import {channelPartnerApi} from '../api.js';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  */
-export async function execute() {
-    console.log(`--- ${execute.name} ---`);
+export class InsertChannelPartnerShipToPreference {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Channel partner OID
-        const channelPartnerOid = 12345;
+        try {
+            // Channel partner OID
+            const channelPartnerOid = 18413;
 
-        // Create ship to preference
-        const preference = {
-            channel_partner_oid: channelPartnerOid,
-            ship_to_edi_code: "EDI_CODE_HERE",
-            return_policy: "This is some return policy text that will be printed on the packing slip.",
-            additional_kit_component_item_ids: ["ITEM_ID1", "ITEM_ID2", "ITEM_ID3"],
-            description: "This is a merchant friendly description to help me remember what the above setting are."
-        };
+            // Create ship to preference
+            const preference = {
+                channel_partner_oid: channelPartnerOid,
+                ship_to_edi_code: "EDI_CODE_HERE",
+                return_policy: "This is some return policy text that will be printed on the packing slip.",
+                additional_kit_component_item_ids: ["ITEM_ID1", "ITEM_ID2", "ITEM_ID3"],
+                description: "This is a merchant friendly description to help me remember what the above setting are."
+            };
 
-        // Insert the ship to preference
-        const apiResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.insertChannelPartnerShipToPreference(
-                channelPartnerOid, preference,
-                function (error, data) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
+            // Insert the ship to preference
+            const apiResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.insertChannelPartnerShipToPreference(
+                    channelPartnerOid, preference,
+                    function (error, data) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
                     }
-                }
-            );
-        });
+                );
+            });
 
-        // Check for errors in the API response
-        if (apiResponse.error) {
-            const error = apiResponse.error;
-            console.error(error.developer_message);
-            console.error(error.user_message);
-            process.exit(1);
+            // Check for errors in the API response
+            if (apiResponse.error) {
+                const error = apiResponse.error;
+                console.error(error.developer_message);
+                console.error(error.user_message);
+                process.exit(1);
+            }
+
+            // Extract and log the inserted preference
+            const insertedPreference = apiResponse.ship_to_preference;
+
+            // This should equal what you submitted.
+            console.log(insertedPreference);
+            console.log("Ship to preference inserted successfully");
+        } catch (ex) {
+            // Handle any unexpected errors
+            const error = ex instanceof Error ? ex : new Error('Unknown error');
+            console.error(`Error: ${error.message}`);
+            console.error(error.stack);
         }
-
-        // Extract and log the inserted preference
-        const insertedPreference = apiResponse.ship_to_preference;
-
-        // This should equal what you submitted.
-        console.log(insertedPreference);
-        console.log("Ship to preference inserted successfully");
-    } catch (ex) {
-        // Handle any unexpected errors
-        const error = ex instanceof Error ? ex : new Error('Unknown error');
-        console.error(`Error: ${error.message}`);
-        console.error(error.stack);
     }
 }
 
-// Optional: If you want to run this directly
-if (require.main === module) {
-    execute().catch(console.error);
-}
+// Optional: If you want to call the method
+// InsertChannelPartnerShipToPreference.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1519,118 +1519,119 @@ import { channelPartnerApi } from '../api.js';
  * NOTE: refund amounts are positive numbers. If any item total cost is $20.00, a full refunded amount would also be positive $20.00
  * See the ChannelPartnerApi.getChannelPartnerOrder() sample for details on that method.
  */
-export async function execute() {
-    try {
-        // For a comment on this expand, see getChannelPartnerOrder sample.
-        const expand = "item,summary,shipping";
+export class RefundChannelPartnerOrder {
+    static async execute() {
+        try {
+            // For a comment on this expand, see getChannelPartnerOrder sample.
+            const expand = "item,summary,shipping";
 
-        // This order MUST be an order associated with this channel partner, or you will receive a 400 Bad Request.
-        const orderId = "DEMO-0009106820";
+            // This order MUST be an order associated with this channel partner, or you will receive a 400 Bad Request.
+            const orderId = "DEMO-0009106820";
 
-        // Retrieve the order
-        const apiResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.getChannelPartnerOrder(
-                { orderId, expand },
-                function (error, data) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
+            // Retrieve the order
+            const apiResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.getChannelPartnerOrder(
+                    orderId,
+                    { _expand: expand },
+                    function (error, data) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
                     }
-                }
-            );
-        });
-
-        // Check for errors
-        if (apiResponse.error) {
-            const error = apiResponse.error;
-            console.error(error);
-            console.error(error.user_message);
-            process.exit(1);
-        }
-
-        // Ensure order exists
-        if (!apiResponse.order) {
-            console.error("No order found");
-            process.exit(1);
-        }
-
-        // Create a copy of the order to modify
-        const order = { ...apiResponse.order };
-
-        // RefundReason may be required, but is optional by default.
-        order.refund_reason = "Damage Product";
-
-        // Ensure summary exists before modifying
-        if (order.summary) {
-            order.summary.tax_refunded = order.summary.tax;
-            order.summary.shipping_handling_refunded = order.summary.shipping_handling_total;
-        }
-
-        // Modify items for refund
-        if (order.items) {
-            order.items.forEach(item => {
-                item.refund_reason = "DifferentItem";
-                item.quantity_refunded = item.quantity;
-                item.total_refunded = item.total_cost_with_discount;
+                );
             });
-        }
 
-        // Refund parameters
-        const rejectAfterRefund = false;
-        const skipCustomerNotification = true;
-        const autoOrderCancel = false;
-        const manualRefund = false;
-        const reverseAffiliateTransactions = true;
-        const issueStoreCredit = false;
-        const autoOrderCancelReason = undefined;
+            // Check for errors
+            if (apiResponse.error) {
+                const error = apiResponse.error;
+                console.error(error);
+                console.error(error.user_message);
+                process.exit(1);
+            }
 
-        // Process the refund
-        const refundResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.refundChannelPartnerOrder(
+            // Ensure order exists
+            if (!apiResponse.order) {
+                console.error("No order found");
+                process.exit(1);
+            }
+
+            // Create a copy of the order to modify
+            const order = { ...apiResponse.order };
+
+            // RefundReason may be required, but is optional by default.
+            order.refund_reason = "Damage Product";
+
+            // Ensure summary exists before modifying
+            if (order.summary) {
+                order.summary.tax_refunded = order.summary.tax;
+                order.summary.shipping_handling_refunded = order.summary.shipping_handling_total;
+            }
+
+            // Modify items for refund
+            if (order.items) {
+                order.items.forEach(item => {
+                    item.refund_reason = "DifferentItem";
+                    item.quantity_refunded = item.quantity;
+                    item.total_refunded = item.total_cost_with_discount;
+                });
+            }
+
+            // Refund parameters
+            const rejectAfterRefund = false;
+            const skipCustomerNotification = true;
+            const autoOrderCancel = false;
+            const manualRefund = false;
+            const reverseAffiliateTransactions = true;
+            const issueStoreCredit = false;
+            const autoOrderCancelReason = undefined;
+
+            // Process the refund
+            const refundResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.refundChannelPartnerOrder(
                     orderId,
                     order,
-                {
-                    reject_after_refund: rejectAfterRefund,
-                    skip_customer_notification: skipCustomerNotification,
-                    auto_order_cancel: autoOrderCancel,
-                    manual_refund: manualRefund,
-                    reverse_affiliate_transactions: reverseAffiliateTransactions,
-                    issue_store_credit: issueStoreCredit,
-                    auto_order_cancel_reason: autoOrderCancelReason,
-                    _expand: expand
-                },
-                function (error, data) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
+                    {
+                        reject_after_refund: rejectAfterRefund,
+                        skip_customer_notification: skipCustomerNotification,
+                        auto_order_cancel: autoOrderCancel,
+                        manual_refund: manualRefund,
+                        reverse_affiliate_transactions: reverseAffiliateTransactions,
+                        issue_store_credit: issueStoreCredit,
+                        auto_order_cancel_reason: autoOrderCancelReason,
+                        _expand: expand
+                    },
+                    function (error, data) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
                     }
-                }
-            );
-        });
+                );
+            });
 
-        // Log error and updated order
-        const error = refundResponse.error;
-        const updatedOrder = refundResponse.order;
+            // Log error and updated order
+            const error = refundResponse.error;
+            const updatedOrder = refundResponse.order;
 
-        // Log error and updated order details
-        console.log("Error:");
-        console.log(error ? JSON.stringify(error, null, 2) : "null");
-        console.log("\n\n--------------------\n\n");
-        console.log("Updated Order:");
-        console.log(updatedOrder ? JSON.stringify(updatedOrder, null, 2) : "null");
-    } catch (ex) {
-        const error = ex instanceof Error ? ex : new Error('Unknown error');
-        console.error(`Error: ${error.message}`);
-        console.error(error.stack);
+            // Log error and updated order details
+            console.log("Error:");
+            console.log(error ? JSON.stringify(error, null, 2) : "null");
+            console.log("\n\n--------------------\n\n");
+            console.log("Updated Order:");
+            console.log(updatedOrder ? JSON.stringify(updatedOrder, null, 2) : "null");
+        } catch (ex) {
+            const error = ex instanceof Error ? ex : new Error('Unknown error');
+            console.error(`Error: ${error.message}`);
+            console.error(error.stack);
+        }
     }
 }
 
-// Optional: If you want to run this directly
-if (require.main === module) {
-    execute().catch(console.error);
-}
+// Optional: If you want to call the method
+// RefundChannelPartnerOrder.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1685,91 +1686,92 @@ import {channelPartnerApi} from '../api.js';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  */
-export async function execute() {
-    try {
-        const channelPartnerOid = 12345;
-        const channelPartnerShipToPreferenceOid = 67890;
+export class UpdateChannelPartnerShipToPreference {
+    static async execute() {
+        try {
+            const channelPartnerOid = 18413;
+            const channelPartnerShipToPreferenceOid = 67890;
 
-        // Retrieve the existing preference
-        const getResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.getChannelPartnerShipToPreference(
-                {channelPartnerOid, channelPartnerShipToPreferenceOid},
-                function (error, data) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
+            // Retrieve the existing preference
+            const getResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.getChannelPartnerShipToPreference(
+                    channelPartnerOid,
+                    channelPartnerShipToPreferenceOid,
+                    function (error, data) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
                     }
-                }
-            );
-        });
+                );
+            });
 
-        // Check for errors in retrieval
-        if (getResponse.error) {
-            const error = getResponse.error;
-            console.error(error.developer_message);
-            console.error(error.user_message);
-            process.exit(1);
-        }
+            // Check for errors in retrieval
+            if (getResponse.error) {
+                const error = getResponse.error;
+                console.error(error.developer_message);
+                console.error(error.user_message);
+                process.exit(1);
+            }
 
-        // Ensure preference exists
-        if (!getResponse.ship_to_preference) {
-            console.error("No ship to preference found");
-            process.exit(1);
-        }
+            // Ensure preference exists
+            if (!getResponse.ship_to_preference) {
+                console.error("No ship to preference found");
+                process.exit(1);
+            }
 
-        // Create a copy of the preference to update
-        const preference = {
-            ...getResponse.ship_to_preference,
-            ship_to_edi_code: "EDI_CODE_HERE",
-            return_policy: "This is some return policy text that will be printed on the packing slip.",
-            additional_kit_component_item_ids: ["ITEM_ID1", "ITEM_ID2", "ITEM_ID3"],
-            description: "This is a merchant friendly description to help me remember what the above setting are."
-        };
+            // Create a copy of the preference to update
+            const preference = {
+                ...getResponse.ship_to_preference,
+                ship_to_edi_code: "EDI_CODE_HERE",
+                return_policy: "This is some return policy text that will be printed on the packing slip.",
+                additional_kit_component_item_ids: ["ITEM_ID1", "ITEM_ID2", "ITEM_ID3"],
+                description: "This is a merchant friendly description to help me remember what the above setting are."
+            };
 
-        // Update the preference
-        const updateResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.updateChannelPartnerShipToPreference(
-                channelPartnerOid,
-                channelPartnerShipToPreferenceOid,
-                preference,
-                function (error, data) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
+            // Update the preference
+            const updateResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.updateChannelPartnerShipToPreference(
+                    channelPartnerOid,
+                    channelPartnerShipToPreferenceOid,
+                    preference,
+                    function (error, data) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
                     }
-                }
-            );
-        });
+                );
+            });
 
-        // Check for errors in update
-        if (updateResponse.error) {
-            const error = updateResponse.error;
-            console.error(error.developer_message);
-            console.error(error.user_message);
-            process.exit(1);
+            // Check for errors in update
+            if (updateResponse.error) {
+                const error = updateResponse.error;
+                console.error(error.developer_message);
+                console.error(error.user_message);
+                process.exit(1);
+            }
+
+            // Ensure updated preference exists
+            const updatedPreference = updateResponse.ship_to_preference;
+
+            // This should equal what you submitted.
+            console.log(JSON.stringify(updatedPreference, null, 2));
+        } catch (ex) {
+            const error = ex instanceof Error ? ex : new Error('Unknown error');
+            console.error(`Error: ${error.message}`);
+            console.error(error.stack);
         }
-
-        // Ensure updated preference exists
-        const updatedPreference = updateResponse.ship_to_preference;
-
-        // This should equal what you submitted.
-        console.log(JSON.stringify(updatedPreference, null, 2));
-    } catch (ex) {
-        const error = ex instanceof Error ? ex : new Error('Unknown error');
-        console.error(`Error: ${error.message}`);
-        console.error(error.stack);
     }
 }
 
-// Optional: If you want to run this directly
-if (require.main === module) {
-    execute().catch(console.error);
-}
+// Optional: If you want to call the method
+// UpdateChannelPartnerShipToPreference.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 

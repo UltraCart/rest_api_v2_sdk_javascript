@@ -47,8 +47,45 @@ Removes every gated access code currently configured for the item.
 
 ### Example
 
+```javascript
+import {itemApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * Delete every gated access code configured for an item.
+ *
+ * This call changes data and cannot be undone: all of the item's codes are removed at once.
+ * If you only want to remove some codes, use deleteGatedCode() or replaceGatedCodes() instead.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call itemApi.getItemByMerchantItemId() and read item.merchant_item_oid from the result.
+ */
+export class DeleteAllGatedCodes {
+    static async execute() {
+        const merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.deleteAllGatedCodes(merchantItemOid, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            console.log(JSON.stringify(apiResponse, null, 2));
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error);
+            process.exit(1);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// DeleteAllGatedCodes.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -133,8 +170,48 @@ Delete a specific gated access code by its OID.
 
 ### Example
 
+```javascript
+import {itemApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * Delete a single gated access code from an item by its oid.
+ *
+ * This call changes data: the code is removed and customers can no longer use it at checkout.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call itemApi.getItemByMerchantItemId() and read item.merchant_item_oid from the result.
+ *
+ * merchant_item_gated_code_oid identifies the code.  Call itemApi.getGatedCodes() to list the codes
+ * for an item and read merchant_item_gated_code_oid from the one you want to remove.
+ */
+export class DeleteGatedCode {
+    static async execute() {
+        const merchantItemOid = 794919; // Baseball1 on the DEMO account
+        const merchantItemGatedCodeOid = 6; // from getGatedCodes()
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.deleteGatedCode(merchantItemOid, merchantItemGatedCodeOid, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            console.log(JSON.stringify(apiResponse, null, 2));
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error);
+            process.exit(1);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// DeleteGatedCode.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -286,8 +363,61 @@ Returns randomly generated codes using a profanity-safe charset (vowel-free, 0/1
 
 ### Example
 
+```javascript
+import {itemApi} from '../api.js';
+import {ItemGenerateGatedCodesRequest} from 'ultra_cart_rest_api_v2';
 
-(No example for this operation).
+/**
+ * Generate a batch of random gated access codes for an item.
+ *
+ * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+ * The codes use a profanity-safe character set (no vowels, no 0 or 1).
+ *
+ * IMPORTANT: the generated codes are NOT saved.  To commit them, pass them to replaceGatedCodes()
+ * (PUT, replaces the full list) or insertGatedCode() (POST, one code at a time).
+ *
+ * ItemGenerateGatedCodesRequest fields:
+ *   count                   number of codes to generate (1-1000)
+ *   length                  length of each code (8-32)
+ *   additionalExistingCodes optional list of codes to also dedupe against (for example, an unsaved draft)
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call itemApi.getItemByMerchantItemId() and read item.merchant_item_oid from the result.
+ */
+export class GenerateGatedCodes {
+    static async execute() {
+        const merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        const generateRequest = new ItemGenerateGatedCodesRequest();
+        generateRequest.count = 10;
+        generateRequest.length = 12;
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.generateGatedCodes(merchantItemOid, generateRequest, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            const gatedCodes = apiResponse.gatedCodes || [];
+            gatedCodes.forEach((gatedCode) => {
+                console.log(gatedCode.code);
+            });
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error);
+            process.exit(1);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// GenerateGatedCodes.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -574,8 +704,50 @@ Retrieve all unredeemed gated access codes configured for an item.
 
 ### Example
 
+```javascript
+import {itemApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * Retrieve all unredeemed gated access codes configured for an item.
+ *
+ * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+ * This call is read-only.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call itemApi.getItemByMerchantItemId() and read item.merchant_item_oid from the result.
+ *
+ * Each ItemGatedCode contains: code, created_dts, merchant_item_gated_code_oid, merchant_item_oid
+ */
+export class GetGatedCodes {
+    static async execute() {
+        const merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.getGatedCodes(merchantItemOid, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            const gatedCodes = apiResponse.gatedCodes || [];
+            gatedCodes.forEach((gatedCode) => {
+                console.log(JSON.stringify(gatedCode, null, 2));
+            });
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error);
+            process.exit(1);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// GetGatedCodes.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -1142,31 +1314,36 @@ import {itemApi} from '../api.js';
 /**
  * Execute method containing all business logic
  */
-export async function execute() {
-    try {
-        /*
-         * Possible expansion values for PricingTier object:
-         * approval_notification
-         * signup_notification
-         */
-        const expand = "approval_notification,signup_notification";
-        const apiResponse = await new Promise((resolve, reject) => {
-            itemApi.getPricingTiers({_expand: expand}, function (error, data, response) {
-                if (error) reject(error);
-                else resolve(data, response);
+export class GetPricingTiers {
+    static async execute() {
+        try {
+            /*
+             * Possible expansion values for PricingTier object:
+             * approval_notification
+             * signup_notification
+             */
+            const expand = "approval_notification,signup_notification";
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.getPricingTiers({_expand: expand}, function (error, data, response) {
+                    if (error) reject(error);
+                    else resolve(data);
+                });
             });
-        });
 
-        // Display pricing tiers
-        apiResponse.pricingTiers?.forEach((pricingTier) => {
-            console.log(pricingTier);
-        });
-    } catch (error) {
-        console.error("Exception occurred.");
-        console.error(error);
-        process.exit(1);
+            // Display pricing tiers
+            apiResponse.pricingTiers?.forEach((pricingTier) => {
+                console.log(pricingTier);
+            });
+        } catch (error) {
+            console.error("Exception occurred.");
+            console.error(error);
+            process.exit(1);
+        }
     }
 }
+
+// Optional: If you want to call the method
+// GetPricingTiers.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1203,49 +1380,54 @@ Retrieve an item review.
 ### Example
 
 ```javascript
-import { itemApi } from '../api.js';
+import {itemApi} from '../api.js';
 
 /**
  * Execute method containing all business logic
  */
-export async function execute() {
-    /*
-     * Retrieves a specific user review for an item. This would most likely be used by a merchant who has cached all
-     * reviews on a separate site and then wishes to update a particular review. It's always best to "get" the object,
-     * make changes to it, then call the update instead of trying to recreate the object from scratch.
-     *
-     * The merchant_item_oid is a unique identifier used by UltraCart. If you do not know your item's oid, call
-     * ItemApi.GetItemByMerchantItemId() to retrieve the item, and then it's oid item.MerchantItemOid
-     *
-     * The review_oid is a unique identifier used by UltraCart. If you do not know a review's oid, call
-     * ItemApi.GetReviews() to get all reviews where you can then grab the oid from an item.
-     */
+export class GetReview {
+    static async execute() {
+        /*
+         * Retrieves a specific user review for an item. This would most likely be used by a merchant who has cached all
+         * reviews on a separate site and then wishes to update a particular review. It's always best to "get" the object,
+         * make changes to it, then call the update instead of trying to recreate the object from scratch.
+         *
+         * The merchant_item_oid is a unique identifier used by UltraCart. If you do not know your item's oid, call
+         * ItemApi.GetItemByMerchantItemId() to retrieve the item, and then it's oid item.MerchantItemOid
+         *
+         * The review_oid is a unique identifier used by UltraCart. If you do not know a review's oid, call
+         * ItemApi.GetReviews() to get all reviews where you can then grab the oid from an item.
+         */
 
-    const merchantItemOid = 123456;
-    const reviewOid = 987654;
+        const merchantItemOid = 123456;
+        const reviewOid = 987654;
 
-    try {
-        const apiResponse = await new Promise((resolve, reject) => {
-            itemApi.getReview(reviewOid, merchantItemOid, function (error, data, response) {
-                if (error) reject(error);
-                else resolve(data, response);
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.getReview(reviewOid, merchantItemOid, function (error, data, response) {
+                    if (error) reject(error);
+                    else resolve(data);
+                });
             });
-        });
 
-        if (apiResponse.error) {
-            console.error(apiResponse.error.developer_message);
-            console.error(apiResponse.error.user_message);
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                process.exit(1);
+            }
+
+            const review = apiResponse.review;
+
+            console.log(JSON.stringify(review, null, 2));
+        } catch (error) {
+            console.error("An error occurred while fetching the review:", error);
             process.exit(1);
         }
-
-        const review = apiResponse.review;
-
-        console.log(review ? review.toString() : undefined); // Handle toString() in JS
-    } catch (error) {
-        console.error("An error occurred while fetching the review:", error);
-        process.exit(1);
     }
 }
+
+// Optional: If you want to call the method
+// GetReview.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1283,45 +1465,50 @@ Retrieve item reviews.
 ### Example
 
 ```javascript
-import { itemApi } from '../api.js';
+import {itemApi} from '../api.js';
 
 /**
  * Execute method containing all business logic
  */
-export async function execute() {
-    /*
-     * Retrieves all user reviews for an item.
-     *
-     * The merchant_item_oid is a unique identifier used by UltraCart. If you do not know your item's oid, call
-     * ItemApi.GetItemByMerchantItemId() to retrieve the item, and then it's oid item.MerchantItemOid
-     */
+export class GetReviews {
+    static async execute() {
+        /*
+         * Retrieves all user reviews for an item.
+         *
+         * The merchant_item_oid is a unique identifier used by UltraCart. If you do not know your item's oid, call
+         * ItemApi.GetItemByMerchantItemId() to retrieve the item, and then it's oid item.MerchantItemOid
+         */
 
-    const merchantItemOid = 123456;
+        const merchantItemOid = 123456;
 
-    try {
-        const apiResponse = await new Promise((resolve, reject) => {
-            itemApi.getReviews(merchantItemOid, function (error, data, response) {
-                if (error) reject(error);
-                else resolve(data, response);
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.getReviews(merchantItemOid, function (error, data, response) {
+                    if (error) reject(error);
+                    else resolve(data);
+                });
             });
-        });
 
-        if (apiResponse.error) {
-            console.error(apiResponse.error.developer_message);
-            console.error(apiResponse.error.user_message);
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                process.exit(1);
+            }
+
+            const reviews = apiResponse.reviews || [];
+
+            reviews.forEach((review) => {
+                console.log(JSON.stringify(review, null, 2));
+            });
+        } catch (error) {
+            console.error("An error occurred while fetching reviews:", error);
             process.exit(1);
         }
-
-        const reviews = apiResponse.reviews || [];
-
-        reviews.forEach((review) => {
-            console.log(review ? review.toString() : undefined); // Handle toString() in JS
-        });
-    } catch (error) {
-        console.error("An error occurred while fetching reviews:", error);
-        process.exit(1);
     }
 }
+
+// Optional: If you want to call the method
+// GetReviews.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1358,66 +1545,71 @@ Retrieves a group of digital items (file information) from the account that are 
 ### Example
 
 ```javascript
-import { itemApi } from '../api.js';
-import { ItemFunctions } from './itemFunctions.js';
+import {itemApi} from '../api.js';
+import {ItemFunctions} from './itemFunctions.js';
 
 /**
  * Execute method containing all business logic
  */
-export async function execute() {
-    try {
-        /*
-         * Please Note!
-         * Digital Items are not normal items you sell on your site. They are digital files that you may add to
-         * a library and then attach to a normal item as an accessory or the main item itself.
-         * See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1376485/Digital+Items
-         *
-         * Retrieves a group of digital items (file information) from the account that are not yet associated with any
-         * actual items. If no parameters are specified, all digital items will be returned. Be aware that these are
-         * not normal items that can be added to a shopping cart. Rather, they are digital files that may be associated
-         * with normal items. You will need to make multiple API calls in order to retrieve the entire result set since
-         * this API performs result set pagination.
-         *
-         * Default sort order: original_filename
-         * Possible sort orders: original_filename, description, file_size
-         */
+export class GetUnassociatedDigitalItems {
+    static async execute() {
+        try {
+            /*
+             * Please Note!
+             * Digital Items are not normal items you sell on your site. They are digital files that you may add to
+             * a library and then attach to a normal item as an accessory or the main item itself.
+             * See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1376485/Digital+Items
+             *
+             * Retrieves a group of digital items (file information) from the account that are not yet associated with any
+             * actual items. If no parameters are specified, all digital items will be returned. Be aware that these are
+             * not normal items that can be added to a shopping cart. Rather, they are digital files that may be associated
+             * with normal items. You will need to make multiple API calls in order to retrieve the entire result set since
+             * this API performs result set pagination.
+             *
+             * Default sort order: original_filename
+             * Possible sort orders: original_filename, description, file_size
+             */
 
-        const digitalItemOid = await ItemFunctions.insertSampleDigitalItem(); // create an item that will be unassociated.
+            const digitalItemOid = await ItemFunctions.insertSampleDigitalItem(); // create an item that will be unassociated.
 
-        const limit = 100;
-        const offset = 0;
-        const since = undefined; // digital items do not use since. leave as undefined.
-        const sort = undefined; // if undefined, use default of original_filename
-        const expand = undefined; // digital items have no expansion. leave as undefined. this value is ignored
-        const placeholders = undefined; // digital items have no placeholders. leave as undefined.
+            const limit = 100;
+            const offset = 0;
+            const since = undefined; // digital items do not use since. leave as undefined.
+            const sort = undefined; // if undefined, use default of original_filename
+            const expand = undefined; // digital items have no expansion. leave as undefined. this value is ignored
+            const placeholders = undefined; // digital items have no placeholders. leave as undefined.
 
-        const request = {
-            _limit: limit,
-            _offset: offset,
-            _since: since,
-            _sort: sort,
-            _expand: expand,
-            _placeholders: placeholders
-        };
-        const apiResponse = await new Promise((resolve, reject) => {
-            itemApi.getUnassociatedDigitalItems(request, function (error, data, response) {
-                if (error) reject(error);
-                else resolve(data, response);
+            const request = {
+                _limit: limit,
+                _offset: offset,
+                _since: since,
+                _sort: sort,
+                _expand: expand,
+                _placeholders: placeholders
+            };
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.getUnassociatedDigitalItems(request, function (error, data, response) {
+                    if (error) reject(error);
+                    else resolve(data);
+                });
             });
-        });
 
-        const digitalItems = apiResponse.digital_items || [];
+            const digitalItems = apiResponse.digital_items || [];
 
-        console.log("The following items were retrieved via getUnassociatedDigitalItems():");
-        digitalItems.forEach((digitalItem) => {
-            console.log(digitalItem ? digitalItem.toString() : undefined); // Handle toString() in JS
-        });
-    } catch (error) {
-        console.error("An Exception occurred. Please review the following error:");
-        console.error(error); // <-- change_me: handle gracefully
-        process.exit(1);
+            console.log("The following items were retrieved via getUnassociatedDigitalItems():");
+            digitalItems.forEach((digitalItem) => {
+                console.log(JSON.stringify(digitalItem, null, 2));
+            });
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error); // <-- change_me: handle gracefully
+            process.exit(1);
+        }
     }
 }
+
+// Optional: If you want to call the method
+// GetUnassociatedDigitalItems.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1459,21 +1651,26 @@ Create a file within the digital library.  This does not create an item, but mak
 ### Example
 
 ```javascript
-import { ItemFunctions } from './itemFunctions.js';
+import {ItemFunctions} from './itemFunctions.js';
 
 /**
  * Execute method containing all business logic
  */
-export async function execute() {
-    try {
-        const digitalItemOid = await ItemFunctions.insertSampleDigitalItem();
-        await ItemFunctions.deleteSampleDigitalItem(digitalItemOid);
-    } catch (error) {
-        console.error("An Exception occurred. Please review the following error:");
-        console.error(error); // <-- change_me: handle gracefully
-        process.exit(1);
+export class InsertDigitalItem {
+    static async execute() {
+        try {
+            const digitalItemOid = await ItemFunctions.insertSampleDigitalItem();
+            await ItemFunctions.deleteSampleDigitalItem(digitalItemOid);
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error); // <-- change_me: handle gracefully
+            process.exit(1);
+        }
     }
 }
+
+// Optional: If you want to call the method
+// InsertDigitalItem.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1509,8 +1706,52 @@ Insert a single gated access code; the server assigns the OID and created_dts.
 
 ### Example
 
+```javascript
+import {itemApi} from '../api.js';
+import {ItemGatedCode} from 'ultra_cart_rest_api_v2';
 
-(No example for this operation).
+/**
+ * Add a single gated access code to an item.
+ *
+ * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+ * The server assigns merchant_item_gated_code_oid and created_dts, so only the code itself is needed.
+ * This call changes data: the new code is saved on the item immediately.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call itemApi.getItemByMerchantItemId() and read item.merchant_item_oid from the result.
+ *
+ * Need random codes?  See generateGatedCodes.js.
+ */
+export class InsertGatedCode {
+    static async execute() {
+        const merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        const gatedCode = new ItemGatedCode();
+        gatedCode.code = 'SAMPLECODE123';
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.insertGatedCode(merchantItemOid, gatedCode, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            console.log(JSON.stringify(apiResponse.gatedCode, null, 2));
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error);
+            process.exit(1);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// InsertGatedCode.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -1547,21 +1788,26 @@ Create a new item on the UltraCart account.
 ### Example
 
 ```javascript
-import { ItemFunctions } from './itemFunctions.js';
+import {ItemFunctions} from './itemFunctions.js';
 
 /**
  * Execute method containing all business logic
  */
-export async function execute() {
-    try {
-        const itemId = await ItemFunctions.insertSampleItem();
-        await ItemFunctions.deleteSampleItem(itemId);
-    } catch (error) {
-        console.error("An Exception occurred. Please review the following error:");
-        console.error(error); // handle gracefully
-        process.exit(1);
+export class InsertItem {
+    static async execute() {
+        try {
+            const itemId = await ItemFunctions.insertSampleItem();
+            await ItemFunctions.deleteSampleItem(itemId);
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error); // handle gracefully
+            process.exit(1);
+        }
     }
 }
+
+// Optional: If you want to call the method
+// InsertItem.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1606,105 +1852,110 @@ import {ItemFunctions} from './itemFunctions.js';
 /**
  * Sample code for inserting a product review
  */
-export async function execute() {
-    try {
-        // To insert a review, you'll need an item's OID (Object Identifier) first. So for this example, we create
-        // a sample item first, then retrieve it by item id to fetch the item oid.
+export class InsertReview {
+    static async execute() {
+        try {
+            // To insert a review, you'll need an item's OID (Object Identifier) first. So for this example, we create
+            // a sample item first, then retrieve it by item id to fetch the item oid.
 
-        const itemId = await ItemFunctions.insertSampleItem();
+            const itemId = await ItemFunctions.insertSampleItem();
 
-        const expand = "reviews"; // expand string is 'reviews' because we'll need to update the sample item's review template below.
-        // list of expansions for item object: https://www.ultracart.com/api/#resource_item.html
+            const expand = "reviews"; // expand string is 'reviews' because we'll need to update the sample item's review template below.
+            // list of expansions for item object: https://www.ultracart.com/api/#resource_item.html
 
-        const itemResponse = await new Promise((resolve, reject) => {
-            itemApi.getItemByMerchantItemId(itemId, {_expand: expand}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
-            });
-        });
-
-        const item = itemResponse.item;
-
-        if (!item) {
-            throw new Error("Unable to retrieve item");
-        }
-
-        const itemOid = item.merchant_item_oid || 0; // TODO: In a real script, add logic for undefined.
-
-        // The target item must have a review template associated before you may attach a review.
-        // You may create a review template here:
-        // https://secure.ultracart.com/merchant/item/review/reviewTemplateListLoad.do
-        // We're using a review template from our development system and it will not work for you.
-        // Once you have a review template, update your item either via our gui or the rest api.
-        // GUI: secure.ultracart.com -> Home -> Items -> <your item> -> Edit -> Review tab
-        // Since we're using a sample item we just created above (line 17), we'll update via the rest api.
-        // The rest api requires the review template oid, which is found on the template screen (url on line 25 above)
-
-        const reviewTemplateOid = 402;
-        const reviews = {review_template_oid: reviewTemplateOid};
-        item.reviews = reviews;
-
-        const updatedItemResponse = await new Promise((resolve, reject) => {
-            itemApi.updateItem(
-                itemOid,
-                item,
-                {_expand: expand}, function (error, data, response) {
+            const itemResponse = await new Promise((resolve, reject) => {
+                itemApi.getItemByMerchantItemId(itemId, {_expand: expand}, function (error, data, response) {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
-        });
-
-        const updatedItemMaybe = updatedItemResponse.item;
-
-        // You will need to know what your product review looks like.
-        const review = {
-            title: "Best Product Ever!",
-            review: "I loved this product. I bought it for my wife and she was so happy she cried. blah blah blah",
-            reviewed_nickname: "Bob420",
-            featured: true, // featured? sure. why not? this is a great review.
-            rating_name1: "Durability",
-            rating_name2: "Price",
-            rating_name3: "Performance",
-            rating_name4: "Appearance",
-            rating_score1: 4.5,
-            rating_score2: 3.5,
-            rating_score3: 2.5,
-            rating_score4: 1.5,
-            overall: 5.0, // hooray!
-            reviewer_location: "Southside Chicago",
-            status: "Approved"
-        };
-
-        // insert the review and update our local variable to see how the review looks now.
-        const insertedReviewResponse = await new Promise((resolve, reject) => {
-            itemApi.insertReview(itemOid, review, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
             });
-        });
 
-        const insertedReview = insertedReviewResponse.review;
+            const item = itemResponse.item;
 
-        console.log("This is my review object:");
-        console.log(insertedReview?.toString());
+            if (!item) {
+                throw new Error("Unable to retrieve item");
+            }
 
-        // This will clean up the sample item, but you may wish to review the item in the backend or on your website first.
-        // await ItemFunctions.deleteSampleItem(itemId);
-    } catch (error) {
-        console.error("An Exception occurred. Please review the following error:");
-        console.error(error); // handle gracefully
-        process.exit(1);
+            const itemOid = item.merchant_item_oid || 0; // TODO: In a real script, add logic for undefined.
+
+            // The target item must have a review template associated before you may attach a review.
+            // You may create a review template here:
+            // https://secure.ultracart.com/merchant/item/review/reviewTemplateListLoad.do
+            // We're using a review template from our development system and it will not work for you.
+            // Once you have a review template, update your item either via our gui or the rest api.
+            // GUI: secure.ultracart.com -> Home -> Items -> <your item> -> Edit -> Review tab
+            // Since we're using a sample item we just created above, we'll update via the rest api.
+            // The rest api requires the review template oid, which is found on the template screen (url above)
+
+            const reviewTemplateOid = 402;
+            const reviews = {review_template_oid: reviewTemplateOid};
+            item.reviews = reviews;
+
+            const updatedItemResponse = await new Promise((resolve, reject) => {
+                itemApi.updateItem(
+                    itemOid,
+                    item,
+                    {_expand: expand}, function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
+
+            const updatedItemMaybe = updatedItemResponse.item;
+
+            // You will need to know what your product review looks like.
+            const review = {
+                title: "Best Product Ever!",
+                review: "I loved this product. I bought it for my wife and she was so happy she cried. blah blah blah",
+                reviewed_nickname: "Bob420",
+                featured: true, // featured? sure. why not? this is a great review.
+                rating_name1: "Durability",
+                rating_name2: "Price",
+                rating_name3: "Performance",
+                rating_name4: "Appearance",
+                rating_score1: 4.5,
+                rating_score2: 3.5,
+                rating_score3: 2.5,
+                rating_score4: 1.5,
+                overall: 5.0, // hooray!
+                reviewer_location: "Southside Chicago",
+                status: "approved"
+            };
+
+            // insert the review and update our local variable to see how the review looks now.
+            const insertedReviewResponse = await new Promise((resolve, reject) => {
+                itemApi.insertReview(itemOid, review, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            const insertedReview = insertedReviewResponse.review;
+
+            console.log("This is my review object:");
+            console.log(JSON.stringify(insertedReview, null, 2));
+
+            // This will clean up the sample item, but you may wish to review the item in the backend or on your website first.
+            // await ItemFunctions.deleteSampleItem(itemId);
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error); // handle gracefully
+            process.exit(1);
+        }
     }
 }
+
+// Optional: If you want to call the method
+// InsertReview.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1818,8 +2069,64 @@ Existing codes not present in the request body are deleted. New codes are insert
 
 ### Example
 
+```javascript
+import {itemApi} from '../api.js';
+import {ItemGatedCode, ItemGatedCodesRequest} from 'ultra_cart_rest_api_v2';
 
-(No example for this operation).
+/**
+ * Replace the full list of gated access codes for an item.
+ *
+ * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+ * This call changes data:
+ *   - existing codes that are not in the request are DELETED
+ *   - new codes are inserted
+ *   - unchanged codes keep their merchant_item_gated_code_oid and created_dts
+ *
+ * To add codes without losing the current ones, call getGatedCodes() first and include those codes
+ * in the request.  To create random codes, see generateGatedCodes.js.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call itemApi.getItemByMerchantItemId() and read item.merchant_item_oid from the result.
+ */
+export class ReplaceGatedCodes {
+    static async execute() {
+        const merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        const code1 = new ItemGatedCode();
+        code1.code = 'SAMPLECODE123';
+
+        const code2 = new ItemGatedCode();
+        code2.code = 'SAMPLECODE456';
+
+        const gatedCodesRequest = new ItemGatedCodesRequest();
+        gatedCodesRequest.gatedCodes = [code1, code2];
+
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                itemApi.replaceGatedCodes(merchantItemOid, gatedCodesRequest, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            const gatedCodes = apiResponse.gatedCodes || [];
+            gatedCodes.forEach((gatedCode) => {
+                console.log(JSON.stringify(gatedCode, null, 2));
+            });
+        } catch (error) {
+            console.error("An Exception occurred. Please review the following error:");
+            console.error(error);
+            process.exit(1);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// ReplaceGatedCodes.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters

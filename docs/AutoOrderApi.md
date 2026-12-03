@@ -39,8 +39,56 @@ Attempts to rebill an auto order using the payment information already on the or
 
 ### Example
 
+```javascript
+import {autoOrderApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * attemptAutoOrderRebill attempts to rebill an auto order right now, using the payment information already
+ * on the original order.  This is typically used after a rebill failed (for example a declined card) and the
+ * customer has since resolved the problem.
+ *
+ * WARNING: this charges the customer.  It creates a rebill order when the charge succeeds.
+ *
+ * The attempt is refused if the auto order is scheduled to charge within the next five minutes, or if it was
+ * already billed within the last 24 hours.  Both rules guard against double charging.
+ * The call runs synchronously and may take some time while the payment gateway is contacted.
+ * A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+ * failure_reason on the response to learn what happened.
+ *
+ * If the card needs to be replaced first, see updateAutoOrderPayment (which can also attempt the rebill).
+ */
+export class AttemptAutoOrderRebill {
+    static async execute() {
+        // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        const expand = "items";
+
+        // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        const autoOrderOid = 8864708;
+
+        const apiResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.attemptAutoOrderRebill(autoOrderOid, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
+
+        console.log(`Rebill attempted: ${apiResponse.rebill_attempted}`);
+        console.log(`Rebill success: ${apiResponse.rebill_success}`);
+        if (apiResponse.rebill_success) {
+            console.log(`Rebill order id: ${apiResponse.rebill_order_id}`);
+        } else {
+            console.log(`Failure reason: ${apiResponse.failure_reason}`);
+        }
+        console.log(apiResponse.auto_order);
+    }
+}
+
+// Optional: If you want to call the method
+// AttemptAutoOrderRebill.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -77,33 +125,38 @@ Cancels a single item on an auto order identified by the original order id and t
 ### Example
 
 ```javascript
-import { autoOrderApi } from '../api.js';
+import {autoOrderApi} from '../api.js';
 
 /**
  * Cancel a single item on an auto order, identified by the reference (original) order id
  * that placed the auto order and the original item id on that order. This is useful when
  * you know the original UltraCart order id rather than the auto_order_oid.
  */
-export async function execute() {
-  const referenceOrderId = "DEMO-12345678"; // the UltraCart order id that placed the auto order
-  const originalItemId   = "ITEM001";       // the merchant item id on that original order
-  const opts = {
-    '_expand': 'items' // see https://www.ultracart.com/api/#resource_auto_order.html for list
-  };
+export class CancelAutoOrderItemByReferenceOrderId {
+    static async execute() {
+        const referenceOrderId = "DEMO-12345678"; // the UltraCart order id that placed the auto order
+        const originalItemId   = "ITEM001";       // the merchant item id on that original order
+        const opts = {
+            '_expand': 'items' // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        };
 
-  const response = await new Promise((resolve, reject) => {
-    autoOrderApi.cancelAutoOrderItemByReferenceOrderId(referenceOrderId, originalItemId, opts, function (error, data, response) {
-      if (error) {
-        reject(error);
-      } else {
-        resolve(data, response);
-      }
-    });
-  });
+        const response = await new Promise((resolve, reject) => {
+            autoOrderApi.cancelAutoOrderItemByReferenceOrderId(referenceOrderId, originalItemId, opts, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
 
-  const autoOrder = response.auto_order;
-  console.log(autoOrder);
+        const autoOrder = response.auto_order;
+        console.log(autoOrder);
+    }
 }
+
+// Optional: If you want to call the method
+// CancelAutoOrderItemByReferenceOrderId.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -151,48 +204,50 @@ import {autoOrderApi} from "../api.js";
  * An auto order with no items, the original_order is used for shipping, billing, and payment information.
  * Once you have your empty auto order, add items to it and call updateAutoOrder.
  */
-export async function consolidateAutoOrders() {
-    console.log(`--- ${consolidateAutoOrders.name} ---`);
+export class ConsolidateAutoOrders {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
+        try {
 
-        // Expand parameter to include additional details
-        const expand = 'items,items.future_schedules,original_order,rebill_orders';
-        // See https://www.ultracart.com/api/#resource_auto_order.html for full list of expand options
+            // Expand parameter to include additional details
+            const expand = 'items,items.future_schedules,original_order,rebill_orders';
+            // See https://www.ultracart.com/api/#resource_auto_order.html for full list of expand options
 
-        // Target auto order OID (replace with actual value)
-        const targetAutoOrderOid = 123456789;
+            // Target auto order OID (replace with actual value)
+            const targetAutoOrderOid = 123456789;
 
-        // Consolidate request object
-        const consolidateRequest = {
-            source_auto_order_oids: [23456789, 3456789] // Auto order OIDs to consolidate into the target
-        };
+            // Consolidate request object
+            const consolidateRequest = {
+                source_auto_order_oids: [23456789, 3456789] // Auto order OIDs to consolidate into the target
+            };
 
-        // Perform the consolidation
-        const apiResponse = await new Promise((resolve, reject) => {
-            autoOrderApi.consolidateAutoOrders(targetAutoOrderOid, consolidateRequest, {_expand: expand}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
+            // Perform the consolidation
+            const apiResponse = await new Promise((resolve, reject) => {
+                autoOrderApi.consolidateAutoOrders(targetAutoOrderOid, consolidateRequest, {_expand: expand}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
 
-        // Extracted consolidated auto order
-        const consolidatedAutoOrder = apiResponse.auto_order;
+            // Extracted consolidated auto order
+            const consolidatedAutoOrder = apiResponse.auto_order;
 
-        // TODO: Verify the consolidated order has all items and history from source orders
-        console.log(consolidatedAutoOrder);
-    } catch (error) {
-        // Error handling
-        console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-        console.error(error instanceof Error ? error.stack : error);
+            // TODO: Verify the consolidated order has all items and history from source orders
+            console.log(consolidatedAutoOrder);
+        } catch (error) {
+            // Error handling
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
+        }
     }
 }
 
-// Optional: If you want to call the function
-// consolidateAutoOrders().catch(console.error);
+// Optional: If you want to call the method
+// ConsolidateAutoOrders.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -238,75 +293,73 @@ import {autoOrderApi} from "../api.js";
  * an auto order with no items, the original_order is used for shipping, billing, and payment information.
  * Once you have your empty auto order, add items to it and call updateAutoOrder.
  */
-export async function establishAutoOrderByReferenceOrderId() {
-    console.log(`--- ${establishAutoOrderByReferenceOrderId.name} ---`);
+export class EstablishAutoOrderByReferenceOrderId {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Expand parameter to include additional details
-        const expand = 'items,items.future_schedules,original_order,rebill_orders';
-        // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        try {
+            // Expand parameter to include additional details
+            const expand = 'items,items.future_schedules,original_order,rebill_orders';
+            // see https://www.ultracart.com/api/#resource_auto_order.html for list
 
-        const originalOrderId = 'DEMO-123457';
-        const apiResponse = await new Promise((resolve, reject) => {
-            autoOrderApi.establishAutoOrderByReferenceOrderId(originalOrderId, {_expand: expand}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
-            });
-        });
-
-        const emptyAutoOrderOrUndefined = apiResponse.auto_order;
-        if (emptyAutoOrderOrUndefined !== undefined) {
-            let emptyAutoOrder = emptyAutoOrderOrUndefined;
-            const autoOrderOid = emptyAutoOrder.auto_order_oid || 0;
-
-            // Create items for the auto order
-            const items = [];
-            const item = {
-                original_item_id: 'ITEM_ABC', // This item should be configured with auto order features
-                original_quantity: 1,
-                arbitrary_unit_cost: 59.99,
-                // Valid Frequencies:
-                // "Weekly", "Biweekly", "Every...", "Every 10 Days", "Every 4 Weeks", "Every 6 Weeks", "Every 8 Weeks",
-                // "Every 24 Days", "Every 28 Days", "Monthly", "Every 45 Days", "Every 2 Months", "Every 3 Months",
-                // "Every 4 Months", "Every 5 Months", "Every 6 Months", "Yearly"
-                frequency: 'Monthly'
-            };
-            items.push(item);
-            emptyAutoOrder.items = items;
-
-            const validateOriginalOrder = 'No';
-            const updateResponse = await new Promise((resolve, reject) => {
-                autoOrderApi.updateAutoOrder(
-                    autoOrderOid,
-                    emptyAutoOrder, {validate_original_order: validateOriginalOrder, _expand: expand}, function (error, data, response) {
+            const originalOrderId = 'DEMO-123457';
+            const apiResponse = await new Promise((resolve, reject) => {
+                autoOrderApi.establishAutoOrderByReferenceOrderId(originalOrderId, {_expand: expand}, function (error, data, response) {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
             });
-            //     autoOrderOid: number;
-            // autoOrder: AutoOrder;
-            // validateOriginalOrder?: string;
-            // expand?: string;
 
-            const updatedAutoOrder = updateResponse.auto_order;
-            console.log(updatedAutoOrder);
+            const emptyAutoOrderOrUndefined = apiResponse.auto_order;
+            if (emptyAutoOrderOrUndefined !== undefined) {
+                let emptyAutoOrder = emptyAutoOrderOrUndefined;
+                const autoOrderOid = emptyAutoOrder.auto_order_oid || 0;
 
+                // Create items for the auto order
+                const items = [];
+                const item = {
+                    original_item_id: 'ITEM_ABC', // This item should be configured with auto order features
+                    original_quantity: 1,
+                    arbitrary_unit_cost: 59.99,
+                    // Valid Frequencies:
+                    // "Weekly", "Biweekly", "Every...", "Every 10 Days", "Every 4 Weeks", "Every 6 Weeks", "Every 8 Weeks",
+                    // "Every 24 Days", "Every 28 Days", "Monthly", "Every 45 Days", "Every 2 Months", "Every 3 Months",
+                    // "Every 4 Months", "Every 5 Months", "Every 6 Months", "Yearly"
+                    frequency: 'Monthly'
+                };
+                items.push(item);
+                emptyAutoOrder.items = items;
+
+                const validateOriginalOrder = 'No';
+                const updateResponse = await new Promise((resolve, reject) => {
+                    autoOrderApi.updateAutoOrder(
+                        autoOrderOid,
+                        emptyAutoOrder, {validate_original_order: validateOriginalOrder, _expand: expand}, function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+                });
+
+                const updatedAutoOrder = updateResponse.auto_order;
+                console.log(updatedAutoOrder);
+
+            }
+        } catch (error) {
+            // Error handling
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
         }
-    } catch (error) {
-        // Error handling
-        console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-        console.error(error instanceof Error ? error.stack : error);
     }
 }
 
-// Optional: If you want to call the function
-// establishAutoOrderByReferenceOrderId().catch(console.error);
+// Optional: If you want to call the method
+// EstablishAutoOrderByReferenceOrderId.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -344,43 +397,45 @@ Retrieves a single auto order using the specified auto order oid.
 ### Example
 
 ```javascript
-import { autoOrderApi } from "../api.js";
+import {autoOrderApi} from "../api.js";
 
 /**
  * Retrieves an auto_order given the auto_order_oid.
  */
-export async function getAutoOrder() {
-  console.log(`--- ${getAutoOrder.name} ---`);
+export class GetAutoOrder {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-  try {
-    // Expand parameter to include additional details
-    const expand = 'items,items.future_schedules,original_order,rebill_orders';
-    // See https://www.ultracart.com/api/#resource_auto_order.html for list
+        try {
+            // Expand parameter to include additional details
+            const expand = 'items,items.future_schedules,original_order,rebill_orders';
+            // See https://www.ultracart.com/api/#resource_auto_order.html for list
 
-    // If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
-    const autoOrderOid = 123456789;
+            // If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
+            const autoOrderOid = 123456789;
 
-    const apiResponse = await new Promise((resolve, reject) => {
-      autoOrderApi.getAutoOrder(autoOrderOid, {_expand: expand}, function (error, data, response) {
-        if (error) {
-          reject(error);
-        } else {
-          resolve(data, response);
+            const apiResponse = await new Promise((resolve, reject) => {
+                autoOrderApi.getAutoOrder(autoOrderOid, {_expand: expand}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+            const autoOrder = apiResponse.auto_order;
+
+            console.log(autoOrder);
+        } catch (error) {
+            // Error handling
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
         }
-      });
-    });
-    const autoOrder = apiResponse.auto_order;
-
-    console.log(autoOrder);
-  } catch (error) {
-    // Error handling
-    console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-    console.error(error instanceof Error ? error.stack : error);
-  }
+    }
 }
 
-// Optional: If you want to call the function
-// getAutoOrder().catch(console.error);
+// Optional: If you want to call the method
+// GetAutoOrder.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -442,36 +497,38 @@ import {autoOrderApi} from "../api.js";
  * ... (full list of expansions)
  * - rebill_orders.taxes
  */
-export async function getAutoOrderByCode() {
-    console.log(`--- ${getAutoOrderByCode.name} ---`);
+export class GetAutoOrderByCode {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Contact UltraCart if you're unsure what expansions you need
-        const expand = 'items,items.future_schedules,original_order,rebill_orders';
+        try {
+            // Contact UltraCart if you're unsure what expansions you need
+            const expand = 'items,items.future_schedules,original_order,rebill_orders';
 
-        const code = 'RT2A9CBSX9';
-        const apiResponse = await new Promise((resolve, reject) => {
-            autoOrderApi.getAutoOrderByCode(code, {_expand: expand}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
+            const code = 'RT2A9CBSX9';
+            const apiResponse = await new Promise((resolve, reject) => {
+                autoOrderApi.getAutoOrderByCode(code, {_expand: expand}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
-        const autoOrder = apiResponse.auto_order;
+            const autoOrder = apiResponse.auto_order;
 
-        // This will be verbose...
-        console.log(autoOrder);
-    } catch (error) {
-        // Error handling
-        console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-        console.error(error instanceof Error ? error.stack : error);
+            // This will be verbose...
+            console.log(autoOrder);
+        } catch (error) {
+            // Error handling
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
+        }
     }
 }
 
-// Optional: If you want to call the function
-// getAutoOrderByCode().catch(console.error);
+// Optional: If you want to call the method
+// GetAutoOrderByCode.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -526,36 +583,38 @@ import {autoOrderApi} from "../api.js";
  * ... (full list of expansions)
  * - rebill_orders.taxes
  */
-export async function getAutoOrderByReferenceOrderId() {
-    console.log(`--- ${getAutoOrderByReferenceOrderId.name} ---`);
+export class GetAutoOrderByReferenceOrderId {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Contact UltraCart if you're unsure what expansions you need
-        const expand = 'items,items.future_schedules,original_order,rebill_orders';
+        try {
+            // Contact UltraCart if you're unsure what expansions you need
+            const expand = 'items,items.future_schedules,original_order,rebill_orders';
 
-        const originalOrderId = 'DEMO-12345678';
-        const apiResponse = await new Promise((resolve, reject) => {
-            autoOrderApi.getAutoOrderByReferenceOrderId(originalOrderId, {_expand: expand}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
+            const originalOrderId = 'DEMO-12345678';
+            const apiResponse = await new Promise((resolve, reject) => {
+                autoOrderApi.getAutoOrderByReferenceOrderId(originalOrderId, {_expand: expand}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
-        const autoOrder = apiResponse.auto_order;
+            const autoOrder = apiResponse.auto_order;
 
-        // This will be verbose...
-        console.log(autoOrder);
-    } catch (error) {
-        // Error handling
-        console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-        console.error(error instanceof Error ? error.stack : error);
+            // This will be verbose...
+            console.log(autoOrder);
+        } catch (error) {
+            // Error handling
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
+        }
     }
 }
 
-// Optional: If you want to call the function
-// getAutoOrderByReferenceOrderId().catch(console.error);
+// Optional: If you want to call the method
+// GetAutoOrderByReferenceOrderId.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -593,7 +652,7 @@ Retrieves auto order cancel reasons.
 ### Example
 
 ```javascript
-import { autoOrderApi } from "../api.js";
+import {autoOrderApi} from "../api.js";
 
 /**
  * Retrieves the list of cancel reasons that can be presented to customers when
@@ -601,32 +660,34 @@ import { autoOrderApi } from "../api.js";
  * text, an optional MyAccount alternate description, and whether the reason is
  * visible in MyAccount.
  */
-export async function getAutoOrderCancelReasons() {
-  console.log(`--- ${getAutoOrderCancelReasons.name} ---`);
+export class GetAutoOrderCancelReasons {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-  try {
-    const apiResponse = await new Promise((resolve, reject) => {
-      autoOrderApi.getAutoOrderCancelReasons(function (error, data, response) {
-        if (error) {
-          reject(error);
-        } else {
-          resolve(data, response);
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                autoOrderApi.getAutoOrderCancelReasons(function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            const cancelReasons = apiResponse.cancelReasons || [];
+            cancelReasons.forEach((cancelReason) => {
+                console.log(cancelReason);
+            });
+        } catch (error) {
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
         }
-      });
-    });
-
-    const cancelReasons = apiResponse.cancel_reasons || [];
-    cancelReasons.forEach((cancelReason) => {
-      console.log(cancelReason);
-    });
-  } catch (error) {
-    console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-    console.error(error instanceof Error ? error.stack : error);
-  }
+    }
 }
 
-// Optional: If you want to call the function
-// getAutoOrderCancelReasons().catch(console.error);
+// Optional: If you want to call the method
+// GetAutoOrderCancelReasons.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -659,8 +720,43 @@ Retrieves email delivery records associated with the specified auto order.
 
 ### Example
 
+```javascript
+import {autoOrderApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * getAutoOrderEmails retrieves the email delivery records associated with an auto order.
+ * Each record describes one email sent for the auto order: the recipient, subject, send date and
+ * delivery details (delivered, opened, clicked, bounced or skipped, with the reason when available).
+ *
+ * This call is read-only.
+ *
+ * auto_order_oid: the unique identifier of the auto order.  Use getAutoOrdersByQuery or getAutoOrder to find it.
+ */
+export class GetAutoOrderEmails {
+    static async execute() {
+        // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        const autoOrderOid = 8516476;
+
+        const apiResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.getAutoOrderEmails(autoOrderOid, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
+
+        const emails = apiResponse.emails;
+        for (const email of emails) {
+            console.log(email);
+        }
+    }
+}
+
+// Optional: If you want to call the method
+// GetAutoOrderEmails.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -696,7 +792,7 @@ Generates the url a customer can use to update the billing information on this a
 ### Example
 
 ```javascript
-import { autoOrderApi } from "../api.js";
+import {autoOrderApi} from "../api.js";
 
 /**
  * Generates the url a customer can use to update the billing information on an auto order.
@@ -706,35 +802,37 @@ import { autoOrderApi } from "../api.js";
  *
  * If you have an order id (original or rebill) instead of the auto_order_oid, see OrderApi.getUpdateBillingUrl()
  */
-export async function getAutoOrderUpdateBillingUrl() {
-  console.log(`--- ${getAutoOrderUpdateBillingUrl.name} ---`);
+export class GetAutoOrderUpdateBillingUrl {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-  try {
-    // If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
-    const autoOrderOid = 123456789;
+        try {
+            // If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
+            const autoOrderOid = 123456789;
 
-    const apiResponse = await new Promise((resolve, reject) => {
-      autoOrderApi.getAutoOrderUpdateBillingUrl(autoOrderOid, function (error, data, response) {
-        if (error) {
-          reject(error);
-        } else {
-          resolve(data, response);
+            const apiResponse = await new Promise((resolve, reject) => {
+                autoOrderApi.getAutoOrderUpdateBillingUrl(autoOrderOid, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            // WARNING: The update billing url grants access to the customer's billing information.
+            // Do not log it or expose it publicly in production.  It is printed here for demonstration only.
+            console.log(`Update Billing Url: ${apiResponse.update_billing_url}`);
+        } catch (error) {
+            // Error handling
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
         }
-      });
-    });
-
-    // WARNING: The update billing url grants access to the customer's billing information.
-    // Do not log it or expose it publicly in production.  It is printed here for demonstration only.
-    console.log(`Update Billing Url: ${apiResponse.update_billing_url}`);
-  } catch (error) {
-    // Error handling
-    console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-    console.error(error instanceof Error ? error.stack : error);
-  }
+    }
 }
 
-// Optional: If you want to call the function
-// getAutoOrderUpdateBillingUrl().catch(console.error);
+// Optional: If you want to call the method
+// GetAutoOrderUpdateBillingUrl.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1253,7 +1351,7 @@ Completely pause an auto order
 ### Example
 
 ```javascript
-import { autoOrderApi } from '../api.js';
+import {autoOrderApi} from '../api.js';
 
 /**
  * This is a convenience method created for an UltraCart merchant to pause a large number of auto orders
@@ -1269,38 +1367,43 @@ import { autoOrderApi } from '../api.js';
  * We do not recommend pausing auto orders and the merchant is on their own to manage auto order state if they
  * choose to begin pausing orders. Keep good track of what you're doing.
  */
-export async function execute() {
-  // see https://www.ultracart.com/api/#resource_auto_order.html for list
-  const expand = "items";
+export class PauseAutoOrder {
+    static async execute() {
+        // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        const expand = "items";
 
-  // get an auto order and update it. There are many ways to retrieve an auto order.
-  const autoOrderOid = 123456789;
+        // get an auto order and update it. There are many ways to retrieve an auto order.
+        const autoOrderOid = 123456789;
 
-  const getResponse = await new Promise((resolve, reject) => {
-    autoOrderApi.getAutoOrder(autoOrderOid, function (error, data, response) {
-      if (error) {
-        reject(error);
-      } else {
-        resolve(data, response);
-      }
-    });
-  });
+        const getResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.getAutoOrder(autoOrderOid, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
 
-  const autoOrder = getResponse.auto_order;
+        const autoOrder = getResponse.auto_order;
 
-  const pauseResponse = await new Promise((resolve, reject) => {
-    autoOrderApi.pauseAutoOrder(autoOrderOid, autoOrder, function (error, data, response) {
-      if (error) {
-        reject(error);
-      } else {
-        resolve(data, response);
-      }
-    });
-  });
+        const pauseResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.pauseAutoOrder(autoOrderOid, autoOrder, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
 
-  const pausedAutoOrder = pauseResponse.auto_order;
-  console.log(pausedAutoOrder);
+        const pausedAutoOrder = pauseResponse.auto_order;
+        console.log(pausedAutoOrder);
+    }
 }
+
+// Optional: If you want to call the method
+// PauseAutoOrder.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -1405,7 +1508,7 @@ export class UpdateAutoOrder {
 }
 
 // Example of how to call the method
-UpdateAutoOrder.execute().catch(console.error);
+// UpdateAutoOrder.execute().catch(console.error);
 ```
 
 
@@ -1444,8 +1547,64 @@ Update an auto order item add ons.  Returns the auto order based upon expansion
 
 ### Example
 
+```javascript
+import {autoOrderApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * updateAutoOrderItemAddOns updates the add on items attached to a single item of an auto order.
+ * Add ons are additional items that ship along with the auto order item on upcoming rebills.
+ * Returns the updated auto order, populated according to the expansion requested.
+ *
+ * Each add on item (AutoOrderAddonItem) has:
+ *   item_id: the merchant item id of the add on item
+ *   quantity: how many to include
+ *   next_x_orders: how many upcoming rebills the add on is included in
+ *   free_shipping: true to ship the add on for free
+ *   arbitrary_unit_cost: optional unit cost override
+ *   options: optional item options as label/value pairs (AutoOrderAddonItemOption)
+ *
+ * This changes the auto order.  The SDK docs do not say whether add ons left out of the request are kept,
+ * so review the item's current add_ons with getAutoOrder first and send the complete list you want.
+ */
+export class UpdateAutoOrderItemAddOns {
+    static async execute() {
+        // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        const expand = "items";
+
+        // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        const autoOrderOid = 8864708;
+        // the auto_order_item_oid of the item within that auto order
+        const autoOrderItemOid = 136401110;
+
+        const addOnsRequest = {
+            add_on_items: [
+                {
+                    item_id: "Bone",
+                    quantity: 1,
+                    next_x_orders: 3,
+                    free_shipping: false
+                }
+            ]
+        };
+
+        const apiResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.updateAutoOrderItemAddOns(autoOrderOid, autoOrderItemOid, addOnsRequest, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
+
+        const updatedAutoOrder = apiResponse.auto_order;
+        console.log(updatedAutoOrder);
+    }
+}
+
+// Optional: If you want to call the method
+// UpdateAutoOrderItemAddOns.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -1483,8 +1642,54 @@ Update the frequency of an existing auto order item.  Set fire_flow_trigger to t
 
 ### Example
 
+```javascript
+import {autoOrderApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * updateAutoOrderItemFrequency changes the rebill frequency of a single auto order item.
+ *
+ * frequency: the same values accepted by updateAutoOrder.  Use "Every..." with arbitrary_schedule_days
+ *            for a custom number of days (for example every 60 days).
+ * fire_flow_trigger: true fires the auto order frequency change flow trigger (StoreFront Communications),
+ *            which can send the customer a frequency change email.  It only fires if the frequency changed.
+ *
+ * The item's auto order schedule must repeat forever (the last step is an item step with no repeat count).
+ * Otherwise a 400 is returned.  Sending the current frequency is a no-op and fires nothing.
+ */
+export class UpdateAutoOrderItemFrequency {
+    static async execute() {
+        // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        const expand = "items";
+
+        // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        const autoOrderOid = 8864708;
+        // the auto_order_item_oid of the item within that auto order
+        const autoOrderItemOid = 136401110;
+
+        const frequencyRequest = {
+            frequency: "Every...",
+            arbitrary_schedule_days: 60,
+            fire_flow_trigger: true
+        };
+
+        const apiResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.updateAutoOrderItemFrequency(autoOrderOid, autoOrderItemOid, frequencyRequest, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
+
+        const updatedAutoOrder = apiResponse.auto_order;
+        console.log(updatedAutoOrder);
+    }
+}
+
+// Optional: If you want to call the method
+// UpdateAutoOrderItemFrequency.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -1522,8 +1727,51 @@ Update an auto order item properties.  Returns the auto order based upon expansi
 
 ### Example
 
+```javascript
+import {autoOrderApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * updateAutoOrderItemProperties updates the properties (name/value pairs) on a single item of an auto order.
+ * Item properties are custom data kept with the auto order item, for example a reference from an
+ * external system.  Returns the updated auto order, populated according to the expansion requested.
+ *
+ * This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+ * so review the item's current properties with getAutoOrder first and send the complete list you want.
+ */
+export class UpdateAutoOrderItemProperties {
+    static async execute() {
+        // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        const expand = "items";
+
+        // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        const autoOrderOid = 8864708;
+        // the auto_order_item_oid of the item within that auto order
+        const autoOrderItemOid = 136401110;
+
+        const propertiesRequest = {
+            properties: [
+                {name: "engraving", value: "Happy Birthday"}
+            ]
+        };
+
+        const apiResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.updateAutoOrderItemProperties(autoOrderOid, autoOrderItemOid, propertiesRequest, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
+
+        const updatedAutoOrder = apiResponse.auto_order;
+        console.log(updatedAutoOrder);
+    }
+}
+
+// Optional: If you want to call the method
+// UpdateAutoOrderItemProperties.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -1561,8 +1809,69 @@ Updates the credit card on the original order behind an auto order, along with a
 
 ### Example
 
+```javascript
+import {autoOrderApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * updateAutoOrderPayment updates the credit card on the original order behind an auto order, along with any
+ * rebills sitting in accounts receivable, and reactivates the auto order.
+ *
+ * Card data is accepted as hosted field tokens only.  Raw card numbers and card verification numbers are rejected.
+ * Create the tokens with UltraCart Hosted Fields in the customer's browser.  Tokens are valid for two hours.
+ *
+ *   card_number_token: hosted field token for the credit card number
+ *   card_verification_number_token: hosted field token for the CVV.  Required when the order has a vaulted
+ *                                   card that must be re-vaulted.
+ *   card_expiration_month: 1-12
+ *   card_expiration_year: four digit year
+ *   card_type: optional.  When the hosted field token carries the card type, the token wins.
+ *   attempt_rebill: true to also attempt the rebill immediately.  Defaults to false.
+ *
+ * WARNING: this changes payment data, and with attempt_rebill=true it also charges the customer.
+ * The rebill attempt runs synchronously and may take some time while the gateway is contacted.
+ * A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+ * failure_reason on the response.
+ */
+export class UpdateAutoOrderPayment {
+    static async execute() {
+        // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        const expand = "items";
+
+        // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        const autoOrderOid = 8864708;
+
+        const paymentRequest = {
+            card_number_token: "replace_with_hosted_fields_card_number_token",
+            card_verification_number_token: "replace_with_hosted_fields_cvv_token",
+            card_expiration_month: 12,
+            card_expiration_year: 2030,
+            card_type: "VISA",
+            attempt_rebill: false
+        };
+
+        const apiResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.updateAutoOrderPayment(autoOrderOid, paymentRequest, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
+
+        console.log(`Rebill attempted: ${apiResponse.rebill_attempted}`);
+        if (apiResponse.rebill_attempted) {
+            console.log(`Rebill success: ${apiResponse.rebill_success}`);
+            console.log(`Rebill order id: ${apiResponse.rebill_order_id}`);
+            console.log(`Failure reason: ${apiResponse.failure_reason}`);
+        }
+        console.log(apiResponse.auto_order);
+    }
+}
+
+// Optional: If you want to call the method
+// UpdateAutoOrderPayment.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters
@@ -1599,8 +1908,49 @@ Update an auto order properties.  Returns the auto order based upon expansion
 
 ### Example
 
+```javascript
+import {autoOrderApi} from '../api.js';
 
-(No example for this operation).
+/**
+ * updateAutoOrderProperties updates the properties (name/value pairs) on an auto order.
+ * Auto order properties are custom data kept with the auto order, for example a reference from an
+ * external system.  Returns the updated auto order, populated according to the expansion requested.
+ *
+ * This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+ * so review the current properties with getAutoOrder first and send the complete list you want.
+ */
+export class UpdateAutoOrderProperties {
+    static async execute() {
+        // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        const expand = "properties";
+
+        // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        const autoOrderOid = 8864708;
+
+        const propertiesRequest = {
+            properties: [
+                {name: "crm_customer_id", value: "CRM-10001"}
+            ]
+        };
+
+        const apiResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.updateAutoOrderProperties(autoOrderOid, propertiesRequest, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
+
+        const updatedAutoOrder = apiResponse.auto_order;
+        console.log(updatedAutoOrder);
+    }
+}
+
+// Optional: If you want to call the method
+// UpdateAutoOrderProperties.execute().then(() => {}).catch(error => console.error(error));
+```
 
 
 ### Parameters

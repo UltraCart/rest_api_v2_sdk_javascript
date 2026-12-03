@@ -56,7 +56,7 @@ export class AcknowledgeOrders {
      * Possible Errors:
      * More than 100 order ids provided -> "order_ids can not contain more than 100 records at a time"
      */
-    static async Execute() {
+    static async execute() {
         const distributionCenterCode = "RAMI";
 
         const orderIds = [
@@ -86,6 +86,9 @@ export class AcknowledgeOrders {
         }
     }
 }
+
+// Optional: If you want to call the method
+// AcknowledgeOrders.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -141,7 +144,7 @@ export class GeneratePackingSlip {
      * $result = $fulfillment_api->getDistributionCenters();
      * print_r($result);
      */
-    static async Execute() {
+    static async execute() {
         const distributionCenterCode = "RAMI";
         const orderId = "DEMO-12345";
 
@@ -171,6 +174,9 @@ export class GeneratePackingSlip {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GeneratePackingSlip.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -231,7 +237,7 @@ export class GetDistributionCenterOrders {
         DistributionCentersResponse result = fulfillmentApi.GetDistributionCenters();
         Console.WriteLine(result);
     */
-    static async Execute() {
+    static async execute() {
         try {
             const acknowledgedOrders = [];
             const distributionCenterCode = "RAMI";
@@ -279,6 +285,9 @@ export class GetDistributionCenterOrders {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GetDistributionCenterOrders.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -328,10 +337,10 @@ export class GetDistributionCenters {
         For more information about UltraCart distribution centers, please see:
         https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377114/Distribution+Center
     */
-    static async Execute() {
+    static async execute() {
         try {
             const result = await new Promise((resolve, reject) => {
-                fulfillmentApi.getDistributionCenters({}, function (error, data, response) {
+                fulfillmentApi.getDistributionCenters(function (error, data, response) {
                     if (error) {
                         reject(error);
                     } else {
@@ -356,6 +365,9 @@ export class GetDistributionCenters {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GetDistributionCenters.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -411,7 +423,7 @@ export class ShipOrders {
         Possible Errors:
         More than 100 order ids provided -> "shipments can not contain more than 100 records at a time"
     */
-    static async Execute() {
+    static async execute() {
         const distributionCenterCode = "RAMI";
 
         // Create shipment
@@ -446,6 +458,9 @@ export class ShipOrders {
         }
     }
 }
+
+// Optional: If you want to call the method
+// ShipOrders.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -501,7 +516,7 @@ export class UpdateInventory {
         Possible Errors:
         More than 500 items provided -> "inventories can not contain more than 500 records at a time"
     */
-    static async Execute() {
+    static async execute() {
         const distributionCenterCode = "RAMI";
 
         const sku = "9780982021361";
@@ -539,6 +554,9 @@ export class UpdateInventory {
         }
     }
 }
+
+// Optional: If you want to call the method
+// UpdateInventory.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 

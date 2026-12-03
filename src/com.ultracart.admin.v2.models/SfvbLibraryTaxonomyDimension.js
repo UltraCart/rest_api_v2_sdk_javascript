@@ -17,7 +17,7 @@ import SfvbLibraryTaxonomyTag from './SfvbLibraryTaxonomyTag';
 /**
  * The SfvbLibraryTaxonomyDimension model module.
  * @module com.ultracart.admin.v2.models/SfvbLibraryTaxonomyDimension
- * @version 4.1.263
+ * @version 4.1.264
  */
 class SfvbLibraryTaxonomyDimension {
     /**

@@ -47,7 +47,7 @@ export class CityState {
     /// <summary>
     /// Takes a postal code and returns back a city and state (US Only)
     /// </summary>
-    static async Execute() {
+    static async execute() {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
         // Takes a postal code and returns back a city and state (US Only)
 
@@ -65,7 +65,7 @@ export class CityState {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
             });
@@ -76,6 +76,9 @@ export class CityState {
         }
     }
 }
+
+// Optional: If you want to call the method
+// CityState.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -118,7 +121,7 @@ export class FinalizeOrder {
     /// <summary>
     /// Finalizes an order from a cart
     /// </summary>
-    static async Execute() {
+    static async execute() {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
 
         // Note: You probably should NOT be using this method.  Use handoffCart() instead.
@@ -149,7 +152,7 @@ export class FinalizeOrder {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
             });
@@ -171,7 +174,7 @@ export class FinalizeOrder {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
             });
@@ -186,6 +189,9 @@ export class FinalizeOrder {
         }
     }
 }
+
+// Optional: If you want to call the method
+// FinalizeOrder.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -229,7 +235,7 @@ export class GetAffirmCheckout {
     /// For a given cart id (the cart should be fully updated in UltraCart), returns back the json object
     /// needed to proceed with an Affirm checkout.
     /// </summary>
-    static async Execute() {
+    static async execute() {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
         // For a given cart id (the cart should be fully updated in UltraCart), returns back the json object
         // needed to proceed with an Affirm checkout.  See https://www.affirm.com/ for details about Affirm.
@@ -243,7 +249,7 @@ export class GetAffirmCheckout {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
             });
@@ -261,6 +267,9 @@ export class GetAffirmCheckout {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GetAffirmCheckout.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -303,7 +312,7 @@ export class GetAllowedCountries {
     /// <summary>
     /// A simple method for populating the country list boxes with all the countries this merchant has configured to accept.
     /// </summary>
-    static async Execute() {
+    static async execute() {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
         // A simple method for populating the country list boxes with all the countries this merchant has configured to accept.
 
@@ -313,7 +322,7 @@ export class GetAllowedCountries {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
             });
@@ -327,6 +336,9 @@ export class GetAllowedCountries {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GetAllowedCountries.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -367,7 +379,7 @@ export class GetCart {
     /// <summary>
     /// Retrieves a cart either by creating a new one or getting an existing one by cart ID
     /// </summary>
-    static async Execute() {
+    static async execute() {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
 
         // this example is the same for both getCart.php and getCartByCartId.php.  They work as a pair and are called
@@ -394,7 +406,7 @@ export class GetCart {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
             });
@@ -426,6 +438,9 @@ export class GetCart {
         document.cookie = cookieValue;
     }
 }
+
+// Optional: If you want to call the method
+// GetCart.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -473,41 +488,46 @@ import { DateTime } from 'luxon';
  * depending on the presence of an existing cart id or not. For new carts, getCart() is used.
  * For existing carts, getCartByCartId($cart_id) is used.
  */
-export async function execute() {
-    // For this example, we're just getting a cart to insert some items into it.
-    const expansion = "items";
+export class GetCartByCartId {
+    static async execute() {
+        // For this example, we're just getting a cart to insert some items into it.
+        const expansion = "items";
 
-    // Get from session or cookie.
-    const cartId = "123456780123456780123456780123456780";
+        // Get from session or cookie.
+        const cartId = "123456780123456780123456780123456780";
 
-    try {
-        // Perform the API call
-        const apiResponse = await new Promise((resolve, reject) => {
-            checkoutApi.getCartByCartId(cartId, {_expand: expansion}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
+        try {
+            // Perform the API call
+            const apiResponse = await new Promise((resolve, reject) => {
+                checkoutApi.getCartByCartId(cartId, {_expand: expansion}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
-        const cart = apiResponse.cart;
+            const cart = apiResponse.cart;
 
-        if (cart) {
-            // TODO: set or re-set the cart cookie if this is part of a multi-page process.
-            // Two weeks is a generous cart id time.
+            if (cart) {
+                // TODO: set or re-set the cart cookie if this is part of a multi-page process.
+                // Two weeks is a generous cart id time.
 
-            // Note: In a browser environment, you would use document.cookie or browser-specific cookie management
-            document.cookie = `UltraCartShoppingCartID=${cart.cart_id}; expires=${DateTime.now().plus({days: 14}).toHTTP()}; path=/;`;
+                // Note: In a browser environment, you would use document.cookie or browser-specific cookie management
+                document.cookie = `UltraCartShoppingCartID=${cart.cart_id}; expires=${DateTime.now().plus({days: 14}).toHTTP()}; path=/;`;
 
-            // Log the cart details
-            console.log(JSON.stringify(cart, null, 2));
+                // Log the cart details
+                console.log(JSON.stringify(cart, null, 2));
+            }
+        } catch (error) {
+            // Error handling
+            console.error('Error retrieving cart:', error);
         }
-    } catch (error) {
-        // Error handling
-        console.error('Error retrieving cart:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetCartByCartId.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -567,41 +587,46 @@ import { DateTime } from 'luxon';
  * - settings.terms              - shipping                            - taxes
  * - summary                     - upsell_after
  */
-export async function execute() {
-    // Expansion to include multiple cart details
-    const expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes";
+export class GetCartByReturnCode {
+    static async execute() {
+        // Expansion to include multiple cart details
+        const expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes";
 
-    // Usually retrieved from a query parameter
-    const returnCode = "1234567890";
+        // Usually retrieved from a query parameter
+        const returnCode = "1234567890";
 
-    try {
-        // Retrieve cart by return code
-        const apiResponse = await new Promise((resolve, reject) => {
-            checkoutApi.getCartByReturnCode(returnCode, {_expand: expansion}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
+        try {
+            // Retrieve cart by return code
+            const apiResponse = await new Promise((resolve, reject) => {
+                checkoutApi.getCartByReturnCode(returnCode, {_expand: expansion}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
-        const cart = apiResponse.cart;
+            const cart = apiResponse.cart;
 
-        if (cart) {
-            // TODO: set or re-set the cart cookie if this is part of a multi-page process.
-            // Two weeks is a generous cart id time.
+            if (cart) {
+                // TODO: set or re-set the cart cookie if this is part of a multi-page process.
+                // Two weeks is a generous cart id time.
 
-            // Note: In a browser environment, you would use document.cookie or browser-specific cookie management
-            document.cookie = `UltraCartShoppingCartID=${cart.cart_id}; expires=${DateTime.now().plus({ days: 14 }).toHTTP()}; path=/;`;
+                // Note: In a browser environment, you would use document.cookie or browser-specific cookie management
+                document.cookie = `UltraCartShoppingCartID=${cart.cart_id}; expires=${DateTime.now().plus({ days: 14 }).toHTTP()}; path=/;`;
 
-            // Log the cart details
-            console.log(JSON.stringify(cart, null, 2));
+                // Log the cart details
+                console.log(JSON.stringify(cart, null, 2));
+            }
+        } catch (error) {
+            // Error handling
+            console.error('Error retrieving cart by return code:', error);
         }
-    } catch (error) {
-        // Error handling
-        console.error('Error retrieving cart by return code:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetCartByReturnCode.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
@@ -661,41 +686,46 @@ import {DateTime} from 'luxon';
  * - settings.terms              - shipping                            - taxes
  * - summary                     - upsell_after
  */
-export async function execute() {
-    // Expansion to include multiple cart details
-    const expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes";
+export class GetCartByReturnToken {
+    static async execute() {
+        // Expansion to include multiple cart details
+        const expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes";
 
-    // Usually retrieved from a query parameter
-    const cartToken = "1234567890";
+        // Usually retrieved from a query parameter
+        const cartToken = "1234567890";
 
-    try {
-        // Retrieve cart by return token
-        const apiResponse = await new Promise((resolve, reject) => {
-            checkoutApi.getCartByReturnToken(cartToken, {_expand: expansion}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
+        try {
+            // Retrieve cart by return token.  The return token is an optional parameter, so it goes in the opts object.
+            const apiResponse = await new Promise((resolve, reject) => {
+                checkoutApi.getCartByReturnToken({return_token: cartToken, _expand: expansion}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
-        const cart = apiResponse.cart;
+            const cart = apiResponse.cart;
 
-        if (cart) {
-            // TODO: set or re-set the cart cookie if this is part of a multi-page process.
-            // Two weeks is a generous cart id time.
+            if (cart) {
+                // TODO: set or re-set the cart cookie if this is part of a multi-page process.
+                // Two weeks is a generous cart id time.
 
-            // Note: In a browser environment, you would use document.cookie or browser-specific cookie management
-            document.cookie = `UltraCartShoppingCartID=${cart.cart_id}; expires=${DateTime.now().plus({days: 14}).toHTTP()}; path=/;`;
+                // Note: In a browser environment, you would use document.cookie or browser-specific cookie management
+                document.cookie = `UltraCartShoppingCartID=${cart.cart_id}; expires=${DateTime.now().plus({days: 14}).toHTTP()}; path=/;`;
 
-            // Log the cart details
-            console.log(JSON.stringify(cart, null, 2));
+                // Log the cart details
+                console.log(JSON.stringify(cart, null, 2));
+            }
+        } catch (error) {
+            // Error handling
+            console.error('Error retrieving cart by return token:', error);
         }
-    } catch (error) {
-        // Error handling
-        console.error('Error retrieving cart by return token:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetCartByReturnToken.execute().then(() => {}).catch(error => console.error(error));
 ```
 
 
