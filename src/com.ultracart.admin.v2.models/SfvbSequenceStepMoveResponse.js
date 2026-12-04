@@ -17,7 +17,7 @@ import SfvbSequenceStep from './SfvbSequenceStep';
 /**
  * The SfvbSequenceStepMoveResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbSequenceStepMoveResponse
- * @version 4.1.264
+ * @version 4.1.265
  */
 class SfvbSequenceStepMoveResponse {
     /**

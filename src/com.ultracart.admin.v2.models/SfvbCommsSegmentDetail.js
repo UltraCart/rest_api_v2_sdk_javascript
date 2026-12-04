@@ -17,7 +17,7 @@ import SfvbCommsSegmentUsedBy from './SfvbCommsSegmentUsedBy';
 /**
  * The SfvbCommsSegmentDetail model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsSegmentDetail
- * @version 4.1.264
+ * @version 4.1.265
  */
 class SfvbCommsSegmentDetail {
     /**

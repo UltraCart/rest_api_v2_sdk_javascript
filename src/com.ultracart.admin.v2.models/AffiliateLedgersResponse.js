@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The AffiliateLedgersResponse model module.
  * @module com.ultracart.admin.v2.models/AffiliateLedgersResponse
- * @version 4.1.264
+ * @version 4.1.265
  */
 class AffiliateLedgersResponse {
     /**

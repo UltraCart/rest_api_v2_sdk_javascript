@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbCodeLibraryFileSkipped model module.
  * @module com.ultracart.admin.v2.models/SfvbCodeLibraryFileSkipped
- * @version 4.1.264
+ * @version 4.1.265
  */
 class SfvbCodeLibraryFileSkipped {
     /**

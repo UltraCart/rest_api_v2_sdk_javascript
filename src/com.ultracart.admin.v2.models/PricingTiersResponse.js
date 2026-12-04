@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The PricingTiersResponse model module.
  * @module com.ultracart.admin.v2.models/PricingTiersResponse
- * @version 4.1.264
+ * @version 4.1.265
  */
 class PricingTiersResponse {
     /**

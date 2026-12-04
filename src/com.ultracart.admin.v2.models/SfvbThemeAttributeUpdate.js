@@ -17,7 +17,7 @@ import SfvbThemeFont from './SfvbThemeFont';
 /**
  * The SfvbThemeAttributeUpdate model module.
  * @module com.ultracart.admin.v2.models/SfvbThemeAttributeUpdate
- * @version 4.1.264
+ * @version 4.1.265
  */
 class SfvbThemeAttributeUpdate {
     /**

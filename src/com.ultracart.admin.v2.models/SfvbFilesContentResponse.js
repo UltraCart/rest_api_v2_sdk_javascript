@@ -17,7 +17,7 @@ import SfvbFileContentResult from './SfvbFileContentResult';
 /**
  * The SfvbFilesContentResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbFilesContentResponse
- * @version 4.1.264
+ * @version 4.1.265
  */
 class SfvbFilesContentResponse {
     /**

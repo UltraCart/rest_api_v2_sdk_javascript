@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbEvent model module.
  * @module com.ultracart.admin.v2.models/SfvbEvent
- * @version 4.1.264
+ * @version 4.1.265
  */
 class SfvbEvent {
     /**

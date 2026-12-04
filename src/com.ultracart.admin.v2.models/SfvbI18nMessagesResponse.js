@@ -17,7 +17,7 @@ import SfvbI18nMessage from './SfvbI18nMessage';
 /**
  * The SfvbI18nMessagesResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbI18nMessagesResponse
- * @version 4.1.264
+ * @version 4.1.265
  */
 class SfvbI18nMessagesResponse {
     /**

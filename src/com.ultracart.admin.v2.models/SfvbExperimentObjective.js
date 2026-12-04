@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbExperimentObjective model module.
  * @module com.ultracart.admin.v2.models/SfvbExperimentObjective
- * @version 4.1.264
+ * @version 4.1.265
  */
 class SfvbExperimentObjective {
     /**

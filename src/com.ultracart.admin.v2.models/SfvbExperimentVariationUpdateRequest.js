@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbExperimentVariationUpdateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbExperimentVariationUpdateRequest
- * @version 4.1.264
+ * @version 4.1.265
  */
 class SfvbExperimentVariationUpdateRequest {
     /**

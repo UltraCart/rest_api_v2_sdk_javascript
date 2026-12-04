@@ -18,7 +18,7 @@ import ConversationVirtualAgentCapabilityZohoDeskDepartment from './Conversation
 /**
  * The ConversationVirtualAgentCapabilities model module.
  * @module com.ultracart.admin.v2.models/ConversationVirtualAgentCapabilities
- * @version 4.1.264
+ * @version 4.1.265
  */
 class ConversationVirtualAgentCapabilities {
     /**
@@ -69,6 +69,9 @@ class ConversationVirtualAgentCapabilities {
             }
             if (data.hasOwnProperty('generate_coupon')) {
                 obj['generate_coupon'] = ApiClient.convertToType(data['generate_coupon'], 'Boolean');
+            }
+            if (data.hasOwnProperty('hold_imminent_rebill')) {
+                obj['hold_imminent_rebill'] = ApiClient.convertToType(data['hold_imminent_rebill'], 'Boolean');
             }
             if (data.hasOwnProperty('lookup_order_information')) {
                 obj['lookup_order_information'] = ApiClient.convertToType(data['lookup_order_information'], 'Boolean');
@@ -152,6 +155,12 @@ ConversationVirtualAgentCapabilities.prototype['delay_subscription'] = undefined
  * @member {Boolean} generate_coupon
  */
 ConversationVirtualAgentCapabilities.prototype['generate_coupon'] = undefined;
+
+/**
+ * Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.
+ * @member {Boolean} hold_imminent_rebill
+ */
+ConversationVirtualAgentCapabilities.prototype['hold_imminent_rebill'] = undefined;
 
 /**
  * @member {Boolean} lookup_order_information

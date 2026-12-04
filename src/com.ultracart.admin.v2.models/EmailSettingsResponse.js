@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The EmailSettingsResponse model module.
  * @module com.ultracart.admin.v2.models/EmailSettingsResponse
- * @version 4.1.264
+ * @version 4.1.265
  */
 class EmailSettingsResponse {
     /**
