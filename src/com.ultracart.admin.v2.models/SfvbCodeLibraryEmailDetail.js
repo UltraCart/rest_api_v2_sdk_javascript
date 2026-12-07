@@ -17,7 +17,7 @@ import SfvbCodeLibraryFile from './SfvbCodeLibraryFile';
 /**
  * The SfvbCodeLibraryEmailDetail model module.
  * @module com.ultracart.admin.v2.models/SfvbCodeLibraryEmailDetail
- * @version 4.1.265
+ * @version 4.1.266
  */
 class SfvbCodeLibraryEmailDetail {
     /**

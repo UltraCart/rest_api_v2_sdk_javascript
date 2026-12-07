@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **helperful_no_votes** | **Number** |  | [optional] 
 **helpful_yes_votes** | **Number** |  | [optional] 
 **merchant_reply** | **String** | Merchant Reply (set to an empty string to remove) | [optional] 
+**merchant_reply_dts** | **String** | Date/time the merchant reply was last changed | [optional] 
 **order_id** | **String** |  | [optional] 
 **overall** | **Number** |  | [optional] 
 **rating_name1** | **String** | Rating Name 1 | [optional] 

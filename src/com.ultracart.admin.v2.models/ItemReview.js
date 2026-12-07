@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ItemReview model module.
  * @module com.ultracart.admin.v2.models/ItemReview
- * @version 4.1.265
+ * @version 4.1.266
  */
 class ItemReview {
     /**
@@ -61,6 +61,9 @@ class ItemReview {
             }
             if (data.hasOwnProperty('merchant_reply')) {
                 obj['merchant_reply'] = ApiClient.convertToType(data['merchant_reply'], 'String');
+            }
+            if (data.hasOwnProperty('merchant_reply_dts')) {
+                obj['merchant_reply_dts'] = ApiClient.convertToType(data['merchant_reply_dts'], 'String');
             }
             if (data.hasOwnProperty('order_id')) {
                 obj['order_id'] = ApiClient.convertToType(data['order_id'], 'String');
@@ -194,6 +197,12 @@ ItemReview.prototype['helpful_yes_votes'] = undefined;
  * @member {String} merchant_reply
  */
 ItemReview.prototype['merchant_reply'] = undefined;
+
+/**
+ * Date/time the merchant reply was last changed
+ * @member {String} merchant_reply_dts
+ */
+ItemReview.prototype['merchant_reply_dts'] = undefined;
 
 /**
  * @member {String} order_id

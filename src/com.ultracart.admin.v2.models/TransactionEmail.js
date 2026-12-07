@@ -17,7 +17,7 @@ import TransactionEmailOption from './TransactionEmailOption';
 /**
  * The TransactionEmail model module.
  * @module com.ultracart.admin.v2.models/TransactionEmail
- * @version 4.1.265
+ * @version 4.1.266
  */
 class TransactionEmail {
     /**
@@ -89,6 +89,21 @@ class TransactionEmail {
             }
             if (data.hasOwnProperty('size')) {
                 obj['size'] = ApiClient.convertToType(data['size'], 'String');
+            }
+            if (data.hasOwnProperty('sms_content')) {
+                obj['sms_content'] = ApiClient.convertToType(data['sms_content'], 'String');
+            }
+            if (data.hasOwnProperty('sms_enabled')) {
+                obj['sms_enabled'] = ApiClient.convertToType(data['sms_enabled'], 'Boolean');
+            }
+            if (data.hasOwnProperty('sms_esp_twilio_uuid')) {
+                obj['sms_esp_twilio_uuid'] = ApiClient.convertToType(data['sms_esp_twilio_uuid'], 'String');
+            }
+            if (data.hasOwnProperty('sms_phone_number')) {
+                obj['sms_phone_number'] = ApiClient.convertToType(data['sms_phone_number'], 'String');
+            }
+            if (data.hasOwnProperty('sms_supported')) {
+                obj['sms_supported'] = ApiClient.convertToType(data['sms_supported'], 'Boolean');
             }
             if (data.hasOwnProperty('store_front_fs_directory_oid')) {
                 obj['store_front_fs_directory_oid'] = ApiClient.convertToType(data['store_front_fs_directory_oid'], 'Number');
@@ -198,6 +213,36 @@ TransactionEmail.prototype['path'] = undefined;
  * @member {String} size
  */
 TransactionEmail.prototype['size'] = undefined;
+
+/**
+ * SMS message body.  Supports the same handlebar variables as the email template.
+ * @member {String} sms_content
+ */
+TransactionEmail.prototype['sms_content'] = undefined;
+
+/**
+ * True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.
+ * @member {Boolean} sms_enabled
+ */
+TransactionEmail.prototype['sms_enabled'] = undefined;
+
+/**
+ * The uuid of the Twilio account used to send the SMS message
+ * @member {String} sms_esp_twilio_uuid
+ */
+TransactionEmail.prototype['sms_esp_twilio_uuid'] = undefined;
+
+/**
+ * The Twilio phone number (E.164 format) the SMS message is sent from
+ * @member {String} sms_phone_number
+ */
+TransactionEmail.prototype['sms_phone_number'] = undefined;
+
+/**
+ * True if this notification can send SMS messages
+ * @member {Boolean} sms_supported
+ */
+TransactionEmail.prototype['sms_supported'] = undefined;
 
 /**
  * Internal identifier used to store and retrieve template from filesystem

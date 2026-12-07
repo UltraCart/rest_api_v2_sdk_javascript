@@ -36,7 +36,7 @@ import SfvbTransactionalEmailUpdateRequest from './SfvbTransactionalEmailUpdateR
 /**
  * The SfvbApprovalCreateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbApprovalCreateRequest
- * @version 4.1.265
+ * @version 4.1.266
  */
 class SfvbApprovalCreateRequest {
     /**
