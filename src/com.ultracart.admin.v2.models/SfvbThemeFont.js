@@ -17,7 +17,7 @@ import SfvbThemeFontFamily from './SfvbThemeFontFamily';
 /**
  * The SfvbThemeFont model module.
  * @module com.ultracart.admin.v2.models/SfvbThemeFont
- * @version 4.1.266
+ * @version 4.1.267
  */
 class SfvbThemeFont {
     /**
@@ -54,6 +54,9 @@ class SfvbThemeFont {
             if (data.hasOwnProperty('size')) {
                 obj['size'] = ApiClient.convertToType(data['size'], 'String');
             }
+            if (data.hasOwnProperty('style')) {
+                obj['style'] = ApiClient.convertToType(data['style'], 'String');
+            }
             if (data.hasOwnProperty('weight')) {
                 obj['weight'] = ApiClient.convertToType(data['weight'], 'String');
             }
@@ -77,6 +80,12 @@ SfvbThemeFont.prototype['families'] = undefined;
 SfvbThemeFont.prototype['size'] = undefined;
 
 /**
+ * CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot's family and weight apply.
+ * @member {module:com.ultracart.admin.v2.models/SfvbThemeFont.StyleEnum} style
+ */
+SfvbThemeFont.prototype['style'] = undefined;
+
+/**
  * CSS font weight, for example 400 or bold.  Empty means the theme decides.
  * @member {String} weight
  */
@@ -84,6 +93,33 @@ SfvbThemeFont.prototype['weight'] = undefined;
 
 
 
+
+
+/**
+ * Allowed values for the <code>style</code> property.
+ * @enum {String}
+ * @readonly
+ */
+SfvbThemeFont['StyleEnum'] = {
+
+    /**
+     * value: ""
+     * @const
+     */
+    "empty": "",
+
+    /**
+     * value: "normal"
+     * @const
+     */
+    "normal": "normal",
+
+    /**
+     * value: "italic"
+     * @const
+     */
+    "italic": "italic"
+};
 
 
 

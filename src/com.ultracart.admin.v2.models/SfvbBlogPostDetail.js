@@ -17,7 +17,7 @@ import SfvbBlogPostImage from './SfvbBlogPostImage';
 /**
  * The SfvbBlogPostDetail model module.
  * @module com.ultracart.admin.v2.models/SfvbBlogPostDetail
- * @version 4.1.266
+ * @version 4.1.267
  */
 class SfvbBlogPostDetail {
     /**

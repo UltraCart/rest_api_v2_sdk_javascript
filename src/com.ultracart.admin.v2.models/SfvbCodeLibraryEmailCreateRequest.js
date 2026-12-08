@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbCodeLibraryEmailCreateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbCodeLibraryEmailCreateRequest
- * @version 4.1.266
+ * @version 4.1.267
  */
 class SfvbCodeLibraryEmailCreateRequest {
     /**
