@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbCommsSenderUpdate model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsSenderUpdate
- * @version 4.1.267
+ * @version 4.1.268
  */
 class SfvbCommsSenderUpdate {
     /**

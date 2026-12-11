@@ -34,7 +34,7 @@ import Order from './Order';
 /**
  * The Customer model module.
  * @module com.ultracart.admin.v2.models/Customer
- * @version 4.1.267
+ * @version 4.1.268
  */
 class Customer {
     /**
@@ -232,6 +232,12 @@ class Customer {
             }
             if (data.hasOwnProperty('signup_dts')) {
                 obj['signup_dts'] = ApiClient.convertToType(data['signup_dts'], 'String');
+            }
+            if (data.hasOwnProperty('signup_storefront_host_name')) {
+                obj['signup_storefront_host_name'] = ApiClient.convertToType(data['signup_storefront_host_name'], 'String');
+            }
+            if (data.hasOwnProperty('signup_storefront_oid')) {
+                obj['signup_storefront_oid'] = ApiClient.convertToType(data['signup_storefront_oid'], 'Number');
             }
             if (data.hasOwnProperty('software_entitlements')) {
                 obj['software_entitlements'] = ApiClient.convertToType(data['software_entitlements'], [CustomerSoftwareEntitlement]);
@@ -601,6 +607,18 @@ Customer.prototype['shipping'] = undefined;
  * @member {String} signup_dts
  */
 Customer.prototype['signup_dts'] = undefined;
+
+/**
+ * StoreFront host name the customer signed up through (wholesale signup)
+ * @member {String} signup_storefront_host_name
+ */
+Customer.prototype['signup_storefront_host_name'] = undefined;
+
+/**
+ * StoreFront oid the customer signed up through (wholesale signup)
+ * @member {Number} signup_storefront_oid
+ */
+Customer.prototype['signup_storefront_oid'] = undefined;
 
 /**
  * Software entitlements owned by this customer

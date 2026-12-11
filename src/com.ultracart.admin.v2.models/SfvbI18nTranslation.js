@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbI18nTranslation model module.
  * @module com.ultracart.admin.v2.models/SfvbI18nTranslation
- * @version 4.1.267
+ * @version 4.1.268
  */
 class SfvbI18nTranslation {
     /**

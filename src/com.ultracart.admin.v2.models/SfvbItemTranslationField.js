@@ -17,7 +17,7 @@ import SfvbItemTranslation from './SfvbItemTranslation';
 /**
  * The SfvbItemTranslationField model module.
  * @module com.ultracart.admin.v2.models/SfvbItemTranslationField
- * @version 4.1.267
+ * @version 4.1.268
  */
 class SfvbItemTranslationField {
     /**

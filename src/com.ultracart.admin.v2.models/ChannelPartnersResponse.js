@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The ChannelPartnersResponse model module.
  * @module com.ultracart.admin.v2.models/ChannelPartnersResponse
- * @version 4.1.267
+ * @version 4.1.268
  */
 class ChannelPartnersResponse {
     /**

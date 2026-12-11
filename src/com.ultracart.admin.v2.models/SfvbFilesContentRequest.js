@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbFilesContentRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbFilesContentRequest
- * @version 4.1.267
+ * @version 4.1.268
  */
 class SfvbFilesContentRequest {
     /**

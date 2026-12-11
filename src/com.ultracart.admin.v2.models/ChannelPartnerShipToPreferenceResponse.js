@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The ChannelPartnerShipToPreferenceResponse model module.
  * @module com.ultracart.admin.v2.models/ChannelPartnerShipToPreferenceResponse
- * @version 4.1.267
+ * @version 4.1.268
  */
 class ChannelPartnerShipToPreferenceResponse {
     /**

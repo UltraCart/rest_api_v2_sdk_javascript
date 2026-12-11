@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ZohoDeskTicketSummary model module.
  * @module com.ultracart.admin.v2.models/ZohoDeskTicketSummary
- * @version 4.1.267
+ * @version 4.1.268
  */
 class ZohoDeskTicketSummary {
     /**

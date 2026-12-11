@@ -38,7 +38,7 @@ import TempMultimediaResponse from '../com.ultracart.admin.v2.models/TempMultime
 /**
 * Item service.
 * @module com.ultracart.admin.v2/ItemApi
-* @version 4.1.267
+* @version 4.1.268
 */
 export default class ItemApi {
 

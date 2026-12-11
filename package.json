@@ -1,6 +1,6 @@
 {
   "name": "ultra_cart_rest_api_v2",
-  "version": "4.1.267",
+  "version": "4.1.268",
   "description": "UltraCart REST SDK",
   "license": "Unlicense",
   "main": "dist/index.js",
