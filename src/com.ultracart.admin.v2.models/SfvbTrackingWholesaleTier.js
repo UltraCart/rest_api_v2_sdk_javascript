@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbTrackingWholesaleTier model module.
  * @module com.ultracart.admin.v2.models/SfvbTrackingWholesaleTier
- * @version 4.1.270
+ * @version 4.1.271
  */
 class SfvbTrackingWholesaleTier {
     /**

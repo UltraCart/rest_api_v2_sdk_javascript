@@ -17,7 +17,7 @@ import SfvbItemVolumeDiscount from './SfvbItemVolumeDiscount';
 /**
  * The SfvbItemPricing model module.
  * @module com.ultracart.admin.v2.models/SfvbItemPricing
- * @version 4.1.270
+ * @version 4.1.271
  */
 class SfvbItemPricing {
     /**

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbRedirectDeleteRowResult model module.
  * @module com.ultracart.admin.v2.models/SfvbRedirectDeleteRowResult
- * @version 4.1.270
+ * @version 4.1.271
  */
 class SfvbRedirectDeleteRowResult {
     /**
@@ -47,6 +47,9 @@ class SfvbRedirectDeleteRowResult {
         if (data) {
             obj = obj || new SfvbRedirectDeleteRowResult();
 
+            if (data.hasOwnProperty('exclude_from_sitemap')) {
+                obj['exclude_from_sitemap'] = ApiClient.convertToType(data['exclude_from_sitemap'], 'Boolean');
+            }
             if (data.hasOwnProperty('hash_sha256')) {
                 obj['hash_sha256'] = ApiClient.convertToType(data['hash_sha256'], 'String');
             }
@@ -77,6 +80,12 @@ class SfvbRedirectDeleteRowResult {
 
 
 }
+
+/**
+ * True when the rule's source is left out of the generated sitemap, for a backup.  Left out means false.
+ * @member {Boolean} exclude_from_sitemap
+ */
+SfvbRedirectDeleteRowResult.prototype['exclude_from_sitemap'] = undefined;
 
 /**
  * The rule's current hash.  Absent when not_found.

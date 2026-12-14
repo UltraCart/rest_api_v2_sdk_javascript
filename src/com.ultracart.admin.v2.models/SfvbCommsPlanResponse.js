@@ -17,7 +17,7 @@ import SfvbCommsPlan from './SfvbCommsPlan';
 /**
  * The SfvbCommsPlanResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsPlanResponse
- * @version 4.1.270
+ * @version 4.1.271
  */
 class SfvbCommsPlanResponse {
     /**

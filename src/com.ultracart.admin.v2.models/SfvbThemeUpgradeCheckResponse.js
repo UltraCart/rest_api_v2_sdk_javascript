@@ -17,7 +17,7 @@ import SfvbThemeChangeLogEntry from './SfvbThemeChangeLogEntry';
 /**
  * The SfvbThemeUpgradeCheckResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbThemeUpgradeCheckResponse
- * @version 4.1.270
+ * @version 4.1.271
  */
 class SfvbThemeUpgradeCheckResponse {
     /**

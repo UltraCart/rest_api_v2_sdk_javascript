@@ -18,7 +18,7 @@ import SfvbCommsSettings from './SfvbCommsSettings';
 /**
  * The SfvbCommsSettingsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsSettingsResponse
- * @version 4.1.270
+ * @version 4.1.271
  */
 class SfvbCommsSettingsResponse {
     /**

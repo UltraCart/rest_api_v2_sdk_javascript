@@ -18,7 +18,7 @@ import SfvbCommsUnreferencedPostcard from './SfvbCommsUnreferencedPostcard';
 /**
  * The SfvbCommsUnreferencedResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsUnreferencedResponse
- * @version 4.1.270
+ * @version 4.1.271
  */
 class SfvbCommsUnreferencedResponse {
     /**
