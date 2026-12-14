@@ -17,7 +17,7 @@ import SfvbItemAttributeBatchRowResult from './SfvbItemAttributeBatchRowResult';
 /**
  * The SfvbItemAttributeBatchResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbItemAttributeBatchResponse
- * @version 4.1.269
+ * @version 4.1.270
  */
 class SfvbItemAttributeBatchResponse {
     /**

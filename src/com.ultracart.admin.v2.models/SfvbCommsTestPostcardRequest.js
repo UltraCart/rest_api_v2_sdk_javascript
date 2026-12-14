@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbCommsTestPostcardRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsTestPostcardRequest
- * @version 4.1.269
+ * @version 4.1.270
  */
 class SfvbCommsTestPostcardRequest {
     /**

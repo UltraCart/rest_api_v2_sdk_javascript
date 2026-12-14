@@ -18,7 +18,7 @@ import SfvbUpsellStats from './SfvbUpsellStats';
 /**
  * The SfvbUpsellOffer model module.
  * @module com.ultracart.admin.v2.models/SfvbUpsellOffer
- * @version 4.1.269
+ * @version 4.1.270
  */
 class SfvbUpsellOffer {
     /**

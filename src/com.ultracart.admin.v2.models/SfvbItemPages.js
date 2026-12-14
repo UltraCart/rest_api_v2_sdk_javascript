@@ -17,7 +17,7 @@ import SfvbItemPageAssignment from './SfvbItemPageAssignment';
 /**
  * The SfvbItemPages model module.
  * @module com.ultracart.admin.v2.models/SfvbItemPages
- * @version 4.1.269
+ * @version 4.1.270
  */
 class SfvbItemPages {
     /**

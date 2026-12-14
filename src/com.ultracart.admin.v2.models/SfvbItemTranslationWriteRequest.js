@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbItemTranslationWriteRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbItemTranslationWriteRequest
- * @version 4.1.269
+ * @version 4.1.270
  */
 class SfvbItemTranslationWriteRequest {
     /**
@@ -70,8 +70,8 @@ class SfvbItemTranslationWriteRequest {
 }
 
 /**
- * title or extended_description.
- * @member {module:com.ultracart.admin.v2.models/SfvbItemTranslationWriteRequest.FieldEnum} field
+ * title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
+ * @member {String} field
  */
 SfvbItemTranslationWriteRequest.prototype['field'] = undefined;
 
@@ -101,27 +101,6 @@ SfvbItemTranslationWriteRequest.prototype['text'] = undefined;
 
 
 
-
-
-/**
- * Allowed values for the <code>field</code> property.
- * @enum {String}
- * @readonly
- */
-SfvbItemTranslationWriteRequest['FieldEnum'] = {
-
-    /**
-     * value: "title"
-     * @const
-     */
-    "title": "title",
-
-    /**
-     * value: "extended_description"
-     * @const
-     */
-    "extended_description": "extended_description"
-};
 
 
 

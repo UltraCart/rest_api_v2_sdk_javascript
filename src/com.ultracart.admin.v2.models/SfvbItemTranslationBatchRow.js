@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbItemTranslationBatchRow model module.
  * @module com.ultracart.admin.v2.models/SfvbItemTranslationBatchRow
- * @version 4.1.269
+ * @version 4.1.270
  */
 class SfvbItemTranslationBatchRow {
     /**
@@ -79,8 +79,8 @@ class SfvbItemTranslationBatchRow {
 SfvbItemTranslationBatchRow.prototype['current_sha256'] = undefined;
 
 /**
- * title or extended_description.
- * @member {module:com.ultracart.admin.v2.models/SfvbItemTranslationBatchRow.FieldEnum} field
+ * title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
+ * @member {String} field
  */
 SfvbItemTranslationBatchRow.prototype['field'] = undefined;
 
@@ -110,27 +110,6 @@ SfvbItemTranslationBatchRow.prototype['text'] = undefined;
 
 
 
-
-
-/**
- * Allowed values for the <code>field</code> property.
- * @enum {String}
- * @readonly
- */
-SfvbItemTranslationBatchRow['FieldEnum'] = {
-
-    /**
-     * value: "title"
-     * @const
-     */
-    "title": "title",
-
-    /**
-     * value: "extended_description"
-     * @const
-     */
-    "extended_description": "extended_description"
-};
 
 
 

@@ -17,7 +17,7 @@ import SfvbItemTranslation from './SfvbItemTranslation';
 /**
  * The SfvbItemTranslationField model module.
  * @module com.ultracart.admin.v2.models/SfvbItemTranslationField
- * @version 4.1.269
+ * @version 4.1.270
  */
 class SfvbItemTranslationField {
     /**
@@ -71,8 +71,8 @@ class SfvbItemTranslationField {
 SfvbItemTranslationField.prototype['english_text'] = undefined;
 
 /**
- * title or extended_description.
- * @member {module:com.ultracart.admin.v2.models/SfvbItemTranslationField.FieldEnum} field
+ * title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
+ * @member {String} field
  */
 SfvbItemTranslationField.prototype['field'] = undefined;
 
@@ -84,27 +84,6 @@ SfvbItemTranslationField.prototype['translations'] = undefined;
 
 
 
-
-
-/**
- * Allowed values for the <code>field</code> property.
- * @enum {String}
- * @readonly
- */
-SfvbItemTranslationField['FieldEnum'] = {
-
-    /**
-     * value: "title"
-     * @const
-     */
-    "title": "title",
-
-    /**
-     * value: "extended_description"
-     * @const
-     */
-    "extended_description": "extended_description"
-};
 
 
 

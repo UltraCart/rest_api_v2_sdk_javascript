@@ -17,7 +17,7 @@ import SfvbSearchFacet from './SfvbSearchFacet';
 /**
  * The SfvbSearchFacetsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbSearchFacetsResponse
- * @version 4.1.269
+ * @version 4.1.270
  */
 class SfvbSearchFacetsResponse {
     /**

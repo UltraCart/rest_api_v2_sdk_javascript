@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbItemVariationChild model module.
  * @module com.ultracart.admin.v2.models/SfvbItemVariationChild
- * @version 4.1.269
+ * @version 4.1.270
  */
 class SfvbItemVariationChild {
     /**
