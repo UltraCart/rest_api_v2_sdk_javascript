@@ -17,7 +17,7 @@ import SfvbThemeAttributeUpdate from './SfvbThemeAttributeUpdate';
 /**
  * The SfvbThemeAttributeUpdateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbThemeAttributeUpdateRequest
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbThemeAttributeUpdateRequest {
     /**

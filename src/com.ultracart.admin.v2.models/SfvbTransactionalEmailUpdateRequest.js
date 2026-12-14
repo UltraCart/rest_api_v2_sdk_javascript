@@ -17,7 +17,7 @@ import SfvbTransactionalDeliveryOption from './SfvbTransactionalDeliveryOption';
 /**
  * The SfvbTransactionalEmailUpdateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbTransactionalEmailUpdateRequest
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbTransactionalEmailUpdateRequest {
     /**

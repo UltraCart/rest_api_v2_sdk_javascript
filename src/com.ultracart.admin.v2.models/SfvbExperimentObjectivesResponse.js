@@ -17,7 +17,7 @@ import SfvbExperimentObjective from './SfvbExperimentObjective';
 /**
  * The SfvbExperimentObjectivesResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbExperimentObjectivesResponse
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbExperimentObjectivesResponse {
     /**

@@ -17,7 +17,7 @@ import SfvbPostcardCard from './SfvbPostcardCard';
 /**
  * The SfvbPostcardTrackingResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbPostcardTrackingResponse
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbPostcardTrackingResponse {
     /**

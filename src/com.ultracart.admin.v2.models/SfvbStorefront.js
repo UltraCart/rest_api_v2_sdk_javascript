@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbStorefront model module.
  * @module com.ultracart.admin.v2.models/SfvbStorefront
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbStorefront {
     /**
@@ -53,6 +53,9 @@ class SfvbStorefront {
             if (data.hasOwnProperty('host_name')) {
                 obj['host_name'] = ApiClient.convertToType(data['host_name'], 'String');
             }
+            if (data.hasOwnProperty('locked')) {
+                obj['locked'] = ApiClient.convertToType(data['locked'], 'Boolean');
+            }
             if (data.hasOwnProperty('storefront_oid')) {
                 obj['storefront_oid'] = ApiClient.convertToType(data['storefront_oid'], 'Number');
             }
@@ -74,6 +77,12 @@ SfvbStorefront.prototype['active_theme_oid'] = undefined;
  * @member {String} host_name
  */
 SfvbStorefront.prototype['host_name'] = undefined;
+
+/**
+ * True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.
+ * @member {Boolean} locked
+ */
+SfvbStorefront.prototype['locked'] = undefined;
 
 /**
  * StoreFront oid.

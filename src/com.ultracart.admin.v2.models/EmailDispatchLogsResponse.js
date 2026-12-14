@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The EmailDispatchLogsResponse model module.
  * @module com.ultracart.admin.v2.models/EmailDispatchLogsResponse
- * @version 4.1.268
+ * @version 4.1.269
  */
 class EmailDispatchLogsResponse {
     /**

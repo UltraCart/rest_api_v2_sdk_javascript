@@ -19,7 +19,7 @@ import SfvbTrackingCheckPlanRequest from './SfvbTrackingCheckPlanRequest';
 /**
  * The SfvbTrackingCheckPlanProvider model module.
  * @module com.ultracart.admin.v2.models/SfvbTrackingCheckPlanProvider
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbTrackingCheckPlanProvider {
     /**

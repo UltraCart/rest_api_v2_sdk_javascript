@@ -18,7 +18,7 @@ import ConversationVirtualAgentCapabilityZohoDeskDepartment from './Conversation
 /**
  * The ConversationVirtualAgentCapabilities model module.
  * @module com.ultracart.admin.v2.models/ConversationVirtualAgentCapabilities
- * @version 4.1.268
+ * @version 4.1.269
  */
 class ConversationVirtualAgentCapabilities {
     /**

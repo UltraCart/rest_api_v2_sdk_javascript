@@ -17,7 +17,7 @@ import SfvbErrorDetail from './SfvbErrorDetail';
 /**
  * The SfvbRenderResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbRenderResponse
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbRenderResponse {
     /**

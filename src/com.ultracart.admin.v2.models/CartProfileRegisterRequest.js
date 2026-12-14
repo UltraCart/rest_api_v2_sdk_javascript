@@ -17,7 +17,7 @@ import Cart from './Cart';
 /**
  * The CartProfileRegisterRequest model module.
  * @module com.ultracart.admin.v2.models/CartProfileRegisterRequest
- * @version 4.1.268
+ * @version 4.1.269
  */
 class CartProfileRegisterRequest {
     /**

@@ -17,7 +17,7 @@ import SfvbServerLog from './SfvbServerLog';
 /**
  * The SfvbServerLogsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbServerLogsResponse
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbServerLogsResponse {
     /**

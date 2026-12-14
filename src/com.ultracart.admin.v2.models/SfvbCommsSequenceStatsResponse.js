@@ -18,7 +18,7 @@ import SfvbCommsStepStat from './SfvbCommsStepStat';
 /**
  * The SfvbCommsSequenceStatsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsSequenceStatsResponse
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbCommsSequenceStatsResponse {
     /**

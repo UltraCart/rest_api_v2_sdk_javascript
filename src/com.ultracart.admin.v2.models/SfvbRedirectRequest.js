@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbRedirectRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbRedirectRequest
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbRedirectRequest {
     /**
@@ -97,7 +97,7 @@ SfvbRedirectRequest.prototype['over_live_page'] = undefined;
 SfvbRedirectRequest.prototype['source'] = undefined;
 
 /**
- * Updates only.  301 turns an admin rule into a permanent redirect.  Leave empty to keep the rule's status.  New rules are always 301.
+ * 301 (permanent) or 302 (temporary).  On a create, left out means 301.  On an update, left out keeps the rule's status, and 301 or 302 switches it.  A rewrite can't be written here.
  * @member {String} status
  */
 SfvbRedirectRequest.prototype['status'] = undefined;

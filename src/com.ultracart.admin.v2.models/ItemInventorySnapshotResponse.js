@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The ItemInventorySnapshotResponse model module.
  * @module com.ultracart.admin.v2.models/ItemInventorySnapshotResponse
- * @version 4.1.268
+ * @version 4.1.269
  */
 class ItemInventorySnapshotResponse {
     /**

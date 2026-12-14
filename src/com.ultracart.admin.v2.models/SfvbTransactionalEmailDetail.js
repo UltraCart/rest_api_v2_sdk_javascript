@@ -18,7 +18,7 @@ import SfvbTransactionalSender from './SfvbTransactionalSender';
 /**
  * The SfvbTransactionalEmailDetail model module.
  * @module com.ultracart.admin.v2.models/SfvbTransactionalEmailDetail
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbTransactionalEmailDetail {
     /**

@@ -18,7 +18,7 @@ import SfvbCommsDashboardRow from './SfvbCommsDashboardRow';
 /**
  * The SfvbCommsDashboardResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsDashboardResponse
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbCommsDashboardResponse {
     /**

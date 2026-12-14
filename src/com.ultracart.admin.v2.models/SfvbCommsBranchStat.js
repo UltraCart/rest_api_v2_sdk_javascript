@@ -17,7 +17,7 @@ import SfvbCommsStat from './SfvbCommsStat';
 /**
  * The SfvbCommsBranchStat model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsBranchStat
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbCommsBranchStat {
     /**

@@ -17,7 +17,7 @@ import SfvbItemPreorderChildRow from './SfvbItemPreorderChildRow';
 /**
  * The SfvbItemPreorderChildrenRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbItemPreorderChildrenRequest
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbItemPreorderChildrenRequest {
     /**

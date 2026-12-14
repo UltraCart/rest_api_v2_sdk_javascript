@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbItemTranslationWriteRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbItemTranslationWriteRequest
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbItemTranslationWriteRequest {
     /**

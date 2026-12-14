@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbRedirectImportRow model module.
  * @module com.ultracart.admin.v2.models/SfvbRedirectImportRow
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbRedirectImportRow {
     /**
@@ -56,6 +56,9 @@ class SfvbRedirectImportRow {
             if (data.hasOwnProperty('source')) {
                 obj['source'] = ApiClient.convertToType(data['source'], 'String');
             }
+            if (data.hasOwnProperty('status')) {
+                obj['status'] = ApiClient.convertToType(data['status'], 'String');
+            }
             if (data.hasOwnProperty('target')) {
                 obj['target'] = ApiClient.convertToType(data['target'], 'String');
             }
@@ -83,6 +86,12 @@ SfvbRedirectImportRow.prototype['note'] = undefined;
  * @member {String} source
  */
 SfvbRedirectImportRow.prototype['source'] = undefined;
+
+/**
+ * 301 (permanent) or 302 (temporary).  Left out means 301.
+ * @member {String} status
+ */
+SfvbRedirectImportRow.prototype['status'] = undefined;
 
 /**
  * Where to send it.

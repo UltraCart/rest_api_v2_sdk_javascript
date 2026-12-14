@@ -17,7 +17,7 @@ import SfvbItemVariationChange from './SfvbItemVariationChange';
 /**
  * The SfvbItemVariationsRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbItemVariationsRequest
- * @version 4.1.268
+ * @version 4.1.269
  */
 class SfvbItemVariationsRequest {
     /**

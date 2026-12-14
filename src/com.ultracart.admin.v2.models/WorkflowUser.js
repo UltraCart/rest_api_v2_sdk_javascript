@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The WorkflowUser model module.
  * @module com.ultracart.admin.v2.models/WorkflowUser
- * @version 4.1.268
+ * @version 4.1.269
  */
 class WorkflowUser {
     /**
