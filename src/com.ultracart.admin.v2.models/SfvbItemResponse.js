@@ -20,7 +20,7 @@ import SfvbItemTags from './SfvbItemTags';
 /**
  * The SfvbItemResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbItemResponse
- * @version 4.1.271
+ * @version 4.1.272
  */
 class SfvbItemResponse {
     /**

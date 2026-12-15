@@ -46,7 +46,7 @@ import OrderWorkflowTags from './OrderWorkflowTags';
 /**
  * The Order model module.
  * @module com.ultracart.admin.v2.models/Order
- * @version 4.1.271
+ * @version 4.1.272
  */
 class Order {
     /**

@@ -14,11 +14,12 @@
 import ApiClient from '../ApiClient';
 import SfvbTransactionalDeliveryOption from './SfvbTransactionalDeliveryOption';
 import SfvbTransactionalSender from './SfvbTransactionalSender';
+import SfvbTransactionalSms from './SfvbTransactionalSms';
 
 /**
  * The SfvbTransactionalEmailDetail model module.
  * @module com.ultracart.admin.v2.models/SfvbTransactionalEmailDetail
- * @version 4.1.271
+ * @version 4.1.272
  */
 class SfvbTransactionalEmailDetail {
     /**
@@ -67,6 +68,9 @@ class SfvbTransactionalEmailDetail {
             if (data.hasOwnProperty('sender_shared_with')) {
                 obj['sender_shared_with'] = ApiClient.convertToType(data['sender_shared_with'], ['String']);
             }
+            if (data.hasOwnProperty('sms')) {
+                obj['sms'] = SfvbTransactionalSms.constructFromObject(data['sms']);
+            }
             if (data.hasOwnProperty('subject')) {
                 obj['subject'] = ApiClient.convertToType(data['subject'], 'String');
             }
@@ -90,7 +94,7 @@ SfvbTransactionalEmailDetail.prototype['delivery_options'] = undefined;
 SfvbTransactionalEmailDetail.prototype['file_name'] = undefined;
 
 /**
- * The hash of the subject, the options and the sender.  Send it as If-Match to change them.
+ * The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.
  * @member {String} hash_sha256
  */
 SfvbTransactionalEmailDetail.prototype['hash_sha256'] = undefined;
@@ -111,6 +115,11 @@ SfvbTransactionalEmailDetail.prototype['sender'] = undefined;
  * @member {Array.<String>} sender_shared_with
  */
 SfvbTransactionalEmailDetail.prototype['sender_shared_with'] = undefined;
+
+/**
+ * @member {module:com.ultracart.admin.v2.models/SfvbTransactionalSms} sms
+ */
+SfvbTransactionalEmailDetail.prototype['sms'] = undefined;
 
 /**
  * The subject line.

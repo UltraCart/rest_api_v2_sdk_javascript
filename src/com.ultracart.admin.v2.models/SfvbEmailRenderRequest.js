@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbEmailRenderRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbEmailRenderRequest
- * @version 4.1.271
+ * @version 4.1.272
  */
 class SfvbEmailRenderRequest {
     /**
@@ -59,6 +59,9 @@ class SfvbEmailRenderRequest {
             if (data.hasOwnProperty('order_id')) {
                 obj['order_id'] = ApiClient.convertToType(data['order_id'], 'String');
             }
+            if (data.hasOwnProperty('sms_content')) {
+                obj['sms_content'] = ApiClient.convertToType(data['sms_content'], 'String');
+            }
         }
         return obj;
     }
@@ -89,6 +92,12 @@ SfvbEmailRenderRequest.prototype['customer_name'] = undefined;
  * @member {String} order_id
  */
 SfvbEmailRenderRequest.prototype['order_id'] = undefined;
+
+/**
+ * For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.
+ * @member {String} sms_content
+ */
+SfvbEmailRenderRequest.prototype['sms_content'] = undefined;
 
 
 

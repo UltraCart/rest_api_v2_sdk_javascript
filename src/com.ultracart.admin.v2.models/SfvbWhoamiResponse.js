@@ -20,7 +20,7 @@ import SfvbStorefront from './SfvbStorefront';
 /**
  * The SfvbWhoamiResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbWhoamiResponse
- * @version 4.1.271
+ * @version 4.1.272
  */
 class SfvbWhoamiResponse {
     /**

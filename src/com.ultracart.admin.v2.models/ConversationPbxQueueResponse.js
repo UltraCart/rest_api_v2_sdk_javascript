@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The ConversationPbxQueueResponse model module.
  * @module com.ultracart.admin.v2.models/ConversationPbxQueueResponse
- * @version 4.1.271
+ * @version 4.1.272
  */
 class ConversationPbxQueueResponse {
     /**

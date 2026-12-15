@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbTransactionalChange model module.
  * @module com.ultracart.admin.v2.models/SfvbTransactionalChange
- * @version 4.1.271
+ * @version 4.1.272
  */
 class SfvbTransactionalChange {
     /**
@@ -67,7 +67,7 @@ class SfvbTransactionalChange {
 }
 
 /**
- * subject, option, sending_domain_uuid, sending_user or sending_name.
+ * subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content.
  * @member {String} field
  */
 SfvbTransactionalChange.prototype['field'] = undefined;

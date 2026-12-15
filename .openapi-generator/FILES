@@ -1100,6 +1100,7 @@ docs/SfvbElementsResponse.md
 docs/SfvbEmail.md
 docs/SfvbEmailRenderRequest.md
 docs/SfvbEmailRenderResponse.md
+docs/SfvbEmailRenderSms.md
 docs/SfvbEmailReviewRequest.md
 docs/SfvbEmailUpdateRequest.md
 docs/SfvbErrorDetail.md
@@ -1401,6 +1402,7 @@ docs/SfvbTransactionalEmailResponse.md
 docs/SfvbTransactionalEmailUpdateRequest.md
 docs/SfvbTransactionalEmailsResponse.md
 docs/SfvbTransactionalSender.md
+docs/SfvbTransactionalSms.md
 docs/SfvbUpsellItemLogic.md
 docs/SfvbUpsellItemLogicItem.md
 docs/SfvbUpsellOffer.md
@@ -2605,6 +2607,7 @@ src/com.ultracart.admin.v2.models/SfvbElementsResponse.js
 src/com.ultracart.admin.v2.models/SfvbEmail.js
 src/com.ultracart.admin.v2.models/SfvbEmailRenderRequest.js
 src/com.ultracart.admin.v2.models/SfvbEmailRenderResponse.js
+src/com.ultracart.admin.v2.models/SfvbEmailRenderSms.js
 src/com.ultracart.admin.v2.models/SfvbEmailReviewRequest.js
 src/com.ultracart.admin.v2.models/SfvbEmailUpdateRequest.js
 src/com.ultracart.admin.v2.models/SfvbErrorDetail.js
@@ -2906,6 +2909,7 @@ src/com.ultracart.admin.v2.models/SfvbTransactionalEmailResponse.js
 src/com.ultracart.admin.v2.models/SfvbTransactionalEmailUpdateRequest.js
 src/com.ultracart.admin.v2.models/SfvbTransactionalEmailsResponse.js
 src/com.ultracart.admin.v2.models/SfvbTransactionalSender.js
+src/com.ultracart.admin.v2.models/SfvbTransactionalSms.js
 src/com.ultracart.admin.v2.models/SfvbUpsellItemLogic.js
 src/com.ultracart.admin.v2.models/SfvbUpsellItemLogicItem.js
 src/com.ultracart.admin.v2.models/SfvbUpsellOffer.js

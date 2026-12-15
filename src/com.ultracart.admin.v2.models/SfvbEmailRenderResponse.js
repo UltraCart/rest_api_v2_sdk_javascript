@@ -12,13 +12,14 @@
  */
 
 import ApiClient from '../ApiClient';
+import SfvbEmailRenderSms from './SfvbEmailRenderSms';
 import SfvbErrorDetail from './SfvbErrorDetail';
 import SfvbValidationResponse from './SfvbValidationResponse';
 
 /**
  * The SfvbEmailRenderResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbEmailRenderResponse
- * @version 4.1.271
+ * @version 4.1.272
  */
 class SfvbEmailRenderResponse {
     /**
@@ -63,6 +64,9 @@ class SfvbEmailRenderResponse {
             }
             if (data.hasOwnProperty('preview_text')) {
                 obj['preview_text'] = ApiClient.convertToType(data['preview_text'], 'String');
+            }
+            if (data.hasOwnProperty('sms')) {
+                obj['sms'] = SfvbEmailRenderSms.constructFromObject(data['sms']);
             }
             if (data.hasOwnProperty('subject')) {
                 obj['subject'] = ApiClient.convertToType(data['subject'], 'String');
@@ -112,6 +116,11 @@ SfvbEmailRenderResponse.prototype['order_source'] = undefined;
  * @member {String} preview_text
  */
 SfvbEmailRenderResponse.prototype['preview_text'] = undefined;
+
+/**
+ * @member {module:com.ultracart.admin.v2.models/SfvbEmailRenderSms} sms
+ */
+SfvbEmailRenderResponse.prototype['sms'] = undefined;
 
 /**
  * The subject line.

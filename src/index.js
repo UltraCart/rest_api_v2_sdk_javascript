@@ -1093,6 +1093,7 @@ import SfvbElementsResponse from './com.ultracart.admin.v2.models/SfvbElementsRe
 import SfvbEmail from './com.ultracart.admin.v2.models/SfvbEmail';
 import SfvbEmailRenderRequest from './com.ultracart.admin.v2.models/SfvbEmailRenderRequest';
 import SfvbEmailRenderResponse from './com.ultracart.admin.v2.models/SfvbEmailRenderResponse';
+import SfvbEmailRenderSms from './com.ultracart.admin.v2.models/SfvbEmailRenderSms';
 import SfvbEmailReviewRequest from './com.ultracart.admin.v2.models/SfvbEmailReviewRequest';
 import SfvbEmailUpdateRequest from './com.ultracart.admin.v2.models/SfvbEmailUpdateRequest';
 import SfvbErrorDetail from './com.ultracart.admin.v2.models/SfvbErrorDetail';
@@ -1394,6 +1395,7 @@ import SfvbTransactionalEmailResponse from './com.ultracart.admin.v2.models/Sfvb
 import SfvbTransactionalEmailUpdateRequest from './com.ultracart.admin.v2.models/SfvbTransactionalEmailUpdateRequest';
 import SfvbTransactionalEmailsResponse from './com.ultracart.admin.v2.models/SfvbTransactionalEmailsResponse';
 import SfvbTransactionalSender from './com.ultracart.admin.v2.models/SfvbTransactionalSender';
+import SfvbTransactionalSms from './com.ultracart.admin.v2.models/SfvbTransactionalSms';
 import SfvbUpsellItemLogic from './com.ultracart.admin.v2.models/SfvbUpsellItemLogic';
 import SfvbUpsellItemLogicItem from './com.ultracart.admin.v2.models/SfvbUpsellItemLogicItem';
 import SfvbUpsellOffer from './com.ultracart.admin.v2.models/SfvbUpsellOffer';
@@ -1563,7 +1565,7 @@ import WorkflowApi from './com.ultracart.admin.v2/WorkflowApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.1.271
+* @version 4.1.272
 */
 export {
     /**
@@ -8053,6 +8055,12 @@ export {
     SfvbEmailRenderResponse,
 
     /**
+     * The SfvbEmailRenderSms model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbEmailRenderSms}
+     */
+    SfvbEmailRenderSms,
+
+    /**
      * The SfvbEmailReviewRequest model constructor.
      * @property {module:com.ultracart.admin.v2.models/SfvbEmailReviewRequest}
      */
@@ -9857,6 +9865,12 @@ export {
      * @property {module:com.ultracart.admin.v2.models/SfvbTransactionalSender}
      */
     SfvbTransactionalSender,
+
+    /**
+     * The SfvbTransactionalSms model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbTransactionalSms}
+     */
+    SfvbTransactionalSms,
 
     /**
      * The SfvbUpsellItemLogic model constructor.

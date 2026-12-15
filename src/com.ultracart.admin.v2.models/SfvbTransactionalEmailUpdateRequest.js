@@ -17,7 +17,7 @@ import SfvbTransactionalDeliveryOption from './SfvbTransactionalDeliveryOption';
 /**
  * The SfvbTransactionalEmailUpdateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbTransactionalEmailUpdateRequest
- * @version 4.1.271
+ * @version 4.1.272
  */
 class SfvbTransactionalEmailUpdateRequest {
     /**
@@ -63,6 +63,15 @@ class SfvbTransactionalEmailUpdateRequest {
             if (data.hasOwnProperty('sending_user')) {
                 obj['sending_user'] = ApiClient.convertToType(data['sending_user'], 'String');
             }
+            if (data.hasOwnProperty('sms_content')) {
+                obj['sms_content'] = ApiClient.convertToType(data['sms_content'], 'String');
+            }
+            if (data.hasOwnProperty('sms_enabled')) {
+                obj['sms_enabled'] = ApiClient.convertToType(data['sms_enabled'], 'Boolean');
+            }
+            if (data.hasOwnProperty('sms_phone_number')) {
+                obj['sms_phone_number'] = ApiClient.convertToType(data['sms_phone_number'], 'String');
+            }
             if (data.hasOwnProperty('subject')) {
                 obj['subject'] = ApiClient.convertToType(data['subject'], 'String');
             }
@@ -102,6 +111,24 @@ SfvbTransactionalEmailUpdateRequest.prototype['sending_name'] = undefined;
  * @member {String} sending_user
  */
 SfvbTransactionalEmailUpdateRequest.prototype['sending_user'] = undefined;
+
+/**
+ * The text message, using only this notification's tokens.
+ * @member {String} sms_content
+ */
+SfvbTransactionalEmailUpdateRequest.prototype['sms_content'] = undefined;
+
+/**
+ * True to send the text message, false to stop.  Turning it on with no number uses the storefront's SMS number, and with no message saves the stock one.
+ * @member {Boolean} sms_enabled
+ */
+SfvbTransactionalEmailUpdateRequest.prototype['sms_enabled'] = undefined;
+
+/**
+ * A phone number (E.164) on the account's Twilio account to send the text from.
+ * @member {String} sms_phone_number
+ */
+SfvbTransactionalEmailUpdateRequest.prototype['sms_phone_number'] = undefined;
 
 /**
  * The subject line, 1 to 150 characters.

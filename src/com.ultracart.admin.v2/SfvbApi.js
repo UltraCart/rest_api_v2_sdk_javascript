@@ -282,7 +282,7 @@ import SfvbWidgetIdsResponse from '../com.ultracart.admin.v2.models/SfvbWidgetId
 /**
 * Sfvb service.
 * @module com.ultracart.admin.v2/SfvbApi
-* @version 4.1.271
+* @version 4.1.272
 */
 export default class SfvbApi {
 
@@ -8442,8 +8442,8 @@ export default class SfvbApi {
      */
 
     /**
-     * Read a transactional email's subject, delivery options and sender
-     * file_name is the template file from the transactional email list, such as receipt_html.vm, or its display name.  The sender is shared by every storefront on the same screen branding theme (sender_shared_with); a sender that sends through the merchant's own mail server shows smtp true and never its credentials.  hash_sha256 is the If-Match for an update.  The template itself is a theme file. 
+     * Read a transactional email's subject, delivery options, sender and text message
+     * file_name is the template file from the transactional email list, such as receipt_html.vm, or its display name.  The sender is shared by every storefront on the same screen branding theme (sender_shared_with); a sender that sends through the merchant's own mail server shows smtp true and never its credentials.  sms, left out for an email that can't send one, is its text message, with enabled, phone_number, content (the stock message while none is saved, content_is_stock), the tokens it can use and max_length.  hash_sha256 is the If-Match for an update.  The template itself is a theme file. 
      * @param {Number} storefront_oid 
      * @param {String} file_name 
      * @param {module:com.ultracart.admin.v2/SfvbApi~getSfvbTransactionalEmailCallback} callback The callback function, accepting three arguments: error, data, response
@@ -13121,7 +13121,7 @@ export default class SfvbApi {
 
     /**
      * Render a transactional email without sending it
-     * Renders a transactional email, such as the order receipt, exactly as it is sent, and returns the subject, HTML and text.  Nothing is sent or saved.  file_name is the template file, such as receipt_html.vm, or the display name.  Give cjson to render an unsaved draft of the email's body container in place of the saved one.  The order must be a test order.  Without one the email renders with a made up order. 
+     * Renders a transactional email, such as the order receipt, exactly as it is sent, and returns the subject, HTML and text.  Nothing is sent or saved.  file_name is the template file, such as receipt_html.vm, or the display name.  Give cjson to render an unsaved draft of the email's body container in place of the saved one.  The order must be a test order.  Without one the email renders with a made up order.  For an email that can send a text message, sms is that message for the same order (the saved one, the stock one, or sms_content as a draft) with its length, segments, encoding and any tokens that came out empty; it is sent to no one and its links aren't shortened. 
      * @param {Number} storefront_oid 
      * @param {String} file_name 
      * @param {module:com.ultracart.admin.v2.models/SfvbEmailRenderRequest} email_render_request What to render the email with
@@ -15973,8 +15973,8 @@ export default class SfvbApi {
      */
 
     /**
-     * Change a transactional email's subject, delivery options or sender
-     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs sfvb_publish, the email's hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant's own mail server. 
+     * Change a transactional email's subject, delivery options, sender or text message
+     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs sfvb_publish, the email's hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant's own mail server.  sms_content may use only the email's own tokens.  sms_phone_number must be on the account's Twilio account.  Turning sms_enabled on with no number uses the storefront's SMS number, and with no message saves the stock one. 
      * @param {Number} storefront_oid 
      * @param {String} file_name 
      * @param {String} If_Match The email's hash_sha256 from the last read.  Required; 428 when absent, 412 when stale.
