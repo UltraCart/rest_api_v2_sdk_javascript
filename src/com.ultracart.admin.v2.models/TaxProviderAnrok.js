@@ -17,7 +17,7 @@ import AnrokConfig from './AnrokConfig';
 /**
  * The TaxProviderAnrok model module.
  * @module com.ultracart.admin.v2.models/TaxProviderAnrok
- * @version 4.1.273
+ * @version 4.1.274
  */
 class TaxProviderAnrok {
     /**

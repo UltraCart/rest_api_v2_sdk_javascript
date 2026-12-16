@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbSequenceStepDeleteResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbSequenceStepDeleteResponse
- * @version 4.1.273
+ * @version 4.1.274
  */
 class SfvbSequenceStepDeleteResponse {
     /**

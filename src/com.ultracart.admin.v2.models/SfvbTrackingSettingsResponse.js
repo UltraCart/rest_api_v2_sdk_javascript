@@ -19,7 +19,7 @@ import SfvbTrackingPrivacy from './SfvbTrackingPrivacy';
 /**
  * The SfvbTrackingSettingsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbTrackingSettingsResponse
- * @version 4.1.273
+ * @version 4.1.274
  */
 class SfvbTrackingSettingsResponse {
     /**

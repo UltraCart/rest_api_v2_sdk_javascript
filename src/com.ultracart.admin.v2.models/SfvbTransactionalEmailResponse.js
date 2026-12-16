@@ -18,7 +18,7 @@ import SfvbTransactionalEmailDetail from './SfvbTransactionalEmailDetail';
 /**
  * The SfvbTransactionalEmailResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbTransactionalEmailResponse
- * @version 4.1.273
+ * @version 4.1.274
  */
 class SfvbTransactionalEmailResponse {
     /**

@@ -17,7 +17,7 @@ import SfvbItemContainer from './SfvbItemContainer';
 /**
  * The SfvbItemContainersResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbItemContainersResponse
- * @version 4.1.273
+ * @version 4.1.274
  */
 class SfvbItemContainersResponse {
     /**

@@ -19,7 +19,7 @@ import Warning from './Warning';
 /**
  * The EmailCustomerEditorUrlResponse model module.
  * @module com.ultracart.admin.v2.models/EmailCustomerEditorUrlResponse
- * @version 4.1.273
+ * @version 4.1.274
  */
 class EmailCustomerEditorUrlResponse {
     /**

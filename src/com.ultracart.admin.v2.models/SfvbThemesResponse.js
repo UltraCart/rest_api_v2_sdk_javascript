@@ -17,7 +17,7 @@ import SfvbTheme from './SfvbTheme';
 /**
  * The SfvbThemesResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbThemesResponse
- * @version 4.1.273
+ * @version 4.1.274
  */
 class SfvbThemesResponse {
     /**

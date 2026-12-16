@@ -37,7 +37,7 @@ import SfvbTransactionalEmailUpdateRequest from './SfvbTransactionalEmailUpdateR
 /**
  * The SfvbApprovalCreateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbApprovalCreateRequest
- * @version 4.1.273
+ * @version 4.1.274
  */
 class SfvbApprovalCreateRequest {
     /**
@@ -509,7 +509,13 @@ SfvbApprovalCreateRequest['ActionEnum'] = {
      * value: "cli.location"
      * @const
      */
-    "cli.location": "cli.location"
+    "cli.location": "cli.location",
+
+    /**
+     * value: "content.translation_batch"
+     * @const
+     */
+    "content.translation_batch": "content.translation_batch"
 };
 
 

@@ -107,6 +107,8 @@ Name | Type | Description | Notes
 
 * `cli.location` (value: `"cli.location"`)
 
+* `content.translation_batch` (value: `"content.translation_batch"`)
+
 
 
 

@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The ExperimentsResponse model module.
  * @module com.ultracart.admin.v2.models/ExperimentsResponse
- * @version 4.1.273
+ * @version 4.1.274
  */
 class ExperimentsResponse {
     /**
