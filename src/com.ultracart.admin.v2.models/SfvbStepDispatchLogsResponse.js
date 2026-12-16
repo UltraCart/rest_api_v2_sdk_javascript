@@ -18,7 +18,7 @@ import SfvbStepDispatchLog from './SfvbStepDispatchLog';
 /**
  * The SfvbStepDispatchLogsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbStepDispatchLogsResponse
- * @version 4.1.275
+ * @version 4.1.276
  */
 class SfvbStepDispatchLogsResponse {
     /**

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbOrderPageViewParam model module.
  * @module com.ultracart.admin.v2.models/SfvbOrderPageViewParam
- * @version 4.1.275
+ * @version 4.1.276
  */
 class SfvbOrderPageViewParam {
     /**

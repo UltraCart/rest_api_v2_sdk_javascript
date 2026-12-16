@@ -17,7 +17,7 @@ import SfvbSecretRequest from './SfvbSecretRequest';
 /**
  * The SfvbSecretRequestsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbSecretRequestsResponse
- * @version 4.1.275
+ * @version 4.1.276
  */
 class SfvbSecretRequestsResponse {
     /**

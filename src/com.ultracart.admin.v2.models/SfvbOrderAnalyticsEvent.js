@@ -17,7 +17,7 @@ import SfvbOrderIdentityCheck from './SfvbOrderIdentityCheck';
 /**
  * The SfvbOrderAnalyticsEvent model module.
  * @module com.ultracart.admin.v2.models/SfvbOrderAnalyticsEvent
- * @version 4.1.275
+ * @version 4.1.276
  */
 class SfvbOrderAnalyticsEvent {
     /**

@@ -17,7 +17,7 @@ import SfvbItemTranslationBatchRow from './SfvbItemTranslationBatchRow';
 /**
  * The SfvbItemTranslationBatchRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbItemTranslationBatchRequest
- * @version 4.1.275
+ * @version 4.1.276
  */
 class SfvbItemTranslationBatchRequest {
     /**

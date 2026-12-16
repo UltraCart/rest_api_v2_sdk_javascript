@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbCommsTemplate model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsTemplate
- * @version 4.1.275
+ * @version 4.1.276
  */
 class SfvbCommsTemplate {
     /**

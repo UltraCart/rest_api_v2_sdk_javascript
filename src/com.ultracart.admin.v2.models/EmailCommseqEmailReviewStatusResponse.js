@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The EmailCommseqEmailReviewStatusResponse model module.
  * @module com.ultracart.admin.v2.models/EmailCommseqEmailReviewStatusResponse
- * @version 4.1.275
+ * @version 4.1.276
  */
 class EmailCommseqEmailReviewStatusResponse {
     /**

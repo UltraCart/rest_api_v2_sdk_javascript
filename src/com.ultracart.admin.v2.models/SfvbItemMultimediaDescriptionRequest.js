@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbItemMultimediaDescriptionRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbItemMultimediaDescriptionRequest
- * @version 4.1.275
+ * @version 4.1.276
  */
 class SfvbItemMultimediaDescriptionRequest {
     /**

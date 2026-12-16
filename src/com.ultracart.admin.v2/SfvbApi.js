@@ -287,7 +287,7 @@ import SfvbWidgetIdsResponse from '../com.ultracart.admin.v2.models/SfvbWidgetId
 /**
 * Sfvb service.
 * @module com.ultracart.admin.v2/SfvbApi
-* @version 4.1.275
+* @version 4.1.276
 */
 export default class SfvbApi {
 
@@ -6969,10 +6969,13 @@ export default class SfvbApi {
      * The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order's own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer's email; the approval covers any number of reads for one hour and each read is audited. 
      * @param {Number} storefront_oid 
      * @param {String} order_id 
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.Approval_Id The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals.
      * @param {module:com.ultracart.admin.v2/SfvbApi~getSfvbOrderPageViewHistoryCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbOrderPageViewHistoryResponse}
      */
-    getSfvbOrderPageViewHistory(storefront_oid, order_id, callback) {
+    getSfvbOrderPageViewHistory(storefront_oid, order_id, opts, callback) {
+      opts = opts || {};
       let postBody = null;
       // verify the required parameter 'storefront_oid' is set
       if (storefront_oid === undefined || storefront_oid === null) {
@@ -6990,6 +6993,7 @@ export default class SfvbApi {
       let queryParams = {
       };
       let headerParams = {
+        'Approval-Id': opts['Approval_Id']
       };
       let formParams = {
       };

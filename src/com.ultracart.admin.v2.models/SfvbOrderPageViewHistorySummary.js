@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbOrderPageViewHistorySummary model module.
  * @module com.ultracart.admin.v2.models/SfvbOrderPageViewHistorySummary
- * @version 4.1.275
+ * @version 4.1.276
  */
 class SfvbOrderPageViewHistorySummary {
     /**

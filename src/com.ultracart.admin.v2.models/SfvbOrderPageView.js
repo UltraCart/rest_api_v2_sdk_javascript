@@ -17,7 +17,7 @@ import SfvbOrderPageViewParam from './SfvbOrderPageViewParam';
 /**
  * The SfvbOrderPageView model module.
  * @module com.ultracart.admin.v2.models/SfvbOrderPageView
- * @version 4.1.275
+ * @version 4.1.276
  */
 class SfvbOrderPageView {
     /**
