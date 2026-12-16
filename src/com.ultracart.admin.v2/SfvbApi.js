@@ -73,6 +73,10 @@ import SfvbContainerRevertRequest from '../com.ultracart.admin.v2.models/SfvbCon
 import SfvbContainerVersion from '../com.ultracart.admin.v2.models/SfvbContainerVersion';
 import SfvbContainerVersionsResponse from '../com.ultracart.admin.v2.models/SfvbContainerVersionsResponse';
 import SfvbContainerWriteRequest from '../com.ultracart.admin.v2.models/SfvbContainerWriteRequest';
+import SfvbContentTranslationBatchRequest from '../com.ultracart.admin.v2.models/SfvbContentTranslationBatchRequest';
+import SfvbContentTranslationBatchResponse from '../com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse';
+import SfvbContentTranslationWriteRequest from '../com.ultracart.admin.v2.models/SfvbContentTranslationWriteRequest';
+import SfvbContentTranslationsResponse from '../com.ultracart.admin.v2.models/SfvbContentTranslationsResponse';
 import SfvbDocsGap from '../com.ultracart.admin.v2.models/SfvbDocsGap';
 import SfvbDocsGapReport from '../com.ultracart.admin.v2.models/SfvbDocsGapReport';
 import SfvbElementSchemaResponse from '../com.ultracart.admin.v2.models/SfvbElementSchemaResponse';
@@ -282,7 +286,7 @@ import SfvbWidgetIdsResponse from '../com.ultracart.admin.v2.models/SfvbWidgetId
 /**
 * Sfvb service.
 * @module com.ultracart.admin.v2/SfvbApi
-* @version 4.1.272
+* @version 4.1.273
 */
 export default class SfvbApi {
 
@@ -2681,6 +2685,54 @@ export default class SfvbApi {
     }
 
     /**
+     * Callback function to receive the result of the dryRunSfvbBlogPostTranslationBatch operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~dryRunSfvbBlogPostTranslationBatchCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Check hand translations across many blog posts without storing them
+     * Checks up to 100 rows on up to 25 blog posts and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * @param {Number} storefront_oid 
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchRequest} content_translation_batch_request The rows
+     * @param {module:com.ultracart.admin.v2/SfvbApi~dryRunSfvbBlogPostTranslationBatchCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse}
+     */
+    dryRunSfvbBlogPostTranslationBatch(storefront_oid, content_translation_batch_request, callback) {
+      let postBody = content_translation_batch_request;
+      // verify the required parameter 'storefront_oid' is set
+      if (storefront_oid === undefined || storefront_oid === null) {
+        throw new Error("Missing the required parameter 'storefront_oid' when calling dryRunSfvbBlogPostTranslationBatch");
+      }
+      // verify the required parameter 'content_translation_batch_request' is set
+      if (content_translation_batch_request === undefined || content_translation_batch_request === null) {
+        throw new Error("Missing the required parameter 'content_translation_batch_request' when calling dryRunSfvbBlogPostTranslationBatch");
+      }
+
+      let pathParams = {
+        'storefront_oid': storefront_oid
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbContentTranslationBatchResponse;
+      return this.apiClient.callApi(
+        '/sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch/dry_run', 'POST',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
      * Callback function to receive the result of the dryRunSfvbItemAttributeBatch operation.
      * @callback module:com.ultracart.admin.v2/SfvbApi~dryRunSfvbItemAttributeBatchCallback
      * @param {String} error Error message, if any.
@@ -2819,6 +2871,54 @@ export default class SfvbApi {
       let returnType = SfvbItemTranslationBatchResponse;
       return this.apiClient.callApi(
         '/sfvb/storefronts/{storefront_oid}/items/translations/batch/dry_run', 'POST',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the dryRunSfvbPageTranslationBatch operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~dryRunSfvbPageTranslationBatchCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Check hand translations across many pages without storing them
+     * Checks up to 100 rows on up to 25 pages and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * @param {Number} storefront_oid 
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchRequest} content_translation_batch_request The rows
+     * @param {module:com.ultracart.admin.v2/SfvbApi~dryRunSfvbPageTranslationBatchCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse}
+     */
+    dryRunSfvbPageTranslationBatch(storefront_oid, content_translation_batch_request, callback) {
+      let postBody = content_translation_batch_request;
+      // verify the required parameter 'storefront_oid' is set
+      if (storefront_oid === undefined || storefront_oid === null) {
+        throw new Error("Missing the required parameter 'storefront_oid' when calling dryRunSfvbPageTranslationBatch");
+      }
+      // verify the required parameter 'content_translation_batch_request' is set
+      if (content_translation_batch_request === undefined || content_translation_batch_request === null) {
+        throw new Error("Missing the required parameter 'content_translation_batch_request' when calling dryRunSfvbPageTranslationBatch");
+      }
+
+      let pathParams = {
+        'storefront_oid': storefront_oid
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbContentTranslationBatchResponse;
+      return this.apiClient.callApi(
+        '/sfvb/storefronts/{storefront_oid}/pages/translations/batch/dry_run', 'POST',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );
@@ -3841,6 +3941,59 @@ export default class SfvbApi {
       let returnType = SfvbBlogPostDetail;
       return this.apiClient.callApi(
         '/sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the getSfvbBlogPostTranslations operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~getSfvbBlogPostTranslationsCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Read a blog post's title, body and excerpt translations
+     * For the title, body and excerpt, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change. 
+     * @param {Number} storefront_oid 
+     * @param {Number} blog_post_oid 
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.language 
+     * @param {module:com.ultracart.admin.v2/SfvbApi~getSfvbBlogPostTranslationsCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse}
+     */
+    getSfvbBlogPostTranslations(storefront_oid, blog_post_oid, opts, callback) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'storefront_oid' is set
+      if (storefront_oid === undefined || storefront_oid === null) {
+        throw new Error("Missing the required parameter 'storefront_oid' when calling getSfvbBlogPostTranslations");
+      }
+      // verify the required parameter 'blog_post_oid' is set
+      if (blog_post_oid === undefined || blog_post_oid === null) {
+        throw new Error("Missing the required parameter 'blog_post_oid' when calling getSfvbBlogPostTranslations");
+      }
+
+      let pathParams = {
+        'storefront_oid': storefront_oid,
+        'blog_post_oid': blog_post_oid
+      };
+      let queryParams = {
+        'language': opts['language']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = SfvbContentTranslationsResponse;
+      return this.apiClient.callApi(
+        '/sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}/translations', 'GET',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );
@@ -6993,6 +7146,55 @@ export default class SfvbApi {
       let returnType = SfvbPageSelectors;
       return this.apiClient.callApi(
         '/sfvb/storefronts/{storefront_oid}/pages/selectors', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the getSfvbPageTranslations operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~getSfvbPageTranslationsCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Read a page's title, description and text attribute translations
+     * For the title, the description and each text or HTML page attribute with a value (field is the word attribute, a colon and the attribute's name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  A page attribute's translation shows only where the template renders it with getAttributeI18N. 
+     * @param {Number} storefront_oid 
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.path 
+     * @param {String} opts.language 
+     * @param {module:com.ultracart.admin.v2/SfvbApi~getSfvbPageTranslationsCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse}
+     */
+    getSfvbPageTranslations(storefront_oid, opts, callback) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'storefront_oid' is set
+      if (storefront_oid === undefined || storefront_oid === null) {
+        throw new Error("Missing the required parameter 'storefront_oid' when calling getSfvbPageTranslations");
+      }
+
+      let pathParams = {
+        'storefront_oid': storefront_oid
+      };
+      let queryParams = {
+        'path': opts['path'],
+        'language': opts['language']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = SfvbContentTranslationsResponse;
+      return this.apiClient.callApi(
+        '/sfvb/storefronts/{storefront_oid}/pages/translations', 'GET',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );
@@ -11337,6 +11539,66 @@ export default class SfvbApi {
     }
 
     /**
+     * Callback function to receive the result of the putSfvbBlogPostTranslation operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~putSfvbBlogPostTranslationCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Set or remove one hand translation of a blog post's title, body or excerpt
+     * Stores the text as a hand translation in the given language, the same way the admin's translation dialog saves.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * @param {Number} storefront_oid 
+     * @param {Number} blog_post_oid 
+     * @param {String} If_Match hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationWriteRequest} blog_post_translation_write_request The translation
+     * @param {module:com.ultracart.admin.v2/SfvbApi~putSfvbBlogPostTranslationCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse}
+     */
+    putSfvbBlogPostTranslation(storefront_oid, blog_post_oid, If_Match, blog_post_translation_write_request, callback) {
+      let postBody = blog_post_translation_write_request;
+      // verify the required parameter 'storefront_oid' is set
+      if (storefront_oid === undefined || storefront_oid === null) {
+        throw new Error("Missing the required parameter 'storefront_oid' when calling putSfvbBlogPostTranslation");
+      }
+      // verify the required parameter 'blog_post_oid' is set
+      if (blog_post_oid === undefined || blog_post_oid === null) {
+        throw new Error("Missing the required parameter 'blog_post_oid' when calling putSfvbBlogPostTranslation");
+      }
+      // verify the required parameter 'If_Match' is set
+      if (If_Match === undefined || If_Match === null) {
+        throw new Error("Missing the required parameter 'If_Match' when calling putSfvbBlogPostTranslation");
+      }
+      // verify the required parameter 'blog_post_translation_write_request' is set
+      if (blog_post_translation_write_request === undefined || blog_post_translation_write_request === null) {
+        throw new Error("Missing the required parameter 'blog_post_translation_write_request' when calling putSfvbBlogPostTranslation");
+      }
+
+      let pathParams = {
+        'storefront_oid': storefront_oid,
+        'blog_post_oid': blog_post_oid
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+        'If-Match': If_Match
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbContentTranslationsResponse;
+      return this.apiClient.callApi(
+        '/sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}/translations', 'PUT',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
      * Callback function to receive the result of the putSfvbContainer operation.
      * @callback module:com.ultracart.admin.v2/SfvbApi~putSfvbContainerCallback
      * @param {String} error Error message, if any.
@@ -12537,6 +12799,60 @@ export default class SfvbApi {
       let returnType = SfvbPageResponse;
       return this.apiClient.callApi(
         '/sfvb/storefronts/{storefront_oid}/pages/settings', 'PUT',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the putSfvbPageTranslation operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~putSfvbPageTranslationCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Set or remove one hand translation of a page's title, description or text attribute
+     * Stores the text as a hand translation in the given language, the same way the admin's translation dialog saves.  The page is named by path in the body.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * @param {Number} storefront_oid 
+     * @param {String} If_Match hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationWriteRequest} page_translation_write_request The translation
+     * @param {module:com.ultracart.admin.v2/SfvbApi~putSfvbPageTranslationCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse}
+     */
+    putSfvbPageTranslation(storefront_oid, If_Match, page_translation_write_request, callback) {
+      let postBody = page_translation_write_request;
+      // verify the required parameter 'storefront_oid' is set
+      if (storefront_oid === undefined || storefront_oid === null) {
+        throw new Error("Missing the required parameter 'storefront_oid' when calling putSfvbPageTranslation");
+      }
+      // verify the required parameter 'If_Match' is set
+      if (If_Match === undefined || If_Match === null) {
+        throw new Error("Missing the required parameter 'If_Match' when calling putSfvbPageTranslation");
+      }
+      // verify the required parameter 'page_translation_write_request' is set
+      if (page_translation_write_request === undefined || page_translation_write_request === null) {
+        throw new Error("Missing the required parameter 'page_translation_write_request' when calling putSfvbPageTranslation");
+      }
+
+      let pathParams = {
+        'storefront_oid': storefront_oid
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+        'If-Match': If_Match
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbContentTranslationsResponse;
+      return this.apiClient.callApi(
+        '/sfvb/storefronts/{storefront_oid}/pages/translations', 'PUT',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );
@@ -14523,6 +14839,58 @@ export default class SfvbApi {
     }
 
     /**
+     * Callback function to receive the result of the updateSfvbBlogPostTranslationBatch operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~updateSfvbBlogPostTranslationBatchCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Store hand translations across many blog posts in one call
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * @param {Number} storefront_oid 
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchRequest} content_translation_batch_request The dry run's change rows and plan_hash
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.Approval_Id The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~updateSfvbBlogPostTranslationBatchCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse}
+     */
+    updateSfvbBlogPostTranslationBatch(storefront_oid, content_translation_batch_request, opts, callback) {
+      opts = opts || {};
+      let postBody = content_translation_batch_request;
+      // verify the required parameter 'storefront_oid' is set
+      if (storefront_oid === undefined || storefront_oid === null) {
+        throw new Error("Missing the required parameter 'storefront_oid' when calling updateSfvbBlogPostTranslationBatch");
+      }
+      // verify the required parameter 'content_translation_batch_request' is set
+      if (content_translation_batch_request === undefined || content_translation_batch_request === null) {
+        throw new Error("Missing the required parameter 'content_translation_batch_request' when calling updateSfvbBlogPostTranslationBatch");
+      }
+
+      let pathParams = {
+        'storefront_oid': storefront_oid
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+        'Approval-Id': opts['Approval_Id']
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbContentTranslationBatchResponse;
+      return this.apiClient.callApi(
+        '/sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch', 'POST',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
      * Callback function to receive the result of the updateSfvbCampaign operation.
      * @callback module:com.ultracart.admin.v2/SfvbApi~updateSfvbCampaignCallback
      * @param {String} error Error message, if any.
@@ -15425,6 +15793,58 @@ export default class SfvbApi {
       let returnType = SfvbLibraryEntry;
       return this.apiClient.callApi(
         '/sfvb/storefronts/{storefront_oid}/library/{library_oid}', 'PUT',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the updateSfvbPageTranslationBatch operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~updateSfvbPageTranslationBatchCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Store hand translations across many pages in one call
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * @param {Number} storefront_oid 
+     * @param {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchRequest} content_translation_batch_request The dry run's change rows and plan_hash
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.Approval_Id The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~updateSfvbPageTranslationBatchCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse}
+     */
+    updateSfvbPageTranslationBatch(storefront_oid, content_translation_batch_request, opts, callback) {
+      opts = opts || {};
+      let postBody = content_translation_batch_request;
+      // verify the required parameter 'storefront_oid' is set
+      if (storefront_oid === undefined || storefront_oid === null) {
+        throw new Error("Missing the required parameter 'storefront_oid' when calling updateSfvbPageTranslationBatch");
+      }
+      // verify the required parameter 'content_translation_batch_request' is set
+      if (content_translation_batch_request === undefined || content_translation_batch_request === null) {
+        throw new Error("Missing the required parameter 'content_translation_batch_request' when calling updateSfvbPageTranslationBatch");
+      }
+
+      let pathParams = {
+        'storefront_oid': storefront_oid
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+        'Approval-Id': opts['Approval_Id']
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbContentTranslationBatchResponse;
+      return this.apiClient.callApi(
+        '/sfvb/storefronts/{storefront_oid}/pages/translations/batch', 'POST',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbTransactionalSms model module.
  * @module com.ultracart.admin.v2.models/SfvbTransactionalSms
- * @version 4.1.272
+ * @version 4.1.273
  */
 class SfvbTransactionalSms {
     /**

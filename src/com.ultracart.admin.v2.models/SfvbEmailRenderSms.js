@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbEmailRenderSms model module.
  * @module com.ultracart.admin.v2.models/SfvbEmailRenderSms
- * @version 4.1.272
+ * @version 4.1.273
  */
 class SfvbEmailRenderSms {
     /**

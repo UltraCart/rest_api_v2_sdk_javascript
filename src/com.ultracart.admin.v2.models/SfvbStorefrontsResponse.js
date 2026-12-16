@@ -17,7 +17,7 @@ import SfvbStorefront from './SfvbStorefront';
 /**
  * The SfvbStorefrontsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbStorefrontsResponse
- * @version 4.1.272
+ * @version 4.1.273
  */
 class SfvbStorefrontsResponse {
     /**

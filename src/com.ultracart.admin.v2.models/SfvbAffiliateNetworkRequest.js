@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbAffiliateNetworkRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbAffiliateNetworkRequest
- * @version 4.1.272
+ * @version 4.1.273
  */
 class SfvbAffiliateNetworkRequest {
     /**

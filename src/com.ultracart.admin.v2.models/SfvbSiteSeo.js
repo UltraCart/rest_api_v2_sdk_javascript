@@ -17,7 +17,7 @@ import SfvbSiteSeoChange from './SfvbSiteSeoChange';
 /**
  * The SfvbSiteSeo model module.
  * @module com.ultracart.admin.v2.models/SfvbSiteSeo
- * @version 4.1.272
+ * @version 4.1.273
  */
 class SfvbSiteSeo {
     /**

@@ -1084,6 +1084,14 @@ import SfvbContainerRevertRequest from './com.ultracart.admin.v2.models/SfvbCont
 import SfvbContainerVersion from './com.ultracart.admin.v2.models/SfvbContainerVersion';
 import SfvbContainerVersionsResponse from './com.ultracart.admin.v2.models/SfvbContainerVersionsResponse';
 import SfvbContainerWriteRequest from './com.ultracart.admin.v2.models/SfvbContainerWriteRequest';
+import SfvbContentTranslation from './com.ultracart.admin.v2.models/SfvbContentTranslation';
+import SfvbContentTranslationBatchRequest from './com.ultracart.admin.v2.models/SfvbContentTranslationBatchRequest';
+import SfvbContentTranslationBatchResponse from './com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse';
+import SfvbContentTranslationBatchRow from './com.ultracart.admin.v2.models/SfvbContentTranslationBatchRow';
+import SfvbContentTranslationBatchRowResult from './com.ultracart.admin.v2.models/SfvbContentTranslationBatchRowResult';
+import SfvbContentTranslationField from './com.ultracart.admin.v2.models/SfvbContentTranslationField';
+import SfvbContentTranslationWriteRequest from './com.ultracart.admin.v2.models/SfvbContentTranslationWriteRequest';
+import SfvbContentTranslationsResponse from './com.ultracart.admin.v2.models/SfvbContentTranslationsResponse';
 import SfvbDocsGap from './com.ultracart.admin.v2.models/SfvbDocsGap';
 import SfvbDocsGapReport from './com.ultracart.admin.v2.models/SfvbDocsGapReport';
 import SfvbDocsGapReportGap from './com.ultracart.admin.v2.models/SfvbDocsGapReportGap';
@@ -1565,7 +1573,7 @@ import WorkflowApi from './com.ultracart.admin.v2/WorkflowApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.1.272
+* @version 4.1.273
 */
 export {
     /**
@@ -7999,6 +8007,54 @@ export {
      * @property {module:com.ultracart.admin.v2.models/SfvbContainerWriteRequest}
      */
     SfvbContainerWriteRequest,
+
+    /**
+     * The SfvbContentTranslation model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbContentTranslation}
+     */
+    SfvbContentTranslation,
+
+    /**
+     * The SfvbContentTranslationBatchRequest model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchRequest}
+     */
+    SfvbContentTranslationBatchRequest,
+
+    /**
+     * The SfvbContentTranslationBatchResponse model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse}
+     */
+    SfvbContentTranslationBatchResponse,
+
+    /**
+     * The SfvbContentTranslationBatchRow model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchRow}
+     */
+    SfvbContentTranslationBatchRow,
+
+    /**
+     * The SfvbContentTranslationBatchRowResult model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchRowResult}
+     */
+    SfvbContentTranslationBatchRowResult,
+
+    /**
+     * The SfvbContentTranslationField model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbContentTranslationField}
+     */
+    SfvbContentTranslationField,
+
+    /**
+     * The SfvbContentTranslationWriteRequest model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbContentTranslationWriteRequest}
+     */
+    SfvbContentTranslationWriteRequest,
+
+    /**
+     * The SfvbContentTranslationsResponse model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse}
+     */
+    SfvbContentTranslationsResponse,
 
     /**
      * The SfvbDocsGap model constructor.

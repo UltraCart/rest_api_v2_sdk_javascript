@@ -18,6 +18,7 @@ import SfvbCommsProviderImportRequest from './SfvbCommsProviderImportRequest';
 import SfvbCommsSegmentWriteRequest from './SfvbCommsSegmentWriteRequest';
 import SfvbCommsSettingsUpdateRequest from './SfvbCommsSettingsUpdateRequest';
 import SfvbCommsTestPostcardRequest from './SfvbCommsTestPostcardRequest';
+import SfvbContentTranslationBatchRow from './SfvbContentTranslationBatchRow';
 import SfvbExperimentStartRequest from './SfvbExperimentStartRequest';
 import SfvbFlowBackfillRequest from './SfvbFlowBackfillRequest';
 import SfvbItemAttributeBatchRow from './SfvbItemAttributeBatchRow';
@@ -36,7 +37,7 @@ import SfvbTransactionalEmailUpdateRequest from './SfvbTransactionalEmailUpdateR
 /**
  * The SfvbApprovalCreateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbApprovalCreateRequest
- * @version 4.1.272
+ * @version 4.1.273
  */
 class SfvbApprovalCreateRequest {
     /**
@@ -81,6 +82,9 @@ class SfvbApprovalCreateRequest {
             }
             if (data.hasOwnProperty('content')) {
                 obj['content'] = ApiClient.convertToType(data['content'], 'String');
+            }
+            if (data.hasOwnProperty('content_translation_rows')) {
+                obj['content_translation_rows'] = ApiClient.convertToType(data['content_translation_rows'], [SfvbContentTranslationBatchRow]);
             }
             if (data.hasOwnProperty('delegate_email')) {
                 obj['delegate_email'] = ApiClient.convertToType(data['delegate_email'], 'String');
@@ -172,6 +176,12 @@ SfvbApprovalCreateRequest.prototype['comms_settings'] = undefined;
  * @member {String} content
  */
 SfvbApprovalCreateRequest.prototype['content'] = undefined;
+
+/**
+ * For content.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with blog_post_oid or path, field, language, text and current_sha256.  UltraCart keeps only their hash.
+ * @member {Array.<module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchRow>} content_translation_rows
+ */
+SfvbApprovalCreateRequest.prototype['content_translation_rows'] = undefined;
 
 /**
  * Optional.  The email of a colleague on this account who should decide the request instead of the person who signed in.  They must hold an admin permission that covers the action; they get an email with a link and decide with their own authenticator code.  Any colleague who can't be used is refused with sfvb.delegate_not_allowed, for every reason alike.  The approval stays yours to poll and use.
