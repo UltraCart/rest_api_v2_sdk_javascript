@@ -109,6 +109,8 @@ Name | Type | Description | Notes
 
 * `content.translation_batch` (value: `"content.translation_batch"`)
 
+* `order.pii_read` (value: `"order.pii_read"`)
+
 
 
 

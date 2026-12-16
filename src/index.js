@@ -1242,6 +1242,12 @@ import SfvbNotFoundHit from './com.ultracart.admin.v2.models/SfvbNotFoundHit';
 import SfvbNotFoundPage from './com.ultracart.admin.v2.models/SfvbNotFoundPage';
 import SfvbNotFoundResponse from './com.ultracart.admin.v2.models/SfvbNotFoundResponse';
 import SfvbNotFoundSummary from './com.ultracart.admin.v2.models/SfvbNotFoundSummary';
+import SfvbOrderAnalyticsEvent from './com.ultracart.admin.v2.models/SfvbOrderAnalyticsEvent';
+import SfvbOrderIdentityCheck from './com.ultracart.admin.v2.models/SfvbOrderIdentityCheck';
+import SfvbOrderPageView from './com.ultracart.admin.v2.models/SfvbOrderPageView';
+import SfvbOrderPageViewHistoryResponse from './com.ultracart.admin.v2.models/SfvbOrderPageViewHistoryResponse';
+import SfvbOrderPageViewHistorySummary from './com.ultracart.admin.v2.models/SfvbOrderPageViewHistorySummary';
+import SfvbOrderPageViewParam from './com.ultracart.admin.v2.models/SfvbOrderPageViewParam';
 import SfvbPageAttribute from './com.ultracart.admin.v2.models/SfvbPageAttribute';
 import SfvbPageAttributeUpdate from './com.ultracart.admin.v2.models/SfvbPageAttributeUpdate';
 import SfvbPageAttributeUpdateRequest from './com.ultracart.admin.v2.models/SfvbPageAttributeUpdateRequest';
@@ -1573,7 +1579,7 @@ import WorkflowApi from './com.ultracart.admin.v2/WorkflowApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.1.274
+* @version 4.1.275
 */
 export {
     /**
@@ -8955,6 +8961,42 @@ export {
      * @property {module:com.ultracart.admin.v2.models/SfvbNotFoundSummary}
      */
     SfvbNotFoundSummary,
+
+    /**
+     * The SfvbOrderAnalyticsEvent model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbOrderAnalyticsEvent}
+     */
+    SfvbOrderAnalyticsEvent,
+
+    /**
+     * The SfvbOrderIdentityCheck model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbOrderIdentityCheck}
+     */
+    SfvbOrderIdentityCheck,
+
+    /**
+     * The SfvbOrderPageView model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbOrderPageView}
+     */
+    SfvbOrderPageView,
+
+    /**
+     * The SfvbOrderPageViewHistoryResponse model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbOrderPageViewHistoryResponse}
+     */
+    SfvbOrderPageViewHistoryResponse,
+
+    /**
+     * The SfvbOrderPageViewHistorySummary model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbOrderPageViewHistorySummary}
+     */
+    SfvbOrderPageViewHistorySummary,
+
+    /**
+     * The SfvbOrderPageViewParam model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbOrderPageViewParam}
+     */
+    SfvbOrderPageViewParam,
 
     /**
      * The SfvbPageAttribute model constructor.

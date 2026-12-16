@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbApprovalParams model module.
  * @module com.ultracart.admin.v2.models/SfvbApprovalParams
- * @version 4.1.274
+ * @version 4.1.275
  */
 class SfvbApprovalParams {
     /**
@@ -85,6 +85,9 @@ class SfvbApprovalParams {
             }
             if (data.hasOwnProperty('new_path')) {
                 obj['new_path'] = ApiClient.convertToType(data['new_path'], 'String');
+            }
+            if (data.hasOwnProperty('order_ids')) {
+                obj['order_ids'] = ApiClient.convertToType(data['order_ids'], ['String']);
             }
             if (data.hasOwnProperty('pages_moved')) {
                 obj['pages_moved'] = ApiClient.convertToType(data['pages_moved'], 'Number');
@@ -221,6 +224,12 @@ SfvbApprovalParams.prototype['merchant_item_oid'] = undefined;
  * @member {String} new_path
  */
 SfvbApprovalParams.prototype['new_path'] = undefined;
+
+/**
+ * For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval's storefront.  The approval covers any number of reads of them for one hour.
+ * @member {Array.<String>} order_ids
+ */
+SfvbApprovalParams.prototype['order_ids'] = undefined;
 
 /**
  * For page.move, how many pages move, the page itself included, when it was requested.  Set by the server.

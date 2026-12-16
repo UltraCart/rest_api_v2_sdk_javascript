@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbEmailUpdateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbEmailUpdateRequest
- * @version 4.1.274
+ * @version 4.1.275
  */
 class SfvbEmailUpdateRequest {
     /**

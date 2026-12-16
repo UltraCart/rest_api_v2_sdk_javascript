@@ -1249,6 +1249,12 @@ docs/SfvbNotFoundHit.md
 docs/SfvbNotFoundPage.md
 docs/SfvbNotFoundResponse.md
 docs/SfvbNotFoundSummary.md
+docs/SfvbOrderAnalyticsEvent.md
+docs/SfvbOrderIdentityCheck.md
+docs/SfvbOrderPageView.md
+docs/SfvbOrderPageViewHistoryResponse.md
+docs/SfvbOrderPageViewHistorySummary.md
+docs/SfvbOrderPageViewParam.md
 docs/SfvbPageAttribute.md
 docs/SfvbPageAttributeUpdate.md
 docs/SfvbPageAttributeUpdateRequest.md
@@ -2764,6 +2770,12 @@ src/com.ultracart.admin.v2.models/SfvbNotFoundHit.js
 src/com.ultracart.admin.v2.models/SfvbNotFoundPage.js
 src/com.ultracart.admin.v2.models/SfvbNotFoundResponse.js
 src/com.ultracart.admin.v2.models/SfvbNotFoundSummary.js
+src/com.ultracart.admin.v2.models/SfvbOrderAnalyticsEvent.js
+src/com.ultracart.admin.v2.models/SfvbOrderIdentityCheck.js
+src/com.ultracart.admin.v2.models/SfvbOrderPageView.js
+src/com.ultracart.admin.v2.models/SfvbOrderPageViewHistoryResponse.js
+src/com.ultracart.admin.v2.models/SfvbOrderPageViewHistorySummary.js
+src/com.ultracart.admin.v2.models/SfvbOrderPageViewParam.js
 src/com.ultracart.admin.v2.models/SfvbPageAttribute.js
 src/com.ultracart.admin.v2.models/SfvbPageAttributeUpdate.js
 src/com.ultracart.admin.v2.models/SfvbPageAttributeUpdateRequest.js

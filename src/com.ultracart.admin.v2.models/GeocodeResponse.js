@@ -19,7 +19,7 @@ import Warning from './Warning';
 /**
  * The GeocodeResponse model module.
  * @module com.ultracart.admin.v2.models/GeocodeResponse
- * @version 4.1.274
+ * @version 4.1.275
  */
 class GeocodeResponse {
     /**

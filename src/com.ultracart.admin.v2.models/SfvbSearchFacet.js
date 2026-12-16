@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbSearchFacet model module.
  * @module com.ultracart.admin.v2.models/SfvbSearchFacet
- * @version 4.1.274
+ * @version 4.1.275
  */
 class SfvbSearchFacet {
     /**

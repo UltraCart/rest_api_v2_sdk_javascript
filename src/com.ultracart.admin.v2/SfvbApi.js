@@ -173,6 +173,7 @@ import SfvbNotFoundEntryResponse from '../com.ultracart.admin.v2.models/SfvbNotF
 import SfvbNotFoundPage from '../com.ultracart.admin.v2.models/SfvbNotFoundPage';
 import SfvbNotFoundResponse from '../com.ultracart.admin.v2.models/SfvbNotFoundResponse';
 import SfvbNotFoundSummary from '../com.ultracart.admin.v2.models/SfvbNotFoundSummary';
+import SfvbOrderPageViewHistoryResponse from '../com.ultracart.admin.v2.models/SfvbOrderPageViewHistoryResponse';
 import SfvbPageAttributeUpdateRequest from '../com.ultracart.admin.v2.models/SfvbPageAttributeUpdateRequest';
 import SfvbPageBlogPostsRequest from '../com.ultracart.admin.v2.models/SfvbPageBlogPostsRequest';
 import SfvbPageBlogPostsResponse from '../com.ultracart.admin.v2.models/SfvbPageBlogPostsResponse';
@@ -286,7 +287,7 @@ import SfvbWidgetIdsResponse from '../com.ultracart.admin.v2.models/SfvbWidgetId
 /**
 * Sfvb service.
 * @module com.ultracart.admin.v2/SfvbApi
-* @version 4.1.274
+* @version 4.1.275
 */
 export default class SfvbApi {
 
@@ -6950,6 +6951,55 @@ export default class SfvbApi {
       let returnType = SfvbNotFoundSummary;
       return this.apiClient.callApi(
         '/sfvb/storefronts/{storefront_oid}/not_found/summary', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the getSfvbOrderPageViewHistory operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~getSfvbOrderPageViewHistoryCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbOrderPageViewHistoryResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Read an order's page view history and the analytics provider events of its session
+     * The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order's own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer's email; the approval covers any number of reads for one hour and each read is audited. 
+     * @param {Number} storefront_oid 
+     * @param {String} order_id 
+     * @param {module:com.ultracart.admin.v2/SfvbApi~getSfvbOrderPageViewHistoryCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbOrderPageViewHistoryResponse}
+     */
+    getSfvbOrderPageViewHistory(storefront_oid, order_id, callback) {
+      let postBody = null;
+      // verify the required parameter 'storefront_oid' is set
+      if (storefront_oid === undefined || storefront_oid === null) {
+        throw new Error("Missing the required parameter 'storefront_oid' when calling getSfvbOrderPageViewHistory");
+      }
+      // verify the required parameter 'order_id' is set
+      if (order_id === undefined || order_id === null) {
+        throw new Error("Missing the required parameter 'order_id' when calling getSfvbOrderPageViewHistory");
+      }
+
+      let pathParams = {
+        'storefront_oid': storefront_oid,
+        'order_id': order_id
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = SfvbOrderPageViewHistoryResponse;
+      return this.apiClient.callApi(
+        '/sfvb/storefronts/{storefront_oid}/orders/{order_id}/page_view_history', 'GET',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );
