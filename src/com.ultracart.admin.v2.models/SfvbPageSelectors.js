@@ -18,7 +18,7 @@ import SfvbPageItemSelector from './SfvbPageItemSelector';
 /**
  * The SfvbPageSelectors model module.
  * @module com.ultracart.admin.v2.models/SfvbPageSelectors
- * @version 4.1.276
+ * @version 4.1.277
  */
 class SfvbPageSelectors {
     /**

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbItemTranslationBatchRow model module.
  * @module com.ultracart.admin.v2.models/SfvbItemTranslationBatchRow
- * @version 4.1.276
+ * @version 4.1.277
  */
 class SfvbItemTranslationBatchRow {
     /**

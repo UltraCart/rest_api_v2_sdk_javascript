@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbTrackingCheckPlanServerSide model module.
  * @module com.ultracart.admin.v2.models/SfvbTrackingCheckPlanServerSide
- * @version 4.1.276
+ * @version 4.1.277
  */
 class SfvbTrackingCheckPlanServerSide {
     /**

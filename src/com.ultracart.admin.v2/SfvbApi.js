@@ -287,7 +287,7 @@ import SfvbWidgetIdsResponse from '../com.ultracart.admin.v2.models/SfvbWidgetId
 /**
 * Sfvb service.
 * @module com.ultracart.admin.v2/SfvbApi
-* @version 4.1.276
+* @version 4.1.277
 */
 export default class SfvbApi {
 
@@ -1151,13 +1151,16 @@ export default class SfvbApi {
 
     /**
      * Save a fragment to the library
-     * Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+     * Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
      * @param {Number} storefront_oid 
      * @param {module:com.ultracart.admin.v2.models/SfvbLibraryEntryRequest} library_entry The entry
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} opts.dry_run 
      * @param {module:com.ultracart.admin.v2/SfvbApi~createSfvbLibraryEntryCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbLibraryEntry}
      */
-    createSfvbLibraryEntry(storefront_oid, library_entry, callback) {
+    createSfvbLibraryEntry(storefront_oid, library_entry, opts, callback) {
+      opts = opts || {};
       let postBody = library_entry;
       // verify the required parameter 'storefront_oid' is set
       if (storefront_oid === undefined || storefront_oid === null) {
@@ -1172,6 +1175,7 @@ export default class SfvbApi {
         'storefront_oid': storefront_oid
       };
       let queryParams = {
+        'dry_run': opts['dry_run']
       };
       let headerParams = {
       };
@@ -9880,13 +9884,16 @@ export default class SfvbApi {
 
     /**
      * Create a page
-     * Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+     * Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
      * @param {Number} storefront_oid 
      * @param {module:com.ultracart.admin.v2.models/SfvbPageCreateRequest} page_create_request The page to create
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} opts.dry_run 
      * @param {module:com.ultracart.admin.v2/SfvbApi~insertSfvbPageCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbPageResponse}
      */
-    insertSfvbPage(storefront_oid, page_create_request, callback) {
+    insertSfvbPage(storefront_oid, page_create_request, opts, callback) {
+      opts = opts || {};
       let postBody = page_create_request;
       // verify the required parameter 'storefront_oid' is set
       if (storefront_oid === undefined || storefront_oid === null) {
@@ -9901,6 +9908,7 @@ export default class SfvbApi {
         'storefront_oid': storefront_oid
       };
       let queryParams = {
+        'dry_run': opts['dry_run']
       };
       let headerParams = {
       };
@@ -14126,13 +14134,15 @@ export default class SfvbApi {
 
     /**
      * Search the element library
-     * Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+     * Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
      * @param {Number} storefront_oid 
      * @param {Object} opts Optional parameters
      * @param {String} opts.segment 
      * @param {String} opts.search 
      * @param {Number} opts.page_number 
      * @param {Number} opts.results_per_page 
+     * @param {String} opts.label Only entries with this label, ignoring case
+     * @param {String} opts.external_key Only the entry with exactly this external key
      * @param {module:com.ultracart.admin.v2/SfvbApi~searchSfvbLibraryCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbLibraryResponse}
      */
@@ -14151,7 +14161,9 @@ export default class SfvbApi {
         'segment': opts['segment'],
         'search': opts['search'],
         'page_number': opts['page_number'],
-        'results_per_page': opts['results_per_page']
+        'results_per_page': opts['results_per_page'],
+        'label': opts['label'],
+        'external_key': opts['external_key']
       };
       let headerParams = {
       };

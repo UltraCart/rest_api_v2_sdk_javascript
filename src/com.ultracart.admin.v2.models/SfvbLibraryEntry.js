@@ -20,7 +20,7 @@ import SfvbLibraryTaxonomy from './SfvbLibraryTaxonomy';
 /**
  * The SfvbLibraryEntry model module.
  * @module com.ultracart.admin.v2.models/SfvbLibraryEntry
- * @version 4.1.276
+ * @version 4.1.277
  */
 class SfvbLibraryEntry {
     /**
@@ -63,8 +63,17 @@ class SfvbLibraryEntry {
             if (data.hasOwnProperty('description')) {
                 obj['description'] = ApiClient.convertToType(data['description'], 'String');
             }
+            if (data.hasOwnProperty('dry_run')) {
+                obj['dry_run'] = ApiClient.convertToType(data['dry_run'], 'Boolean');
+            }
+            if (data.hasOwnProperty('external_key')) {
+                obj['external_key'] = ApiClient.convertToType(data['external_key'], 'String');
+            }
             if (data.hasOwnProperty('hash_sha256')) {
                 obj['hash_sha256'] = ApiClient.convertToType(data['hash_sha256'], 'String');
+            }
+            if (data.hasOwnProperty('labels')) {
+                obj['labels'] = ApiClient.convertToType(data['labels'], ['String']);
             }
             if (data.hasOwnProperty('last_modified_dts')) {
                 obj['last_modified_dts'] = ApiClient.convertToType(data['last_modified_dts'], 'String');
@@ -157,10 +166,28 @@ SfvbLibraryEntry.prototype['content_manifest'] = undefined;
 SfvbLibraryEntry.prototype['description'] = undefined;
 
 /**
+ * True when this was a dry run.  Nothing was saved and library_oid is 0.
+ * @member {Boolean} dry_run
+ */
+SfvbLibraryEntry.prototype['dry_run'] = undefined;
+
+/**
+ * The owner's key for this entry in another system.  Present only for users on the owner's merchant account.
+ * @member {String} external_key
+ */
+SfvbLibraryEntry.prototype['external_key'] = undefined;
+
+/**
  * Hash of the draft's writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner.
  * @member {String} hash_sha256
  */
 SfvbLibraryEntry.prototype['hash_sha256'] = undefined;
+
+/**
+ * The owner's own labels.  Present only for users on the owner's merchant account.
+ * @member {Array.<String>} labels
+ */
+SfvbLibraryEntry.prototype['labels'] = undefined;
 
 /**
  * When the draft was last saved, ISO 8601.

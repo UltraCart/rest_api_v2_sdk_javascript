@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbI18nResetResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbI18nResetResponse
- * @version 4.1.276
+ * @version 4.1.277
  */
 class SfvbI18nResetResponse {
     /**

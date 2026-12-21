@@ -1579,7 +1579,7 @@ import WorkflowApi from './com.ultracart.admin.v2/WorkflowApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.1.276
+* @version 4.1.277
 */
 export {
     /**

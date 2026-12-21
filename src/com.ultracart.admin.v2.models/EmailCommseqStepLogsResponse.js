@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The EmailCommseqStepLogsResponse model module.
  * @module com.ultracart.admin.v2.models/EmailCommseqStepLogsResponse
- * @version 4.1.276
+ * @version 4.1.277
  */
 class EmailCommseqStepLogsResponse {
     /**

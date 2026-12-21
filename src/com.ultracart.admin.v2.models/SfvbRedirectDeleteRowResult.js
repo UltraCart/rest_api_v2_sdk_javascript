@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbRedirectDeleteRowResult model module.
  * @module com.ultracart.admin.v2.models/SfvbRedirectDeleteRowResult
- * @version 4.1.276
+ * @version 4.1.277
  */
 class SfvbRedirectDeleteRowResult {
     /**

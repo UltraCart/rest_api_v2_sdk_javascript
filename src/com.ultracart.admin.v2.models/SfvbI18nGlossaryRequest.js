@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbI18nGlossaryRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbI18nGlossaryRequest
- * @version 4.1.276
+ * @version 4.1.277
  */
 class SfvbI18nGlossaryRequest {
     /**

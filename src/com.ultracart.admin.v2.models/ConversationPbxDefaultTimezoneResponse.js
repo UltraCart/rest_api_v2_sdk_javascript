@@ -19,7 +19,7 @@ import Warning from './Warning';
 /**
  * The ConversationPbxDefaultTimezoneResponse model module.
  * @module com.ultracart.admin.v2.models/ConversationPbxDefaultTimezoneResponse
- * @version 4.1.276
+ * @version 4.1.277
  */
 class ConversationPbxDefaultTimezoneResponse {
     /**

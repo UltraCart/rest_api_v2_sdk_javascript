@@ -19,7 +19,7 @@ import SfvbLibraryTaxonomy from './SfvbLibraryTaxonomy';
 /**
  * The SfvbLibraryEntryRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbLibraryEntryRequest
- * @version 4.1.276
+ * @version 4.1.277
  */
 class SfvbLibraryEntryRequest {
     /**
@@ -56,6 +56,12 @@ class SfvbLibraryEntryRequest {
             if (data.hasOwnProperty('description')) {
                 obj['description'] = ApiClient.convertToType(data['description'], 'String');
             }
+            if (data.hasOwnProperty('external_key')) {
+                obj['external_key'] = ApiClient.convertToType(data['external_key'], 'String');
+            }
+            if (data.hasOwnProperty('labels')) {
+                obj['labels'] = ApiClient.convertToType(data['labels'], ['String']);
+            }
             if (data.hasOwnProperty('name')) {
                 obj['name'] = ApiClient.convertToType(data['name'], 'String');
             }
@@ -89,6 +95,18 @@ SfvbLibraryEntryRequest.prototype['cjson'] = undefined;
  * @member {String} description
  */
 SfvbLibraryEntryRequest.prototype['description'] = undefined;
+
+/**
+ * Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.
+ * @member {String} external_key
+ */
+SfvbLibraryEntryRequest.prototype['external_key'] = undefined;
+
+/**
+ * Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.
+ * @member {Array.<String>} labels
+ */
+SfvbLibraryEntryRequest.prototype['labels'] = undefined;
 
 /**
  * Entry name, at most 100 characters.

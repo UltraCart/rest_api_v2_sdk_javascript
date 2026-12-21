@@ -20,7 +20,7 @@ import SfvbRedirect from './SfvbRedirect';
 /**
  * The SfvbPageResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbPageResponse
- * @version 4.1.276
+ * @version 4.1.277
  */
 class SfvbPageResponse {
     /**
@@ -62,6 +62,9 @@ class SfvbPageResponse {
             }
             if (data.hasOwnProperty('description')) {
                 obj['description'] = ApiClient.convertToType(data['description'], 'String');
+            }
+            if (data.hasOwnProperty('dry_run')) {
+                obj['dry_run'] = ApiClient.convertToType(data['dry_run'], 'Boolean');
             }
             if (data.hasOwnProperty('exclude_from_sitemap')) {
                 obj['exclude_from_sitemap'] = ApiClient.convertToType(data['exclude_from_sitemap'], 'Boolean');
@@ -141,6 +144,12 @@ SfvbPageResponse.prototype['catalog_group_oid'] = undefined;
  * @member {String} description
  */
 SfvbPageResponse.prototype['description'] = undefined;
+
+/**
+ * True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.
+ * @member {Boolean} dry_run
+ */
+SfvbPageResponse.prototype['dry_run'] = undefined;
 
 /**
  * True when the page is left out of the sitemap and marked noindex.
