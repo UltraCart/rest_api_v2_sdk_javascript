@@ -17,7 +17,7 @@ import ItemAutoOrderStep from './ItemAutoOrderStep';
 /**
  * The ItemAutoOrder model module.
  * @module com.ultracart.admin.v2.models/ItemAutoOrder
- * @version 4.1.277
+ * @version 4.1.278
  */
 class ItemAutoOrder {
     /**
@@ -185,7 +185,7 @@ ItemAutoOrder.prototype['auto_order_cancel_minimum_rebill_count'] = undefined;
 ItemAutoOrder.prototype['auto_order_cancel_minimum_rebill_value'] = undefined;
 
 /**
- * List of downgrade items presented to customer service representatives
+ * List of downgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
  * @member {Array.<String>} auto_order_downgrade_items
  */
 ItemAutoOrder.prototype['auto_order_downgrade_items'] = undefined;
@@ -227,7 +227,7 @@ ItemAutoOrder.prototype['auto_order_prohibit_expiring_cards'] = undefined;
 ItemAutoOrder.prototype['auto_order_schedules'] = undefined;
 
 /**
- * List of upgrade items presented to customer service representatives
+ * List of upgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
  * @member {Array.<String>} auto_order_upgrade_items
  */
 ItemAutoOrder.prototype['auto_order_upgrade_items'] = undefined;

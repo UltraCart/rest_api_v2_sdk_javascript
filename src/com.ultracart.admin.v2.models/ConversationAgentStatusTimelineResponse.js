@@ -23,7 +23,7 @@ import Warning from './Warning';
 /**
  * The ConversationAgentStatusTimelineResponse model module.
  * @module com.ultracart.admin.v2.models/ConversationAgentStatusTimelineResponse
- * @version 4.1.277
+ * @version 4.1.278
  */
 class ConversationAgentStatusTimelineResponse {
     /**

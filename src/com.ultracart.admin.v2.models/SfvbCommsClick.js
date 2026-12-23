@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbCommsClick model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsClick
- * @version 4.1.277
+ * @version 4.1.278
  */
 class SfvbCommsClick {
     /**

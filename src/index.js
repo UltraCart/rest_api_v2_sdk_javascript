@@ -1349,6 +1349,7 @@ import SfvbSitemapFile from './com.ultracart.admin.v2.models/SfvbSitemapFile';
 import SfvbSitemapsResponse from './com.ultracart.admin.v2.models/SfvbSitemapsResponse';
 import SfvbSmartAttribution from './com.ultracart.admin.v2.models/SfvbSmartAttribution';
 import SfvbSmartAttributionPlatform from './com.ultracart.admin.v2.models/SfvbSmartAttributionPlatform';
+import SfvbSmartAttributionRecognizedSource from './com.ultracart.admin.v2.models/SfvbSmartAttributionRecognizedSource';
 import SfvbSmartAttributionRequest from './com.ultracart.admin.v2.models/SfvbSmartAttributionRequest';
 import SfvbStepCounts from './com.ultracart.admin.v2.models/SfvbStepCounts';
 import SfvbStepDispatchLog from './com.ultracart.admin.v2.models/SfvbStepDispatchLog';
@@ -1579,7 +1580,7 @@ import WorkflowApi from './com.ultracart.admin.v2/WorkflowApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.1.277
+* @version 4.1.278
 */
 export {
     /**
@@ -9603,6 +9604,12 @@ export {
      * @property {module:com.ultracart.admin.v2.models/SfvbSmartAttributionPlatform}
      */
     SfvbSmartAttributionPlatform,
+
+    /**
+     * The SfvbSmartAttributionRecognizedSource model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbSmartAttributionRecognizedSource}
+     */
+    SfvbSmartAttributionRecognizedSource,
 
     /**
      * The SfvbSmartAttributionRequest model constructor.

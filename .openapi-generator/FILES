@@ -1356,6 +1356,7 @@ docs/SfvbSitemapFile.md
 docs/SfvbSitemapsResponse.md
 docs/SfvbSmartAttribution.md
 docs/SfvbSmartAttributionPlatform.md
+docs/SfvbSmartAttributionRecognizedSource.md
 docs/SfvbSmartAttributionRequest.md
 docs/SfvbStepCounts.md
 docs/SfvbStepDispatchLog.md
@@ -2877,6 +2878,7 @@ src/com.ultracart.admin.v2.models/SfvbSitemapFile.js
 src/com.ultracart.admin.v2.models/SfvbSitemapsResponse.js
 src/com.ultracart.admin.v2.models/SfvbSmartAttribution.js
 src/com.ultracart.admin.v2.models/SfvbSmartAttributionPlatform.js
+src/com.ultracart.admin.v2.models/SfvbSmartAttributionRecognizedSource.js
 src/com.ultracart.admin.v2.models/SfvbSmartAttributionRequest.js
 src/com.ultracart.admin.v2.models/SfvbStepCounts.js
 src/com.ultracart.admin.v2.models/SfvbStepDispatchLog.js

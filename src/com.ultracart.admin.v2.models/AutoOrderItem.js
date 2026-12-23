@@ -21,7 +21,7 @@ import AutoOrderProperty from './AutoOrderProperty';
 /**
  * The AutoOrderItem model module.
  * @module com.ultracart.admin.v2.models/AutoOrderItem
- * @version 4.1.277
+ * @version 4.1.278
  */
 class AutoOrderItem {
     /**
@@ -270,7 +270,7 @@ AutoOrderItem.prototype['next_preshipment_notice_dts'] = undefined;
 AutoOrderItem.prototype['next_shipment_dts'] = undefined;
 
 /**
- * Date/time after which no additional rebills of this item should occur
+ * Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate).
  * @member {String} no_order_after_dts
  */
 AutoOrderItem.prototype['no_order_after_dts'] = undefined;
@@ -336,7 +336,7 @@ AutoOrderItem.prototype['properties'] = undefined;
 AutoOrderItem.prototype['rebill_value'] = undefined;
 
 /**
- * The number of rebills remaining before this item is complete
+ * Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules).
  * @member {Number} remaining_repeat_count
  */
 AutoOrderItem.prototype['remaining_repeat_count'] = undefined;

@@ -17,7 +17,7 @@ import SfvbContentTranslationField from './SfvbContentTranslationField';
 /**
  * The SfvbContentTranslationsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbContentTranslationsResponse
- * @version 4.1.277
+ * @version 4.1.278
  */
 class SfvbContentTranslationsResponse {
     /**

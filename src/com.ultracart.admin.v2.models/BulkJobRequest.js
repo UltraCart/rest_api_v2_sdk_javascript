@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The BulkJobRequest model module.
  * @module com.ultracart.admin.v2.models/BulkJobRequest
- * @version 4.1.277
+ * @version 4.1.278
  */
 class BulkJobRequest {
     /**

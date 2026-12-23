@@ -13,11 +13,12 @@
 
 import ApiClient from '../ApiClient';
 import SfvbSmartAttributionPlatform from './SfvbSmartAttributionPlatform';
+import SfvbSmartAttributionRecognizedSource from './SfvbSmartAttributionRecognizedSource';
 
 /**
  * The SfvbSmartAttribution model module.
  * @module com.ultracart.admin.v2.models/SfvbSmartAttribution
- * @version 4.1.277
+ * @version 4.1.278
  */
 class SfvbSmartAttribution {
     /**
@@ -72,11 +73,20 @@ class SfvbSmartAttribution {
             if (data.hasOwnProperty('mode')) {
                 obj['mode'] = ApiClient.convertToType(data['mode'], 'String');
             }
+            if (data.hasOwnProperty('navigation_sources')) {
+                obj['navigation_sources'] = ApiClient.convertToType(data['navigation_sources'], ['String']);
+            }
             if (data.hasOwnProperty('originator_percent')) {
                 obj['originator_percent'] = ApiClient.convertToType(data['originator_percent'], 'Number');
             }
+            if (data.hasOwnProperty('paid_mediums')) {
+                obj['paid_mediums'] = ApiClient.convertToType(data['paid_mediums'], ['String']);
+            }
             if (data.hasOwnProperty('platforms')) {
                 obj['platforms'] = ApiClient.convertToType(data['platforms'], [SfvbSmartAttributionPlatform]);
+            }
+            if (data.hasOwnProperty('recognized_sources')) {
+                obj['recognized_sources'] = ApiClient.convertToType(data['recognized_sources'], [SfvbSmartAttributionRecognizedSource]);
             }
             if (data.hasOwnProperty('storefront_oid')) {
                 obj['storefront_oid'] = ApiClient.convertToType(data['storefront_oid'], 'Number');
@@ -137,16 +147,34 @@ SfvbSmartAttribution.prototype['lookback_days'] = undefined;
 SfvbSmartAttribution.prototype['mode'] = undefined;
 
 /**
+ * utm_source values treated as navigation within the storefront's own site, which take no credit.
+ * @member {Array.<String>} navigation_sources
+ */
+SfvbSmartAttribution.prototype['navigation_sources'] = undefined;
+
+/**
  * The global originator credit, 0 to 1.  The three global percentages total exactly 1.
  * @member {Number} originator_percent
  */
 SfvbSmartAttribution.prototype['originator_percent'] = undefined;
 
 /**
+ * The utm_medium values that count as paid for a recognized source with needs_paid_medium.
+ * @member {Array.<String>} paid_mediums
+ */
+SfvbSmartAttribution.prototype['paid_mediums'] = undefined;
+
+/**
  * The configured platforms.
  * @member {Array.<module:com.ultracart.admin.v2.models/SfvbSmartAttributionPlatform>} platforms
  */
 SfvbSmartAttribution.prototype['platforms'] = undefined;
+
+/**
+ * Every click Smart Attribution recognizes on its own, in the order it checks them.  Click identifiers come first, then sources that need a paid medium, then the rest.  A click none of them match is credited by a platform's utm_sources, or counts as organic.
+ * @member {Array.<module:com.ultracart.admin.v2.models/SfvbSmartAttributionRecognizedSource>} recognized_sources
+ */
+SfvbSmartAttribution.prototype['recognized_sources'] = undefined;
 
 /**
  * The storefront this configuration belongs to.

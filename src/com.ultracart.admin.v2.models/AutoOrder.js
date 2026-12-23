@@ -23,7 +23,7 @@ import Order from './Order';
 /**
  * The AutoOrder model module.
  * @module com.ultracart.admin.v2.models/AutoOrder
- * @version 4.1.277
+ * @version 4.1.278
  */
 class AutoOrder {
     /**
@@ -167,7 +167,7 @@ AutoOrder.prototype['auto_order_code'] = undefined;
 AutoOrder.prototype['auto_order_oid'] = undefined;
 
 /**
- * Cancel this auto order after X additional rebills
+ * Number of additional successful rebills before this auto order ends.  Each successful rebill reduces it by one; declines do not.  When it reaches 0 the auto order is disabled (enabled false, disabled_dts set, canceled_dts null) and auto_order_disable fires, not auto_order_cancel.  On update this field is always written from the request, so omitting it clears a pending count, so send the current value back unless you mean to change it.  UltraCart may set it to 1 itself to allow one final rebill attempt after payment retries are exhausted.
  * @member {Number} cancel_after_next_x_orders
  */
 AutoOrder.prototype['cancel_after_next_x_orders'] = undefined;

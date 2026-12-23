@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbOrderIdentityCheck model module.
  * @module com.ultracart.admin.v2.models/SfvbOrderIdentityCheck
- * @version 4.1.277
+ * @version 4.1.278
  */
 class SfvbOrderIdentityCheck {
     /**

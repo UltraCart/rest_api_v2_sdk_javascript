@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbSmartAttributionPlatform model module.
  * @module com.ultracart.admin.v2.models/SfvbSmartAttributionPlatform
- * @version 4.1.277
+ * @version 4.1.278
  */
 class SfvbSmartAttributionPlatform {
     /**
@@ -74,6 +74,9 @@ class SfvbSmartAttributionPlatform {
             if (data.hasOwnProperty('platform_type_override')) {
                 obj['platform_type_override'] = ApiClient.convertToType(data['platform_type_override'], 'Boolean');
             }
+            if (data.hasOwnProperty('utm_sources')) {
+                obj['utm_sources'] = ApiClient.convertToType(data['utm_sources'], 'String');
+            }
         }
         return obj;
     }
@@ -106,7 +109,7 @@ SfvbSmartAttributionPlatform.prototype['fire_on_rebill'] = undefined;
 SfvbSmartAttributionPlatform.prototype['integration_id'] = undefined;
 
 /**
- * The platform, as Smart Attribution names it, up to 50 characters.
+ * The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.
  * @member {String} integration_name
  */
 SfvbSmartAttributionPlatform.prototype['integration_name'] = undefined;
@@ -134,6 +137,12 @@ SfvbSmartAttributionPlatform.prototype['platform_type'] = undefined;
  * @member {Boolean} platform_type_override
  */
 SfvbSmartAttributionPlatform.prototype['platform_type_override'] = undefined;
+
+/**
+ * Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.
+ * @member {String} utm_sources
+ */
+SfvbSmartAttributionPlatform.prototype['utm_sources'] = undefined;
 
 
 
