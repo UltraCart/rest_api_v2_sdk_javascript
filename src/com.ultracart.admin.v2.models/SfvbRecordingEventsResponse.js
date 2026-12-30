@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbRecordingEventsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbRecordingEventsResponse
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbRecordingEventsResponse {
     /**

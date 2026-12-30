@@ -18,7 +18,7 @@ import SfvbPostcardAddress from './SfvbPostcardAddress';
 /**
  * The SfvbCommsSettingsUpdateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsSettingsUpdateRequest
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbCommsSettingsUpdateRequest {
     /**

@@ -18,7 +18,7 @@ import SfvbSmartAttributionRecognizedSource from './SfvbSmartAttributionRecogniz
 /**
  * The SfvbSmartAttribution model module.
  * @module com.ultracart.admin.v2.models/SfvbSmartAttribution
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbSmartAttribution {
     /**

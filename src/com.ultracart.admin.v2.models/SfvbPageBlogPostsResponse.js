@@ -17,7 +17,7 @@ import SfvbBlogPost from './SfvbBlogPost';
 /**
  * The SfvbPageBlogPostsResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbPageBlogPostsResponse
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbPageBlogPostsResponse {
     /**

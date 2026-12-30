@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbFileRevertRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbFileRevertRequest
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbFileRevertRequest {
     /**

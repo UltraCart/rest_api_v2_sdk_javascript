@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbTrackingPrivacyRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbTrackingPrivacyRequest
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbTrackingPrivacyRequest {
     /**

@@ -19,7 +19,7 @@ import SfvbValidationResponse from './SfvbValidationResponse';
 /**
  * The SfvbEmailRenderResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbEmailRenderResponse
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbEmailRenderResponse {
     /**

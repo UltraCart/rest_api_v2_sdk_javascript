@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbItemDefaultPageResult model module.
  * @module com.ultracart.admin.v2.models/SfvbItemDefaultPageResult
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbItemDefaultPageResult {
     /**

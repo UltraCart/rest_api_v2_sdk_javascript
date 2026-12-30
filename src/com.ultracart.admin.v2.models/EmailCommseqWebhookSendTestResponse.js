@@ -19,7 +19,7 @@ import Warning from './Warning';
 /**
  * The EmailCommseqWebhookSendTestResponse model module.
  * @module com.ultracart.admin.v2.models/EmailCommseqWebhookSendTestResponse
- * @version 4.1.278
+ * @version 4.1.279
  */
 class EmailCommseqWebhookSendTestResponse {
     /**

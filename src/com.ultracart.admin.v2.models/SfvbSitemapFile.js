@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbSitemapFile model module.
  * @module com.ultracart.admin.v2.models/SfvbSitemapFile
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbSitemapFile {
     /**

@@ -19,7 +19,7 @@ import SfvbTransactionalSms from './SfvbTransactionalSms';
 /**
  * The SfvbTransactionalEmailDetail model module.
  * @module com.ultracart.admin.v2.models/SfvbTransactionalEmailDetail
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbTransactionalEmailDetail {
     /**

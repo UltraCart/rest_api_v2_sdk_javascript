@@ -17,7 +17,7 @@ import SfvbCommsProvider from './SfvbCommsProvider';
 /**
  * The SfvbCommsProvidersResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsProvidersResponse
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbCommsProvidersResponse {
     /**

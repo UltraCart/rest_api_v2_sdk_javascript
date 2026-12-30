@@ -17,7 +17,7 @@ import SfvbCommsStat from './SfvbCommsStat';
 /**
  * The SfvbCommsDashboardRow model module.
  * @module com.ultracart.admin.v2.models/SfvbCommsDashboardRow
- * @version 4.1.278
+ * @version 4.1.279
  */
 class SfvbCommsDashboardRow {
     /**

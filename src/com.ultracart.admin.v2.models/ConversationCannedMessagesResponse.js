@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The ConversationCannedMessagesResponse model module.
  * @module com.ultracart.admin.v2.models/ConversationCannedMessagesResponse
- * @version 4.1.278
+ * @version 4.1.279
  */
 class ConversationCannedMessagesResponse {
     /**
