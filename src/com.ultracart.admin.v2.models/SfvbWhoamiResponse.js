@@ -20,7 +20,7 @@ import SfvbStorefront from './SfvbStorefront';
 /**
  * The SfvbWhoamiResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbWhoamiResponse
- * @version 4.1.279
+ * @version 4.1.280
  */
 class SfvbWhoamiResponse {
     /**
@@ -60,6 +60,9 @@ class SfvbWhoamiResponse {
             if (data.hasOwnProperty('authentication_type')) {
                 obj['authentication_type'] = ApiClient.convertToType(data['authentication_type'], 'String');
             }
+            if (data.hasOwnProperty('can_edit_coupons')) {
+                obj['can_edit_coupons'] = ApiClient.convertToType(data['can_edit_coupons'], 'Boolean');
+            }
             if (data.hasOwnProperty('can_edit_items')) {
                 obj['can_edit_items'] = ApiClient.convertToType(data['can_edit_items'], 'Boolean');
             }
@@ -71,6 +74,9 @@ class SfvbWhoamiResponse {
             }
             if (data.hasOwnProperty('can_read')) {
                 obj['can_read'] = ApiClient.convertToType(data['can_read'], 'Boolean');
+            }
+            if (data.hasOwnProperty('can_read_coupons')) {
+                obj['can_read_coupons'] = ApiClient.convertToType(data['can_read_coupons'], 'Boolean');
             }
             if (data.hasOwnProperty('can_read_items')) {
                 obj['can_read_items'] = ApiClient.convertToType(data['can_read_items'], 'Boolean');
@@ -134,6 +140,12 @@ SfvbWhoamiResponse.prototype['application_name'] = undefined;
 SfvbWhoamiResponse.prototype['authentication_type'] = undefined;
 
 /**
+ * True when this token may change coupons, each change with an approval.  Needs can_write, and the UltraCart user behind the token must hold Edit Users or Manage Marketing.  A token with no user is judged on its scopes alone.
+ * @member {Boolean} can_edit_coupons
+ */
+SfvbWhoamiResponse.prototype['can_edit_coupons'] = undefined;
+
+/**
  * True when this token may change item data.  Needs can_write, and the UltraCart user behind the token must hold Edit Items.  A token with no user is judged on its scopes alone.
  * @member {Boolean} can_edit_items
  */
@@ -156,6 +168,12 @@ SfvbWhoamiResponse.prototype['can_publish_public'] = undefined;
  * @member {Boolean} can_read
  */
 SfvbWhoamiResponse.prototype['can_read'] = undefined;
+
+/**
+ * True when this token may read coupons.  Needs can_read, and the UltraCart user behind the token must hold Edit Users or Manage Marketing, as the coupon pages require.  A token with no user is judged on its scopes alone.
+ * @member {Boolean} can_read_coupons
+ */
+SfvbWhoamiResponse.prototype['can_read_coupons'] = undefined;
 
 /**
  * True when this token may read item data - the item, its pricing, pre-order and related items.  Needs can_read, and the UltraCart user behind the token must hold View Items or Edit Items.  A token with no user is judged on its scopes alone.

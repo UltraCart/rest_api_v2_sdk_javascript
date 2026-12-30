@@ -77,6 +77,12 @@ import SfvbContentTranslationBatchRequest from '../com.ultracart.admin.v2.models
 import SfvbContentTranslationBatchResponse from '../com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse';
 import SfvbContentTranslationWriteRequest from '../com.ultracart.admin.v2.models/SfvbContentTranslationWriteRequest';
 import SfvbContentTranslationsResponse from '../com.ultracart.admin.v2.models/SfvbContentTranslationsResponse';
+import SfvbCouponHistoryResponse from '../com.ultracart.admin.v2.models/SfvbCouponHistoryResponse';
+import SfvbCouponItemBatchRequest from '../com.ultracart.admin.v2.models/SfvbCouponItemBatchRequest';
+import SfvbCouponItemBatchResponse from '../com.ultracart.admin.v2.models/SfvbCouponItemBatchResponse';
+import SfvbCouponResponse from '../com.ultracart.admin.v2.models/SfvbCouponResponse';
+import SfvbCouponWrite from '../com.ultracart.admin.v2.models/SfvbCouponWrite';
+import SfvbCouponsResponse from '../com.ultracart.admin.v2.models/SfvbCouponsResponse';
 import SfvbDocsGap from '../com.ultracart.admin.v2.models/SfvbDocsGap';
 import SfvbDocsGapReport from '../com.ultracart.admin.v2.models/SfvbDocsGapReport';
 import SfvbElementSchemaResponse from '../com.ultracart.admin.v2.models/SfvbElementSchemaResponse';
@@ -287,7 +293,7 @@ import SfvbWidgetIdsResponse from '../com.ultracart.admin.v2.models/SfvbWidgetId
 /**
 * Sfvb service.
 * @module com.ultracart.admin.v2/SfvbApi
-* @version 4.1.279
+* @version 4.1.280
 */
 export default class SfvbApi {
 
@@ -754,7 +760,7 @@ export default class SfvbApi {
 
     /**
      * Back populate a live flow, or count who it would enroll
-     * Enrolls customers who would have met the flow's trigger before it existed: a segment trigger's members, or the orders of the last order_days_old days (1 to 90, default 5, every storefront on the account) for an order trigger, up to the plan's customer limit.  The flow must be on.  dry_run counts them and enrolls nobody.  A real backfill needs sfvb_publish, the sign-in of a person, and an approved flow.backfill request for exactly this flow and window; it runs in the background and mails each customer through the flow. 
+     * Enrolls customers who would have met the flow's trigger before it existed: a segment trigger's members, or the orders of the last order_days_old days (1 to 90, default 5, every storefront on the account) for an order trigger, up to the plan's customer limit.  The flow must be on.  dry_run counts them and enrolls nobody.  A real backfill needs the sign-in of a person, and an approved flow.backfill request for exactly this flow and window; it runs in the background and mails each customer through the flow. 
      * @param {Number} storefront_oid 
      * @param {String} flow_uuid 
      * @param {module:com.ultracart.admin.v2.models/SfvbFlowBackfillRequest} flow_backfill_request The window and dry_run
@@ -1682,6 +1688,58 @@ export default class SfvbApi {
       let returnType = null;
       return this.apiClient.callApi(
         '/sfvb/comms/twilio_account', 'DELETE',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the deleteSfvbCoupon operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~deleteSfvbCouponCallback
+     * @param {String} error Error message, if any.
+     * @param data This operation does not return a value.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Delete a coupon
+     * Deletes the coupon and any one-time codes it has.  hash_sha256 must be the one the coupon was read with.  Shoppers can no longer use it, and auto orders that carry its code lose its discount from their next rebill.  Needs Edit Users or Manage Marketing on the UltraCart user, and an approved coupon.delete request for this coupon in the Approval-Id header.  The coupon as it was stays in its history. 
+     * @param {Number} coupon_oid The coupon.
+     * @param {String} hash_sha256 The hash_sha256 the coupon was read with.
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.Approval_Id The approval_id of an approved coupon.delete request for this coupon.  Required.  See POST /sfvb/approvals.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~deleteSfvbCouponCallback} callback The callback function, accepting three arguments: error, data, response
+     */
+    deleteSfvbCoupon(coupon_oid, hash_sha256, opts, callback) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'coupon_oid' is set
+      if (coupon_oid === undefined || coupon_oid === null) {
+        throw new Error("Missing the required parameter 'coupon_oid' when calling deleteSfvbCoupon");
+      }
+      // verify the required parameter 'hash_sha256' is set
+      if (hash_sha256 === undefined || hash_sha256 === null) {
+        throw new Error("Missing the required parameter 'hash_sha256' when calling deleteSfvbCoupon");
+      }
+
+      let pathParams = {
+        'coupon_oid': coupon_oid
+      };
+      let queryParams = {
+        'hash_sha256': hash_sha256
+      };
+      let headerParams = {
+        'Approval-Id': opts['Approval_Id']
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = null;
+      return this.apiClient.callApi(
+        '/sfvb/coupons/{coupon_oid}', 'DELETE',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );
@@ -2738,6 +2796,48 @@ export default class SfvbApi {
     }
 
     /**
+     * Callback function to receive the result of the dryRunSfvbCouponItemBatch operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~dryRunSfvbCouponItemBatchCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Check item changes across coupons without writing them
+     * Reads every coupon whose code starts with merchant_code_prefix, whatever its dates, or only the coupons named in coupons, and answers each with its discount groups before and after the operations, its current_sha256 and a result.  change and unchanged coupons can be applied.  different_structure (not a multiple amounts off items coupon, or no group of an operation's amount), missing_items (an item to replace or remove is not in its group, compared exactly) and invalid (a group left empty) are never changed.  items_check answers whether each item the operations add exists, spelled exactly.  plan_hash covers the change coupons and the operations.  Writes nothing.  Up to 1,000 coupons.  The UltraCart user behind the token needs Edit Users or Manage Marketing. 
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchRequest} coupon_item_batch_request The prefix and operations
+     * @param {module:com.ultracart.admin.v2/SfvbApi~dryRunSfvbCouponItemBatchCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbCouponItemBatchResponse}
+     */
+    dryRunSfvbCouponItemBatch(coupon_item_batch_request, callback) {
+      let postBody = coupon_item_batch_request;
+      // verify the required parameter 'coupon_item_batch_request' is set
+      if (coupon_item_batch_request === undefined || coupon_item_batch_request === null) {
+        throw new Error("Missing the required parameter 'coupon_item_batch_request' when calling dryRunSfvbCouponItemBatch");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbCouponItemBatchResponse;
+      return this.apiClient.callApi(
+        '/sfvb/coupons/item_batch/dry_run', 'POST',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
      * Callback function to receive the result of the dryRunSfvbItemAttributeBatch operation.
      * @callback module:com.ultracart.admin.v2/SfvbApi~dryRunSfvbItemAttributeBatchCallback
      * @param {String} error Error message, if any.
@@ -3088,7 +3188,7 @@ export default class SfvbApi {
 
     /**
      * Copy a page to a new path
-     * Copies what the store admin's duplicate copies - settings, items, blog posts, permissions, attributes, selectors, images and the page folder with its body.  The copy goes to the path you choose, under any existing page, with the same path rules as creating a page, and a 409 with the code sfvb.page_exists when that path is taken.  The root page and pages with pages under them cannot be copied.  A page whose folder holds a started experiment is refused, because the copy would share the experiment - end it first.  Translated title and description text is not copied.  Always needs sfvb_publish, because the copy is live as soon as it exists. 
+     * Copies what the store admin's duplicate copies - settings, items, blog posts, permissions, attributes, selectors, images and the page folder with its body.  The copy goes to the path you choose, under any existing page, with the same path rules as creating a page, and a 409 with the code sfvb.page_exists when that path is taken.  The root page and pages with pages under them cannot be copied.  A page whose folder holds a started experiment is refused, because the copy would share the experiment - end it first.  Translated title and description text is not copied.  Always needs because the copy is live as soon as it exists. 
      * @param {Number} storefront_oid 
      * @param {module:com.ultracart.admin.v2.models/SfvbPageDuplicateRequest} page_duplicate_request The page to copy and where
      * @param {module:com.ultracart.admin.v2/SfvbApi~duplicateSfvbPageCallback} callback The callback function, accepting three arguments: error, data, response
@@ -3500,7 +3600,7 @@ export default class SfvbApi {
 
     /**
      * End an experiment
-     * Ends a running experiment.  With winner_variation_number the winner gets every visitor, including visitors already assigned to another variation, and a page experiment's winning content is promoted into the page by the completion job on its next run, which also emails the merchant.  Without a winner a page experiment's id is cleared from its page body so the page shows variation 0, and a url experiment sends everyone to variation 0.  Always needs sfvb_publish, and the approval of the person who signed in the CLI - an approved experiment.end request for this experiment and winner.  An end with a winner always needs a fresh authenticator code; an end without a winner can be covered by the person's approval session (see POST /sfvb/approvals). 
+     * Ends a running experiment.  With winner_variation_number the winner gets every visitor, including visitors already assigned to another variation, and a page experiment's winning content is promoted into the page by the completion job on its next run, which also emails the merchant.  Without a winner a page experiment's id is cleared from its page body so the page shows variation 0, and a url experiment sends everyone to variation 0.  Always needs and the approval of the person who signed in the CLI - an approved experiment.end request for this experiment and winner.  An end with a winner always needs a fresh authenticator code; an end without a winner can be covered by the person's approval session (see POST /sfvb/approvals). 
      * @param {Number} storefront_oid 
      * @param {Number} experiment_oid 
      * @param {Object} opts Optional parameters
@@ -5325,6 +5425,184 @@ export default class SfvbApi {
       let returnType = SfvbContainerVersion;
       return this.apiClient.callApi(
         '/sfvb/storefronts/{storefront_oid}/container_versions/{container_history_oid}', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the getSfvbCoupon operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~getSfvbCouponCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Read a coupon
+     * One coupon in the coupon REST API's shape, with its hash_sha256, which an update or delete must send back, and its warnings.  The UltraCart user behind the token needs Edit Users or Manage Marketing. 
+     * @param {Number} coupon_oid The coupon.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~getSfvbCouponCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbCouponResponse}
+     */
+    getSfvbCoupon(coupon_oid, callback) {
+      let postBody = null;
+      // verify the required parameter 'coupon_oid' is set
+      if (coupon_oid === undefined || coupon_oid === null) {
+        throw new Error("Missing the required parameter 'coupon_oid' when calling getSfvbCoupon");
+      }
+
+      let pathParams = {
+        'coupon_oid': coupon_oid
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = SfvbCouponResponse;
+      return this.apiClient.callApi(
+        '/sfvb/coupons/{coupon_oid}', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the getSfvbCouponByCode operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~getSfvbCouponByCodeCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Read a coupon by its code
+     * The coupon with this merchant code, matched without regard to case, as GET coupons/{coupon_oid} answers it. 
+     * @param {String} merchant_code The merchant code.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~getSfvbCouponByCodeCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbCouponResponse}
+     */
+    getSfvbCouponByCode(merchant_code, callback) {
+      let postBody = null;
+      // verify the required parameter 'merchant_code' is set
+      if (merchant_code === undefined || merchant_code === null) {
+        throw new Error("Missing the required parameter 'merchant_code' when calling getSfvbCouponByCode");
+      }
+
+      let pathParams = {
+        'merchant_code': merchant_code
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = SfvbCouponResponse;
+      return this.apiClient.callApi(
+        '/sfvb/coupons/by_code/{merchant_code}', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the getSfvbCouponHistory operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~getSfvbCouponHistoryCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponHistoryResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Read a coupon's changes
+     * The coupon's changes made through this API, newest first, up to 100, each with the coupon before and after, the approval and who signed in.  Works for a deleted coupon too.  Changes made in the admin or with the coupon REST API are not recorded here.  To undo a change, update the coupon with its before. 
+     * @param {Number} coupon_oid The coupon.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~getSfvbCouponHistoryCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbCouponHistoryResponse}
+     */
+    getSfvbCouponHistory(coupon_oid, callback) {
+      let postBody = null;
+      // verify the required parameter 'coupon_oid' is set
+      if (coupon_oid === undefined || coupon_oid === null) {
+        throw new Error("Missing the required parameter 'coupon_oid' when calling getSfvbCouponHistory");
+      }
+
+      let pathParams = {
+        'coupon_oid': coupon_oid
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = SfvbCouponHistoryResponse;
+      return this.apiClient.callApi(
+        '/sfvb/coupons/{coupon_oid}/history', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the getSfvbCoupons operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~getSfvbCouponsCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponsResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * List coupons
+     * Coupons on the account, by merchant code, each in the coupon REST API's shape with its hash_sha256 and warnings.  merchant_code matches anywhere in the code, without regard to case.  Expired coupons are left out unless include_expired is true.  The UltraCart user behind the token needs Edit Users or Manage Marketing. 
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.merchant_code Part of the merchant code, matched anywhere without regard to case.
+     * @param {String} opts.coupon_type Only coupons of this type, the coupon REST API's coupon_type.
+     * @param {Boolean} opts.include_expired True to include expired coupons.
+     * @param {Number} opts.offset The first coupon to return, from 0.
+     * @param {Number} opts.limit Coupons per page, 1 to 200.  Default 100.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~getSfvbCouponsCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbCouponsResponse}
+     */
+    getSfvbCoupons(opts, callback) {
+      opts = opts || {};
+      let postBody = null;
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'merchant_code': opts['merchant_code'],
+        'coupon_type': opts['coupon_type'],
+        'include_expired': opts['include_expired'],
+        'offset': opts['offset'],
+        'limit': opts['limit']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = SfvbCouponsResponse;
+      return this.apiClient.callApi(
+        '/sfvb/coupons', 'GET',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );
@@ -9704,6 +9982,52 @@ export default class SfvbApi {
     }
 
     /**
+     * Callback function to receive the result of the insertSfvbCoupon operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~insertSfvbCouponCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Create a coupon
+     * Creates a coupon from the coupon REST API's shape, with that API's checks, and every item id must name an item exactly as stored, case included.  Shoppers can use it at once, within its dates.  Needs Edit Users or Manage Marketing on the UltraCart user, and an approved coupon.create request for exactly this body in the Approval-Id header.  The change is recorded in the coupon's history. 
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponWrite} coupon_write The coupon
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.Approval_Id The approval_id of an approved coupon.create request for exactly this coupon.  Required.  See POST /sfvb/approvals.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~insertSfvbCouponCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbCouponResponse}
+     */
+    insertSfvbCoupon(coupon_write, opts, callback) {
+      opts = opts || {};
+      let postBody = coupon_write;
+      // verify the required parameter 'coupon_write' is set
+      if (coupon_write === undefined || coupon_write === null) {
+        throw new Error("Missing the required parameter 'coupon_write' when calling insertSfvbCoupon");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+        'Approval-Id': opts['Approval_Id']
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbCouponResponse;
+      return this.apiClient.callApi(
+        '/sfvb/coupons', 'POST',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
      * Callback function to receive the result of the insertSfvbDocsGap operation.
      * @callback module:com.ultracart.admin.v2/SfvbApi~insertSfvbDocsGapCallback
      * @param {String} error Error message, if any.
@@ -9884,7 +10208,7 @@ export default class SfvbApi {
 
     /**
      * Create a page
-     * Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
+     * Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
      * @param {Number} storefront_oid 
      * @param {module:com.ultracart.admin.v2.models/SfvbPageCreateRequest} page_create_request The page to create
      * @param {Object} opts Optional parameters
@@ -11314,7 +11638,7 @@ export default class SfvbApi {
 
     /**
      * Move or rename a page
-     * Moves a page to a new path - a new parent, a new last part, or both, so a rename is a move under the same parent.  Its sub-pages, their items and the page folder with its body move with it.  Refused for the root page, a path inside the page itself, a path where a page or folder already exists, a parent that does not exist, and a page whose folder holds a started experiment.  With redirect_old_url 301 the same call adds one pattern redirect from the old path to the new one, so every old address, sub-pages and items included, keeps working; the redirect is checked before anything moves, and if it is refused after the move the move is undone, so the page moves with its redirect or not at all.  dry_run runs every check and reports what would move.  Needs sfvb_publish, plus the approval of the person who signed in the CLI, as an approved page.move request for exactly this path, new path and redirect in the Approval-Id header. 
+     * Moves a page to a new path - a new parent, a new last part, or both, so a rename is a move under the same parent.  Its sub-pages, their items and the page folder with its body move with it.  Refused for the root page, a path inside the page itself, a path where a page or folder already exists, a parent that does not exist, and a page whose folder holds a started experiment.  With redirect_old_url 301 the same call adds one pattern redirect from the old path to the new one, so every old address, sub-pages and items included, keeps working; the redirect is checked before anything moves, and if it is refused after the move the move is undone, so the page moves with its redirect or not at all.  dry_run runs every check and reports what would move.  Needs plus the approval of the person who signed in the CLI, as an approved page.move request for exactly this path, new path and redirect in the Approval-Id header. 
      * @param {Number} storefront_oid 
      * @param {module:com.ultracart.admin.v2.models/SfvbPageMoveRequest} page_move_request The page and where it goes
      * @param {Object} opts Optional parameters
@@ -11550,7 +11874,7 @@ export default class SfvbApi {
 
     /**
      * Publish a library entry's draft
-     * Freezes the draft as a published revision at its revision_number and sets who can see it.  Owner only, with the draft's hash_sha256 as If-Match.  Always needs sfvb_publish, because it changes what other merchants can install.  Images, fonts, stylesheets and media must be relative paths, and credential shaped strings are refused.  Public also needs the library publisher property on the account and no executable content at all - no script, html, embed, css or velocity elements.  After those checks an automated AI review reads the fragment, which can take up to about a minute.  A clear violation both of its models agree on refuses any publish with sfvb.library_ai_review_blocked.  A public publish also needs its approval, otherwise sfvb.library_ai_review_inconclusive.  The result is in content_manifest.ai_review. 
+     * Freezes the draft as a published revision at its revision_number and sets who can see it.  Owner only, with the draft's hash_sha256 as If-Match.  Always needs because it changes what other merchants can install.  Images, fonts, stylesheets and media must be relative paths, and credential shaped strings are refused.  Public also needs the library publisher property on the account and no executable content at all - no script, html, embed, css or velocity elements.  After those checks an automated AI review reads the fragment, which can take up to about a minute.  A clear violation both of its models agree on refuses any publish with sfvb.library_ai_review_blocked.  A public publish also needs its approval, otherwise sfvb.library_ai_review_inconclusive.  The result is in content_manifest.ai_review. 
      * @param {Number} storefront_oid 
      * @param {Number} library_oid 
      * @param {String} If_Match hash_sha256 from the last read.  Required; 428 when absent, 412 when stale.
@@ -12310,7 +12634,7 @@ export default class SfvbApi {
 
     /**
      * Change what an item charges
-     * Partial - a field left out is untouched.  A sale needs sale_cost, sale_start and sale_end together, the end after the start; clear_sale removes it.  msrp must be more than 0 (0 only when the price is 0); clear_msrp removes it.  volume_discounts replaces the retail quantity breaks.  Shoppers pay the new price at once, so this needs sfvb_publish, If-Match with the pricing hash_sha256, and the approval of the person who signed in the CLI - an approved item.pricing request for this item and exactly this change.  A change that sets every field to what it already is returns the pricing unchanged and uses no approval. 
+     * Partial - a field left out is untouched.  A sale needs sale_cost, sale_start and sale_end together, the end after the start; clear_sale removes it.  msrp must be more than 0 (0 only when the price is 0); clear_msrp removes it.  volume_discounts replaces the retail quantity breaks.  Shoppers pay the new price at once, so this needs If-Match with the pricing hash_sha256, and the approval of the person who signed in the CLI - an approved item.pricing request for this item and exactly this change.  A change that sets every field to what it already is returns the pricing unchanged and uses no approval. 
      * @param {Number} storefront_oid 
      * @param {String} If_Match hash_sha256 from the pricing read.  Required; 428 when absent, 412 when stale.
      * @param {module:com.ultracart.admin.v2.models/SfvbItemPricingRequest} item_pricing_request The change
@@ -12602,7 +12926,7 @@ export default class SfvbApi {
 
     /**
      * Replace a store menu's entries
-     * A whole menu replace, not a merge - what you send is what the menu holds afterwards, so read it, change the tree and send it back.  Omitting items changes only the title; sending an empty array empties the menu.  Writing a code that does not exist creates it.  Every entry is checked before any of it is written, including that a merchant_item_id and a page_path actually resolve, so a tree with one bad entry changes nothing.  Always needs sfvb_publish, because a menu is shared by every theme and there is no dormant copy to change instead. 
+     * A whole menu replace, not a merge - what you send is what the menu holds afterwards, so read it, change the tree and send it back.  Omitting items changes only the title; sending an empty array empties the menu.  Writing a code that does not exist creates it.  Every entry is checked before any of it is written, including that a merchant_item_id and a page_path actually resolve, so a tree with one bad entry changes nothing.  Always needs because a menu is shared by every theme and there is no dormant copy to change instead. 
      * @param {Number} storefront_oid 
      * @param {String} code Menu code, matched without regard to case
      * @param {module:com.ultracart.admin.v2.models/SfvbMenuWriteRequest} menu_write_request The menu's replacement contents
@@ -12660,7 +12984,7 @@ export default class SfvbApi {
 
     /**
      * Change a page's attributes
-     * A partial update.  Only the attributes you name are changed.  Every entry is checked before any is written.  List, slider, item set, page collection and video list attributes are refused - edit those in the page editor.  Always needs sfvb_publish, because a page's attributes are shared by every theme and there is no dormant copy to change instead. 
+     * A partial update.  Only the attributes you name are changed.  Every entry is checked before any is written.  List, slider, item set, page collection and video list attributes are refused - edit those in the page editor.  Always needs because a page's attributes are shared by every theme and there is no dormant copy to change instead. 
      * @param {Number} storefront_oid 
      * @param {String} path Page path, for example /catalog/dispensers/
      * @param {module:com.ultracart.admin.v2.models/SfvbPageAttributeUpdateRequest} page_attribute_update_request Attributes to change
@@ -12822,7 +13146,7 @@ export default class SfvbApi {
 
     /**
      * Change a page's settings
-     * A partial update.  Only the fields you send change - title, description, templates, visibility, sitemap exclusion, sort orders, items per page and page type.  Unlike the store admin's page save, the page's attributes, images, items, selectors and permissions are left exactly as they are.  Fields that would move or rename the page, and fields this endpoint does not know, are refused.  The root page cannot be hidden.  Always needs sfvb_publish, because page settings are live.  Hiding a page with redirect_old_url 301 and redirect_target also adds a 301 redirect from its address, checked first like any redirect rule.  The page is hidden and the rule added together, or neither. 
+     * A partial update.  Only the fields you send change - title, description, templates, visibility, sitemap exclusion, sort orders, items per page and page type.  Unlike the store admin's page save, the page's attributes, images, items, selectors and permissions are left exactly as they are.  Fields that would move or rename the page, and fields this endpoint does not know, are refused.  The root page cannot be hidden.  Always needs because page settings are live.  Hiding a page with redirect_old_url 301 and redirect_target also adds a 301 redirect from its address, checked first like any redirect rule.  The page is hidden and the rule added together, or neither. 
      * @param {Number} storefront_oid 
      * @param {String} path Page path, for example /lp/spring-sale/
      * @param {module:com.ultracart.admin.v2.models/SfvbPageSettingsRequest} page_settings_request The settings to change
@@ -13042,7 +13366,7 @@ export default class SfvbApi {
 
     /**
      * Turn the storefront's screen recording on or off
-     * Turning it on records real shoppers' sessions from that moment, with no history before it.  The first time starts a 14 day free trial, after which recorded sessions are billed per 1,000.  Only change it when the merchant has asked for it.  Asking for the state it is already in changes nothing, and changed comes back false.  Always needs sfvb_publish, in both directions, because it decides whether live shoppers are recorded.  Limited per storefront to 5 changes a minute, 20 an hour and 50 a day. 
+     * Turning it on records real shoppers' sessions from that moment, with no history before it.  The first time starts a 14 day free trial, after which recorded sessions are billed per 1,000.  Only change it when the merchant has asked for it.  Asking for the state it is already in changes nothing, and changed comes back false.  Always needs in both directions, because it decides whether live shoppers are recorded.  Limited per storefront to 5 changes a minute, 20 an hour and 50 a day. 
      * @param {Number} storefront_oid 
      * @param {module:com.ultracart.admin.v2.models/SfvbRecordingSettingsRequest} recording_settings_request Whether to record
      * @param {module:com.ultracart.admin.v2/SfvbApi~putSfvbRecordingSettingsCallback} callback The callback function, accepting three arguments: error, data, response
@@ -13090,7 +13414,7 @@ export default class SfvbApi {
 
     /**
      * Change a storefront's site attributes
-     * A partial update.  Only the attributes you name are changed.  Every entry is checked before any is written.  List, video list, mailing list and item set attributes are refused, and so are the General screen settings other than the title, the SEO description and keywords and the social account names.  Credentials are refused.  Always needs sfvb_publish, because every theme reads the same attributes and there is no dormant copy to change instead.  The admin General screen saves the whole storefront, so a merchant with it open can still overwrite a change made here. 
+     * A partial update.  Only the attributes you name are changed.  Every entry is checked before any is written.  List, video list, mailing list and item set attributes are refused, and so are the General screen settings other than the title, the SEO description and keywords and the social account names.  Credentials are refused.  Always needs because every theme reads the same attributes and there is no dormant copy to change instead.  The admin General screen saves the whole storefront, so a merchant with it open can still overwrite a change made here. 
      * @param {Number} storefront_oid 
      * @param {module:com.ultracart.admin.v2.models/SfvbSiteAttributeUpdateRequest} site_attribute_update_request Attributes to change
      * @param {module:com.ultracart.admin.v2/SfvbApi~putSfvbSiteAttributesCallback} callback The callback function, accepting three arguments: error, data, response
@@ -14305,7 +14629,7 @@ export default class SfvbApi {
 
     /**
      * Start an experiment
-     * type page starts an experiment element already saved in a page body - send path, slot and widget_id, and its name, objective, duration and variations are read from the element with the builder's rules (2 to 5 variations numbered 0 up with no gaps, 3 to 90 days, traffic on all or none adding up to 100).  The new id is written into the element and the body is saved, so pull it again before the next edit.  type url splits visitors between existing pages at router_url, and always ends by itself after duration_days.  Always needs sfvb_publish, because visitors are split as soon as it starts, and the approval of the person who signed in the CLI - an approved experiment.start request for exactly this start (see POST /sfvb/approvals). 
+     * type page starts an experiment element already saved in a page body - send path, slot and widget_id, and its name, objective, duration and variations are read from the element with the builder's rules (2 to 5 variations numbered 0 up with no gaps, 3 to 90 days, traffic on all or none adding up to 100).  The new id is written into the element and the body is saved, so pull it again before the next edit.  type url splits visitors between existing pages at router_url, and always ends by itself after duration_days.  Always needs because visitors are split as soon as it starts, and the approval of the person who signed in the CLI - an approved experiment.start request for exactly this start (see POST /sfvb/approvals). 
      * @param {Number} storefront_oid 
      * @param {module:com.ultracart.admin.v2.models/SfvbExperimentStartRequest} experiment_start_request The experiment to start
      * @param {Object} opts Optional parameters
@@ -15469,6 +15793,104 @@ export default class SfvbApi {
     }
 
     /**
+     * Callback function to receive the result of the updateSfvbCoupon operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~updateSfvbCouponCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Change a coupon
+     * Replaces the whole coupon with the one sent, in the coupon REST API's shape, with that API's checks; its type can't change, and every item id must name an item exactly as stored.  hash_sha256 must be the one the coupon was read with, and a coupon changed since is refused with 409 sfvb.version_conflict.  Shoppers get the new discount at once, and auto orders that carry the code from their next rebill.  Needs Edit Users or Manage Marketing on the UltraCart user, and an approved coupon.update request for exactly this body in the Approval-Id header.  The change is recorded in the coupon's history. 
+     * @param {Number} coupon_oid The coupon.
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponWrite} coupon_write The coupon and the hash_sha256 it was read with
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.Approval_Id The approval_id of an approved coupon.update request for exactly this coupon and body.  Required.  See POST /sfvb/approvals.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~updateSfvbCouponCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbCouponResponse}
+     */
+    updateSfvbCoupon(coupon_oid, coupon_write, opts, callback) {
+      opts = opts || {};
+      let postBody = coupon_write;
+      // verify the required parameter 'coupon_oid' is set
+      if (coupon_oid === undefined || coupon_oid === null) {
+        throw new Error("Missing the required parameter 'coupon_oid' when calling updateSfvbCoupon");
+      }
+      // verify the required parameter 'coupon_write' is set
+      if (coupon_write === undefined || coupon_write === null) {
+        throw new Error("Missing the required parameter 'coupon_write' when calling updateSfvbCoupon");
+      }
+
+      let pathParams = {
+        'coupon_oid': coupon_oid
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+        'Approval-Id': opts['Approval_Id']
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbCouponResponse;
+      return this.apiClient.callApi(
+        '/sfvb/coupons/{coupon_oid}', 'PUT',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the updateSfvbCouponItemBatch operation.
+     * @callback module:com.ultracart.admin.v2/SfvbApi~updateSfvbCouponItemBatchCallback
+     * @param {String} error Error message, if any.
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchResponse} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Change items across coupons in one call
+     * Applies exactly the change coupons of a dry run, given its plan_hash, each with its coupon_oid and current_sha256, and the same prefix and operations.  Only the items in the coupons' discount groups change.  A coupon changed since the dry run is skipped as stale and never overwritten, and a coupon that cannot be saved does not stop the others.  Each coupon written is recorded in its history.  Needs Edit Users or Manage Marketing on the UltraCart user, and an approved coupon.item_batch request for exactly this plan in the Approval-Id header. 
+     * @param {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchRequest} coupon_item_batch_request The dry run's change coupons, operations and plan_hash
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.Approval_Id The approval_id of an approved coupon.item_batch request for exactly this plan.  Required.  See POST /sfvb/approvals.
+     * @param {module:com.ultracart.admin.v2/SfvbApi~updateSfvbCouponItemBatchCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:com.ultracart.admin.v2.models/SfvbCouponItemBatchResponse}
+     */
+    updateSfvbCouponItemBatch(coupon_item_batch_request, opts, callback) {
+      opts = opts || {};
+      let postBody = coupon_item_batch_request;
+      // verify the required parameter 'coupon_item_batch_request' is set
+      if (coupon_item_batch_request === undefined || coupon_item_batch_request === null) {
+        throw new Error("Missing the required parameter 'coupon_item_batch_request' when calling updateSfvbCouponItemBatch");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+        'Approval-Id': opts['Approval_Id']
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ultraCartOauth', 'ultraCartSimpleApiKey'];
+      let contentTypes = ['application/json; charset=UTF-8'];
+      let accepts = ['application/json'];
+      let returnType = SfvbCouponItemBatchResponse;
+      return this.apiClient.callApi(
+        '/sfvb/coupons/item_batch', 'POST',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
      * Callback function to receive the result of the updateSfvbEmail operation.
      * @callback module:com.ultracart.admin.v2/SfvbApi~updateSfvbEmailCallback
      * @param {String} error Error message, if any.
@@ -15478,7 +15900,7 @@ export default class SfvbApi {
 
     /**
      * Change a flow or campaign email's subject or preview text
-     * A field left out keeps its value.  Each is 5 to 150 characters on one line.  Send the hash_sha256 you read as If-Match.  An email in a sending flow or campaign needs sfvb_publish, as a body push does.  The merchant's content review rule applies, so an email waiting for review or rejected goes back to needing review.  An email suspended for spam is refused with sfvb.email_suspended. 
+     * A field left out keeps its value.  Each is 5 to 150 characters on one line.  Send the hash_sha256 you read as If-Match.  An email in a sending flow or campaign needs as a body push does.  The merchant's content review rule applies, so an email waiting for review or rejected goes back to needing review.  An email suspended for spam is refused with sfvb.email_suspended. 
      * @param {Number} storefront_oid 
      * @param {String} email_uuid 
      * @param {String} If_Match hash_sha256 from the last read.  Required; 428 when absent, 412 when stale.
@@ -15986,7 +16408,7 @@ export default class SfvbApi {
 
     /**
      * Change the storefront's faceted search configuration
-     * A partial update.  Turn facets on or off, change their headings, and replace the Cost facet's price breaks; facets left out and every other search setting are unchanged.  Facets cannot be reordered - the order is fixed.  Turning facets on or off, or changing the price breaks, starts a search index rebuild, reported in rebuild.  dry_run checks the change and reports it, and the rebuild it would start, without saving.  Needs sfvb_publish, because facets show on every search and category page at once.  Changes are limited to 30 an hour and 100 a day per storefront, and those that start a rebuild to 6 an hour and 20 a day (429, nothing saved). 
+     * A partial update.  Turn facets on or off, change their headings, and replace the Cost facet's price breaks; facets left out and every other search setting are unchanged.  Facets cannot be reordered - the order is fixed.  Turning facets on or off, or changing the price breaks, starts a search index rebuild, reported in rebuild.  dry_run checks the change and reports it, and the rebuild it would start, without saving.  Needs because facets show on every search and category page at once.  Changes are limited to 30 an hour and 100 a day per storefront, and those that start a rebuild to 6 an hour and 20 a day (429, nothing saved). 
      * @param {Number} storefront_oid 
      * @param {module:com.ultracart.admin.v2.models/SfvbSearchFacetsRequest} search_facets_request The facets and price breaks to change
      * @param {Object} opts Optional parameters
@@ -16108,7 +16530,7 @@ export default class SfvbApi {
 
     /**
      * Change a storefront's search engine settings
-     * A partial update of Canonical Links, Schema.org and Prevent Indexing.  Send the hash_sha256 you read as If-Match.  dry_run reports each change, whether it needs approval and whether that approval needs a fresh code, without saving.  Turning Canonical Links or Schema.org on needs no approval.  Turning either off, or turning Prevent Indexing on or off, needs an approved site_seo.change request for exactly this change (Approval-Id), and turning Prevent Indexing on asks for an authenticator code even inside an approval session.  Always needs sfvb_publish, because the settings apply to every page as soon as they are saved.  The admin saves the whole storefront, so a merchant with the screen open can still overwrite a change made here. 
+     * A partial update of Canonical Links, Schema.org and Prevent Indexing.  Send the hash_sha256 you read as If-Match.  dry_run reports each change, whether it needs approval and whether that approval needs a fresh code, without saving.  Turning Canonical Links or Schema.org on needs no approval.  Turning either off, or turning Prevent Indexing on or off, needs an approved site_seo.change request for exactly this change (Approval-Id), and turning Prevent Indexing on asks for an authenticator code even inside an approval session.  Always needs because the settings apply to every page as soon as they are saved.  The admin saves the whole storefront, so a merchant with the screen open can still overwrite a change made here. 
      * @param {Number} storefront_oid 
      * @param {String} If_Match The hash_sha256 from the last read.  428 when absent, 412 when stale.
      * @param {module:com.ultracart.admin.v2.models/SfvbSiteSeoRequest} site_seo_request The switches to change
@@ -16166,7 +16588,7 @@ export default class SfvbApi {
 
     /**
      * Change a storefront's Smart Attribution configuration
-     * A partial update of the mode, model, global split and lookback.  platforms, when sent, replaces the whole list.  The global split must total exactly 1 and the lookback is 7 to 365.  On an unconfigured storefront it creates the configuration.  Send the hash_sha256 you read as If-Match.  Needs sfvb_publish, and when the mode is active or the change makes it active, an approved smart_attribution.change request for exactly this change (Approval-Id), because active mode decides which conversions each platform is sent.  A change that stores what is already stored returns the configuration unchanged and uses no approval. 
+     * A partial update of the mode, model, global split and lookback.  platforms, when sent, replaces the whole list.  The global split must total exactly 1 and the lookback is 7 to 365.  On an unconfigured storefront it creates the configuration.  Send the hash_sha256 you read as If-Match.  Needs and when the mode is active or the change makes it active, an approved smart_attribution.change request for exactly this change (Approval-Id), because active mode decides which conversions each platform is sent.  A change that stores what is already stored returns the configuration unchanged and uses no approval. 
      * @param {Number} storefront_oid 
      * @param {String} If_Match hash_sha256 from the Smart Attribution read.  428 when absent, 412 when stale.
      * @param {module:com.ultracart.admin.v2.models/SfvbSmartAttributionRequest} smart_attribution_request The change
@@ -16224,7 +16646,7 @@ export default class SfvbApi {
 
     /**
      * Change a storefront's advanced conversion settings
-     * A partial update.  Fields left out keep their value, and a text setting is cleared by naming it in unset.  URLs are a path starting with / or an absolute http or https URL, and one over its limit is refused rather than cut short.  The currency must be one the read lists.  The order hash secret key cannot be changed here.  Every field is checked before any is written.  Send the advanced hash_sha256 you read as If-Match.  dry_run reports the changes without saving.  Always needs sfvb_publish, because the settings apply to shoppers as soon as they are saved.  The admin saves the whole tab, so a merchant with it open can still overwrite a change made here. 
+     * A partial update.  Fields left out keep their value, and a text setting is cleared by naming it in unset.  URLs are a path starting with / or an absolute http or https URL, and one over its limit is refused rather than cut short.  The currency must be one the read lists.  The order hash secret key cannot be changed here.  Every field is checked before any is written.  Send the advanced hash_sha256 you read as If-Match.  dry_run reports the changes without saving.  Always needs because the settings apply to shoppers as soon as they are saved.  The admin saves the whole tab, so a merchant with it open can still overwrite a change made here. 
      * @param {Number} storefront_oid 
      * @param {String} If_Match The advanced hash_sha256 from the last read.  428 when absent, 412 when stale.
      * @param {module:com.ultracart.admin.v2.models/SfvbTrackingAdvancedRequest} tracking_advanced_request The settings to change
@@ -16342,7 +16764,7 @@ export default class SfvbApi {
 
     /**
      * Change a storefront's privacy rules
-     * A partial update.  Each rule named is set to all, eea, non_us or off, and rules left out keep their value.  Every rule is checked before any is written.  Send the privacy hash_sha256 you read as If-Match.  dry_run reports the changes without saving.  Always needs sfvb_publish, because the rules apply to shoppers as soon as they are saved.  The admin saves the whole tab, so a merchant with it open can still overwrite a change made here. 
+     * A partial update.  Each rule named is set to all, eea, non_us or off, and rules left out keep their value.  Every rule is checked before any is written.  Send the privacy hash_sha256 you read as If-Match.  dry_run reports the changes without saving.  Always needs because the rules apply to shoppers as soon as they are saved.  The admin saves the whole tab, so a merchant with it open can still overwrite a change made here. 
      * @param {Number} storefront_oid 
      * @param {String} If_Match The privacy hash_sha256 from the last read.  428 when absent, 412 when stale.
      * @param {module:com.ultracart.admin.v2.models/SfvbTrackingPrivacyRequest} tracking_privacy_request The rules to change
@@ -16460,7 +16882,7 @@ export default class SfvbApi {
 
     /**
      * Change a transactional email's subject, delivery options, sender or text message
-     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs sfvb_publish, the email's hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant's own mail server.  sms_content may use only the email's own tokens.  sms_phone_number must be on the account's Twilio account.  Turning sms_enabled on with no number uses the storefront's SMS number, and with no message saves the stock one. 
+     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs the email's hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant's own mail server.  sms_content may use only the email's own tokens.  sms_phone_number must be on the account's Twilio account.  Turning sms_enabled on with no number uses the storefront's SMS number, and with no message saves the stock one. 
      * @param {Number} storefront_oid 
      * @param {String} file_name 
      * @param {String} If_Match The email's hash_sha256 from the last read.  Required; 428 when absent, 412 when stale.

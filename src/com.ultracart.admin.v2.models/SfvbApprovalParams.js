@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbApprovalParams model module.
  * @module com.ultracart.admin.v2.models/SfvbApprovalParams
- * @version 4.1.279
+ * @version 4.1.280
  */
 class SfvbApprovalParams {
     /**
@@ -65,6 +65,12 @@ class SfvbApprovalParams {
             if (data.hasOwnProperty('content_sha256')) {
                 obj['content_sha256'] = ApiClient.convertToType(data['content_sha256'], 'String');
             }
+            if (data.hasOwnProperty('coupon_count')) {
+                obj['coupon_count'] = ApiClient.convertToType(data['coupon_count'], 'Number');
+            }
+            if (data.hasOwnProperty('coupon_oid')) {
+                obj['coupon_oid'] = ApiClient.convertToType(data['coupon_oid'], 'Number');
+            }
             if (data.hasOwnProperty('domain')) {
                 obj['domain'] = ApiClient.convertToType(data['domain'], 'String');
             }
@@ -79,6 +85,9 @@ class SfvbApprovalParams {
             }
             if (data.hasOwnProperty('item_count')) {
                 obj['item_count'] = ApiClient.convertToType(data['item_count'], 'Number');
+            }
+            if (data.hasOwnProperty('merchant_code_prefix')) {
+                obj['merchant_code_prefix'] = ApiClient.convertToType(data['merchant_code_prefix'], 'String');
             }
             if (data.hasOwnProperty('merchant_item_oid')) {
                 obj['merchant_item_oid'] = ApiClient.convertToType(data['merchant_item_oid'], 'Number');
@@ -184,6 +193,18 @@ SfvbApprovalParams.prototype['branch_step_uuid'] = undefined;
 SfvbApprovalParams.prototype['content_sha256'] = undefined;
 
 /**
+ * For coupon.item_batch, how many coupons the batch would change when it was requested.  Set by the server.
+ * @member {Number} coupon_count
+ */
+SfvbApprovalParams.prototype['coupon_count'] = undefined;
+
+/**
+ * For coupon.update and coupon.delete, the coupon.
+ * @member {Number} coupon_oid
+ */
+SfvbApprovalParams.prototype['coupon_oid'] = undefined;
+
+/**
  * For sending_domain.delete, the sending domain.
  * @member {String} domain
  */
@@ -212,6 +233,12 @@ SfvbApprovalParams.prototype['ip'] = undefined;
  * @member {Number} item_count
  */
 SfvbApprovalParams.prototype['item_count'] = undefined;
+
+/**
+ * For coupon.item_batch, the code prefix of the coupons it changes.  Set by the server.
+ * @member {String} merchant_code_prefix
+ */
+SfvbApprovalParams.prototype['merchant_code_prefix'] = undefined;
 
 /**
  * For item.pricing, the item whose pricing changes.
@@ -250,13 +277,13 @@ SfvbApprovalParams.prototype['path'] = undefined;
 SfvbApprovalParams.prototype['redirect_old_url'] = undefined;
 
 /**
- * For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store.  Set by the server.  The gated call must send the same.
+ * For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store, and for coupon.create and coupon.update the hash of the coupon sent.  Set by the server.  The gated call must send the same.
  * @member {String} request_sha256
  */
 SfvbApprovalParams.prototype['request_sha256'] = undefined;
 
 /**
- * For redirect.delete_batch and item.attribute_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
+ * For redirect.delete_batch, item.attribute_batch and coupon.item_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
  * @member {String} rows_sha256
  */
 SfvbApprovalParams.prototype['rows_sha256'] = undefined;

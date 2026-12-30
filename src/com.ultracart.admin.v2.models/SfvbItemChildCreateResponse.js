@@ -17,7 +17,7 @@ import SfvbItemVariationChild from './SfvbItemVariationChild';
 /**
  * The SfvbItemChildCreateResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbItemChildCreateResponse
- * @version 4.1.279
+ * @version 4.1.280
  */
 class SfvbItemChildCreateResponse {
     /**

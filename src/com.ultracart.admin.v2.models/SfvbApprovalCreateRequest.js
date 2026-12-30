@@ -19,6 +19,8 @@ import SfvbCommsSegmentWriteRequest from './SfvbCommsSegmentWriteRequest';
 import SfvbCommsSettingsUpdateRequest from './SfvbCommsSettingsUpdateRequest';
 import SfvbCommsTestPostcardRequest from './SfvbCommsTestPostcardRequest';
 import SfvbContentTranslationBatchRow from './SfvbContentTranslationBatchRow';
+import SfvbCouponItemBatchRequest from './SfvbCouponItemBatchRequest';
+import SfvbCouponWrite from './SfvbCouponWrite';
 import SfvbExperimentStartRequest from './SfvbExperimentStartRequest';
 import SfvbFlowBackfillRequest from './SfvbFlowBackfillRequest';
 import SfvbItemAttributeBatchRow from './SfvbItemAttributeBatchRow';
@@ -37,7 +39,7 @@ import SfvbTransactionalEmailUpdateRequest from './SfvbTransactionalEmailUpdateR
 /**
  * The SfvbApprovalCreateRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbApprovalCreateRequest
- * @version 4.1.279
+ * @version 4.1.280
  */
 class SfvbApprovalCreateRequest {
     /**
@@ -85,6 +87,12 @@ class SfvbApprovalCreateRequest {
             }
             if (data.hasOwnProperty('content_translation_rows')) {
                 obj['content_translation_rows'] = ApiClient.convertToType(data['content_translation_rows'], [SfvbContentTranslationBatchRow]);
+            }
+            if (data.hasOwnProperty('coupon_item_batch')) {
+                obj['coupon_item_batch'] = SfvbCouponItemBatchRequest.constructFromObject(data['coupon_item_batch']);
+            }
+            if (data.hasOwnProperty('coupon_write')) {
+                obj['coupon_write'] = SfvbCouponWrite.constructFromObject(data['coupon_write']);
             }
             if (data.hasOwnProperty('delegate_email')) {
                 obj['delegate_email'] = ApiClient.convertToType(data['delegate_email'], 'String');
@@ -182,6 +190,16 @@ SfvbApprovalCreateRequest.prototype['content'] = undefined;
  * @member {Array.<module:com.ultracart.admin.v2.models/SfvbContentTranslationBatchRow>} content_translation_rows
  */
 SfvbApprovalCreateRequest.prototype['content_translation_rows'] = undefined;
+
+/**
+ * @member {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchRequest} coupon_item_batch
+ */
+SfvbApprovalCreateRequest.prototype['coupon_item_batch'] = undefined;
+
+/**
+ * @member {module:com.ultracart.admin.v2.models/SfvbCouponWrite} coupon_write
+ */
+SfvbApprovalCreateRequest.prototype['coupon_write'] = undefined;
 
 /**
  * Optional.  The email of a colleague on this account who should decide the request instead of the person who signed in.  They must hold an admin permission that covers the action; they get an email with a link and decide with their own authenticator code.  Any colleague who can't be used is refused with sfvb.delegate_not_allowed, for every reason alike.  The approval stays yours to poll and use.
@@ -521,7 +539,31 @@ SfvbApprovalCreateRequest['ActionEnum'] = {
      * value: "order.pii_read"
      * @const
      */
-    "order.pii_read": "order.pii_read"
+    "order.pii_read": "order.pii_read",
+
+    /**
+     * value: "coupon.create"
+     * @const
+     */
+    "coupon.create": "coupon.create",
+
+    /**
+     * value: "coupon.update"
+     * @const
+     */
+    "coupon.update": "coupon.update",
+
+    /**
+     * value: "coupon.delete"
+     * @const
+     */
+    "coupon.delete": "coupon.delete",
+
+    /**
+     * value: "coupon.item_batch"
+     * @const
+     */
+    "coupon.item_batch": "coupon.item_batch"
 };
 
 

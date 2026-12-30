@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbPostcardProofRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbPostcardProofRequest
- * @version 4.1.279
+ * @version 4.1.280
  */
 class SfvbPostcardProofRequest {
     /**

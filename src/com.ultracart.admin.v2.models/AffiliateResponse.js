@@ -20,7 +20,7 @@ import Warning from './Warning';
 /**
  * The AffiliateResponse model module.
  * @module com.ultracart.admin.v2.models/AffiliateResponse
- * @version 4.1.279
+ * @version 4.1.280
  */
 class AffiliateResponse {
     /**

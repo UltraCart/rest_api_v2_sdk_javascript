@@ -1092,6 +1092,19 @@ import SfvbContentTranslationBatchRowResult from './com.ultracart.admin.v2.model
 import SfvbContentTranslationField from './com.ultracart.admin.v2.models/SfvbContentTranslationField';
 import SfvbContentTranslationWriteRequest from './com.ultracart.admin.v2.models/SfvbContentTranslationWriteRequest';
 import SfvbContentTranslationsResponse from './com.ultracart.admin.v2.models/SfvbContentTranslationsResponse';
+import SfvbCoupon from './com.ultracart.admin.v2.models/SfvbCoupon';
+import SfvbCouponHistoryEntry from './com.ultracart.admin.v2.models/SfvbCouponHistoryEntry';
+import SfvbCouponHistoryResponse from './com.ultracart.admin.v2.models/SfvbCouponHistoryResponse';
+import SfvbCouponItemBatchCouponResult from './com.ultracart.admin.v2.models/SfvbCouponItemBatchCouponResult';
+import SfvbCouponItemBatchOperation from './com.ultracart.admin.v2.models/SfvbCouponItemBatchOperation';
+import SfvbCouponItemBatchRequest from './com.ultracart.admin.v2.models/SfvbCouponItemBatchRequest';
+import SfvbCouponItemBatchResponse from './com.ultracart.admin.v2.models/SfvbCouponItemBatchResponse';
+import SfvbCouponItemBatchRow from './com.ultracart.admin.v2.models/SfvbCouponItemBatchRow';
+import SfvbCouponItemCheck from './com.ultracart.admin.v2.models/SfvbCouponItemCheck';
+import SfvbCouponItemGroup from './com.ultracart.admin.v2.models/SfvbCouponItemGroup';
+import SfvbCouponResponse from './com.ultracart.admin.v2.models/SfvbCouponResponse';
+import SfvbCouponWrite from './com.ultracart.admin.v2.models/SfvbCouponWrite';
+import SfvbCouponsResponse from './com.ultracart.admin.v2.models/SfvbCouponsResponse';
 import SfvbDocsGap from './com.ultracart.admin.v2.models/SfvbDocsGap';
 import SfvbDocsGapReport from './com.ultracart.admin.v2.models/SfvbDocsGapReport';
 import SfvbDocsGapReportGap from './com.ultracart.admin.v2.models/SfvbDocsGapReportGap';
@@ -1580,7 +1593,7 @@ import WorkflowApi from './com.ultracart.admin.v2/WorkflowApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.1.279
+* @version 4.1.280
 */
 export {
     /**
@@ -8062,6 +8075,84 @@ export {
      * @property {module:com.ultracart.admin.v2.models/SfvbContentTranslationsResponse}
      */
     SfvbContentTranslationsResponse,
+
+    /**
+     * The SfvbCoupon model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCoupon}
+     */
+    SfvbCoupon,
+
+    /**
+     * The SfvbCouponHistoryEntry model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponHistoryEntry}
+     */
+    SfvbCouponHistoryEntry,
+
+    /**
+     * The SfvbCouponHistoryResponse model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponHistoryResponse}
+     */
+    SfvbCouponHistoryResponse,
+
+    /**
+     * The SfvbCouponItemBatchCouponResult model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchCouponResult}
+     */
+    SfvbCouponItemBatchCouponResult,
+
+    /**
+     * The SfvbCouponItemBatchOperation model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchOperation}
+     */
+    SfvbCouponItemBatchOperation,
+
+    /**
+     * The SfvbCouponItemBatchRequest model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchRequest}
+     */
+    SfvbCouponItemBatchRequest,
+
+    /**
+     * The SfvbCouponItemBatchResponse model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchResponse}
+     */
+    SfvbCouponItemBatchResponse,
+
+    /**
+     * The SfvbCouponItemBatchRow model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponItemBatchRow}
+     */
+    SfvbCouponItemBatchRow,
+
+    /**
+     * The SfvbCouponItemCheck model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponItemCheck}
+     */
+    SfvbCouponItemCheck,
+
+    /**
+     * The SfvbCouponItemGroup model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponItemGroup}
+     */
+    SfvbCouponItemGroup,
+
+    /**
+     * The SfvbCouponResponse model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponResponse}
+     */
+    SfvbCouponResponse,
+
+    /**
+     * The SfvbCouponWrite model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponWrite}
+     */
+    SfvbCouponWrite,
+
+    /**
+     * The SfvbCouponsResponse model constructor.
+     * @property {module:com.ultracart.admin.v2.models/SfvbCouponsResponse}
+     */
+    SfvbCouponsResponse,
 
     /**
      * The SfvbDocsGap model constructor.
