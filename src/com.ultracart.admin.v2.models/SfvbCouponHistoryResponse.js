@@ -17,7 +17,7 @@ import SfvbCouponHistoryEntry from './SfvbCouponHistoryEntry';
 /**
  * The SfvbCouponHistoryResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCouponHistoryResponse
- * @version 4.1.280
+ * @version 4.1.281
  */
 class SfvbCouponHistoryResponse {
     /**

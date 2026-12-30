@@ -17,7 +17,7 @@ import Coupon from './Coupon';
 /**
  * The SfvbCouponWrite model module.
  * @module com.ultracart.admin.v2.models/SfvbCouponWrite
- * @version 4.1.280
+ * @version 4.1.281
  */
 class SfvbCouponWrite {
     /**

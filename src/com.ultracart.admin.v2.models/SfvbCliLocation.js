@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SfvbCliLocation model module.
  * @module com.ultracart.admin.v2.models/SfvbCliLocation
- * @version 4.1.280
+ * @version 4.1.281
  */
 class SfvbCliLocation {
     /**

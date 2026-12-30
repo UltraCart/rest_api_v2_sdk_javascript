@@ -18,7 +18,7 @@ import SfvbCouponItemBatchRow from './SfvbCouponItemBatchRow';
 /**
  * The SfvbCouponItemBatchRequest model module.
  * @module com.ultracart.admin.v2.models/SfvbCouponItemBatchRequest
- * @version 4.1.280
+ * @version 4.1.281
  */
 class SfvbCouponItemBatchRequest {
     /**

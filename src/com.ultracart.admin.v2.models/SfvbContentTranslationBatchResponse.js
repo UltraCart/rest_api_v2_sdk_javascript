@@ -17,7 +17,7 @@ import SfvbContentTranslationBatchRowResult from './SfvbContentTranslationBatchR
 /**
  * The SfvbContentTranslationBatchResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbContentTranslationBatchResponse
- * @version 4.1.280
+ * @version 4.1.281
  */
 class SfvbContentTranslationBatchResponse {
     /**

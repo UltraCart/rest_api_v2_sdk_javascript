@@ -17,7 +17,7 @@ import SfvbCouponItemGroup from './SfvbCouponItemGroup';
 /**
  * The SfvbCouponItemBatchCouponResult model module.
  * @module com.ultracart.admin.v2.models/SfvbCouponItemBatchCouponResult
- * @version 4.1.280
+ * @version 4.1.281
  */
 class SfvbCouponItemBatchCouponResult {
     /**

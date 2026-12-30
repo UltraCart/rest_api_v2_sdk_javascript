@@ -18,7 +18,7 @@ import SfvbCouponItemCheck from './SfvbCouponItemCheck';
 /**
  * The SfvbCouponItemBatchResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCouponItemBatchResponse
- * @version 4.1.280
+ * @version 4.1.281
  */
 class SfvbCouponItemBatchResponse {
     /**

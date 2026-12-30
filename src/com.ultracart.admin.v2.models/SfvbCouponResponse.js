@@ -17,7 +17,7 @@ import SfvbCoupon from './SfvbCoupon';
 /**
  * The SfvbCouponResponse model module.
  * @module com.ultracart.admin.v2.models/SfvbCouponResponse
- * @version 4.1.280
+ * @version 4.1.281
  */
 class SfvbCouponResponse {
     /**
